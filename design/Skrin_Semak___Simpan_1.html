@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Semak Resit - Malasdahni</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#0f0c1c",
+            "tertiary-container": "#00a0aa",
+            "surface-bright": "#3a3749",
+            "on-tertiary-fixed": "#002022",
+            "on-primary-container": "#58002d",
+            "on-tertiary-fixed-variant": "#004f54",
+            "secondary-container": "#c55002",
+            "surface": "#141121",
+            "on-tertiary-container": "#002f33",
+            "surface-tint": "#ffb0c9",
+            "on-surface-variant": "#e2bdc7",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#00dbe9",
+            "surface-dim": "#141121",
+            "primary": "#ffb0c9",
+            "background": "#141121",
+            "inverse-surface": "#e6dff7",
+            "primary-fixed-dim": "#ffb0c9",
+            "on-primary-fixed-variant": "#8e004c",
+            "on-secondary-fixed-variant": "#7b2f00",
+            "surface-container-low": "#1c192a",
+            "inverse-on-surface": "#322e40",
+            "on-surface": "#e6dff7",
+            "on-secondary-fixed": "#351000",
+            "primary-container": "#ff4799",
+            "inverse-primary": "#b90066",
+            "secondary-fixed": "#ffdbcc",
+            "surface-variant": "#363244",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#571f00",
+            "secondary": "#ffb694",
+            "tertiary": "#00dbe9",
+            "on-error-container": "#ffdad6",
+            "outline": "#a98891",
+            "on-primary-fixed": "#3e001e",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffd9e3",
+            "on-background": "#e6dff7",
+            "outline-variant": "#5a3f48",
+            "surface-container-highest": "#363244",
+            "on-tertiary": "#00363a",
+            "on-primary": "#640034",
+            "error-container": "#93000a",
+            "surface-container-high": "#2b2839",
+            "surface-container": "#211d2e",
+            "secondary-fixed-dim": "#ffb694",
+            "tertiary-fixed": "#7df4ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col relative overflow-x-hidden antialiased selection:bg-tertiary/30 selection:text-tertiary">
+<!-- Ambient Twilight Neon Glows -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-tertiary/15 blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-secondary-container/20 blur-3xl"></div>
+</div>
+<!-- Top Header -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 backdrop-blur-md">
+<div class="flex items-center justify-between px-margin py-space-sm max-w-md mx-auto">
+<button aria-label="Kembali" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Semak Resit</h1>
+<div class="w-10 h-10"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 flex-1 w-full max-w-md mx-auto px-margin pt-space-md pb-space-xl flex flex-col gap-space-lg">
+<!-- Top Area: Small Receipt Image Thumbnail Preview -->
+<section class="flex items-center gap-space-md bg-surface-container/70 backdrop-blur-xl border border-outline-variant/40 rounded-xl p-space-md shadow-lg">
+<div class="relative w-20 h-24 shrink-0 rounded-lg overflow-hidden border border-tertiary/60 shadow-[0_0_12px_rgba(0,219,233,0.2)]">
+<img class="w-full h-full object-cover" data-alt="A close-up photograph of a printed coffee shop receipt resting on a dark purple-blue glass table under atmospheric neon twilight lighting. Crisp black thermal ink text shows coffee items and prices, illuminated by soft reflections of electric cyan and neon pink lights from a modern urban cafe setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0vgFxVCfNHcThKOX-1nEI0ChLoJQG4qAvJUwKk5SZAH3CkFDaBQahjRKVBkgrRmoMGumOtiHgbSaOGFO9ZDk7PDcjLlqEPlupvrgJJxrZyF7Q-gl12zrmBjQreHI7vih-UPbdGm6sjKQM2VVPq8VtHw2gP0mCtpOJW6Bvla1xLB9osPdSv5ktq5Lt8sXlYIE-gYuZQ0bmDsFXaZCpAJjyveUuyu9_v0d1D_ptPA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/60 via-transparent to-transparent"></div>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+          Imbasan AI Berjaya
+        </span>
+<p class="font-headline-sm text-headline-sm text-on-surface truncate">Resit Zus Coffee</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Semak butiran sebelum simpan ke rekod.</p>
+</div>
+</section>
+<!-- Middle Area: Editable Auto-Filled Form -->
+<form class="flex flex-col gap-space-md" id="reviewForm">
+<!-- Nama Kedai -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="namaKedai">Nama Kedai</label>
+<div class="relative">
+<input class="w-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/50 rounded-lg px-space-md py-3 font-body-lg text-body-lg text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all duration-200" id="namaKedai" type="text" value="Zus Coffee"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[20px] pointer-events-none">storefront</span>
+</div>
+</div>
+<!-- Jumlah & Tarikh Grid -->
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Jumlah -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="jumlah">Jumlah</label>
+<div class="relative">
+<input class="w-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/50 rounded-lg px-space-md py-3 font-headline-sm text-headline-sm text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all duration-200" id="jumlah" type="text" value="RM 12.90"/>
+</div>
+</div>
+<!-- Tarikh -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="tarikh">Tarikh</label>
+<div class="relative">
+<input class="w-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/50 rounded-lg px-space-md py-3 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all duration-200" id="tarikh" type="text" value="16 Dis 2026"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60 text-[18px] pointer-events-none">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Kategori (Pill/Chip Buttons) -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Kategori</span>
+<div class="flex flex-wrap gap-space-sm" id="categoryChips">
+<button class="category-chip px-space-md py-space-sm rounded-lg font-label-md text-label-md border border-tertiary bg-tertiary/15 text-tertiary shadow-[0_0_12px_rgba(0,219,233,0.25)] transition-all duration-200 active:scale-95" data-category="Makanan" type="button">
+            Makanan
+          </button>
+<button class="category-chip px-space-md py-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/50 bg-surface-container/75 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Pengangkutan" type="button">
+            Pengangkutan
+          </button>
+<button class="category-chip px-space-md py-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/50 bg-surface-container/75 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Barang Dapur" type="button">
+            Barang Dapur
+          </button>
+<button class="category-chip px-space-md py-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/50 bg-surface-container/75 text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-95" data-category="Lain-lain" type="button">
+            Lain-lain
+          </button>
+</div>
+</div>
+</form>
+<!-- Bottom Area: Primary CTA & Secondary Link -->
+<section class="mt-auto pt-space-lg flex flex-col items-center gap-space-md">
+<button class="w-full py-3.5 px-space-lg rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_0_20px_rgba(255,71,153,0.35)] hover:brightness-110 active:scale-95 transition-all duration-200 flex items-center justify-center gap-space-sm" form="reviewForm" type="submit">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+        Simpan Rekod
+      </button>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-tertiary transition-colors duration-200 py-space-xs" href="#">
+        Imbas Semula
+      </a>
+</section>
+</main>
+<script>
+    const chips = document.querySelectorAll('.category-chip');
+    const activeClasses = [
+      'border-tertiary',
+      'bg-tertiary/15',
+      'text-tertiary',
+      'shadow-[0_0_12px_rgba(0,219,233,0.25)]'
+    ];
+    const inactiveClasses = [
+      'border-outline-variant/50',
+      'bg-surface-container/75',
+      'text-on-surface-variant',
+      'hover:bg-surface-container-high',
+      'hover:text-on-surface'
+    ];
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove(...activeClasses);
+          c.classList.add(...inactiveClasses);
+        });
+        chip.classList.remove(...inactiveClasses);
+        chip.classList.add(...activeClasses);
+      });
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+    });
+  </script>
+</body></html>

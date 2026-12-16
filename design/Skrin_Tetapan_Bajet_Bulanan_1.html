@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tetapan Bajet Bulanan - Malasdahni</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#00302a",
+            "on-surface": "#dfe1f6",
+            "background": "#0f1321",
+            "surface-tint": "#ffb1c5",
+            "surface-bright": "#353948",
+            "primary": "#ffb1c5",
+            "inverse-on-surface": "#2c303f",
+            "on-surface-variant": "#e3bdc5",
+            "on-secondary": "#5d1900",
+            "surface-container-lowest": "#090e1c",
+            "surface-container-low": "#171b2a",
+            "outline-variant": "#5b3f46",
+            "surface-dim": "#0f1321",
+            "tropical-green": "#00C48C",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#00dfc6",
+            "error-container": "#93000a",
+            "on-primary": "#65002f",
+            "on-primary-container": "#590028",
+            "electric-violet": "#8A2BE2",
+            "primary-fixed-dim": "#ffb1c5",
+            "on-primary-fixed": "#3f001b",
+            "secondary-fixed": "#ffdbd0",
+            "outline": "#aa888f",
+            "tertiary-fixed": "#41fce2",
+            "on-tertiary-fixed-variant": "#005047",
+            "surface": "#0f1321",
+            "on-tertiary": "#003730",
+            "inverse-primary": "#ba005c",
+            "on-primary-fixed-variant": "#8f0045",
+            "tertiary-fixed-dim": "#00dfc6",
+            "surface-container-highest": "#303444",
+            "secondary": "#ffb59d",
+            "on-background": "#dfe1f6",
+            "inverse-surface": "#dfe1f6",
+            "on-secondary-container": "#ffddd2",
+            "surface-variant": "#303444",
+            "primary-container": "#ff4a8e",
+            "surface-container": "#1b1f2e",
+            "error": "#ffb4ab",
+            "primary-fixed": "#ffd9e1",
+            "on-error": "#690005",
+            "secondary-container": "#b83900",
+            "on-tertiary-fixed": "#00201b",
+            "secondary-fixed-dim": "#ffb59d",
+            "on-secondary-fixed-variant": "#832600",
+            "tertiary-container": "#00a391",
+            "on-secondary-fixed": "#390c00",
+            "surface-container-high": "#252939"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.25rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #00dfc6;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 223, 198, 0.5);
+      border: 2px solid #090e1c;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #00dfc6;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 223, 198, 0.5);
+      border: 2px solid #090e1c;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden antialiased selection:bg-primary-container selection:text-on-surface">
+<!-- Ambient Vice Dusk Neon Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-electric-violet/20 blur-3xl"></div>
+<div class="absolute bottom-16 left-1/4 w-64 h-64 rounded-full bg-tertiary/10 blur-3xl"></div>
+</div>
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 backdrop-blur-md">
+<div class="max-w-md mx-auto flex items-center justify-between px-margin py-space-sm">
+<button aria-label="Kembali" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-icon="arrow_back" onclick="history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight text-center">
+        Tetapan Bajet Bulanan
+      </h1>
+<div class="w-10 h-10"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 max-w-md mx-auto px-margin pt-space-md pb-28 space-y-space-lg">
+<!-- Kad Ringkasan Bajet Semasa -->
+<section aria-label="Ringkasan Bajet Semasa" class="relative overflow-hidden rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md shadow-lg">
+<div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-primary-container/15 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Bajet Bulan Disember 2026</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tropical-green/15 text-tropical-green font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tropical-green"></span>
+            Terkawal
+          </span>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight" id="summary-budget-display">
+          RM 1,000.00
+        </div>
+<!-- Progress Bar -->
+<div class="pt-space-xs space-y-space-xs">
+<div class="w-full h-2.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container via-secondary-container to-tertiary transition-all duration-300" id="summary-progress-bar" style="width: 49.5%;"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface-variant" id="summary-spent-text">RM 495.50 dibelanjakan (49.5%)</span>
+<span class="text-tertiary font-semibold" id="summary-balance-text">Baki: RM 504.50</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bahagian Had Bajet Keseluruhan -->
+<section aria-label="Had Bajet Keseluruhan" class="space-y-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Had Bajet Keseluruhan</h2>
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md space-y-space-md">
+<!-- Input Jumlah -->
+<div class="space-y-space-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="total-budget-input">
+            Jumlah Had Bulanan
+          </label>
+<div class="flex items-center bg-surface-container-lowest/90 border border-outline-variant/40 focus-within:border-tertiary rounded-lg px-space-md py-space-sm transition-colors">
+<span class="font-headline-sm text-headline-sm text-tertiary mr-2">RM</span>
+<input class="w-full bg-transparent border-none p-0 font-headline-md text-headline-md text-on-surface focus:ring-0" id="total-budget-input" min="100" step="50" type="number" value="1000.00"/>
+</div>
+</div>
+<!-- Peluncur (Slider) -->
+<div class="space-y-space-xs">
+<input aria-label="Peluncur Had Bajet" class="w-full h-1.5 bg-surface-container-lowest rounded-full appearance-none cursor-pointer" id="budget-slider" max="3000" min="200" step="50" type="range" value="1000"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>RM 200</span>
+<span>RM 3,000</span>
+</div>
+</div>
+<!-- Pilihan Pantas -->
+<div class="grid grid-cols-4 gap-gutter pt-space-xs">
+<button class="preset-btn py-space-xs px-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all" data-preset="500" type="button">
+            RM 500
+          </button>
+<button class="preset-btn py-space-xs px-space-sm rounded-lg bg-tertiary/15 border border-tertiary text-tertiary font-label-md text-label-md active:scale-95 transition-all" data-preset="1000" type="button">
+            RM 1,000
+          </button>
+<button class="preset-btn py-space-xs px-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all" data-preset="1500" type="button">
+            RM 1,500
+          </button>
+<button class="preset-btn py-space-xs px-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all" data-preset="2000" type="button">
+            RM 2,000
+          </button>
+</div>
+</div>
+</section>
+<!-- Bahagian Had Mengikut Kategori -->
+<section aria-label="Had Mengikut Kategori" class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Had Mengikut Kategori</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 Kategori</span>
+</div>
+<div class="space-y-gutter">
+<!-- Kategori 1: Makanan -->
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-gutter min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0" data-icon="restaurant">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Makanan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sudah guna RM 31.40</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Kurangkan bajet Makanan" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-on-surface flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-makanan', -25)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="w-20 text-center font-label-lg text-label-lg text-on-surface" data-value="400" id="cat-makanan">RM 400.00</span>
+<button aria-label="Tambah bajet Makanan" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-tertiary flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-makanan', 25)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+<!-- Kategori 2: Pengangkutan -->
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-gutter min-w-0">
+<div class="w-10 h-10 rounded-lg bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0" data-icon="local_gas_station">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Pengangkutan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sudah guna RM 74.00</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Kurangkan bajet Pengangkutan" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-on-surface flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-pengangkutan', -25)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="w-20 text-center font-label-lg text-label-lg text-on-surface" data-value="250" id="cat-pengangkutan">RM 250.00</span>
+<button aria-label="Tambah bajet Pengangkutan" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-tertiary flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-pengangkutan', 25)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+<!-- Kategori 3: Barang Dapur -->
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-gutter min-w-0">
+<div class="w-10 h-10 rounded-lg bg-electric-violet/20 text-primary flex items-center justify-center shrink-0" data-icon="shopping_cart">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Barang Dapur</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sudah guna RM 64.20</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Kurangkan bajet Barang Dapur" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-on-surface flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-dapur', -25)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="w-20 text-center font-label-lg text-label-lg text-on-surface" data-value="250" id="cat-dapur">RM 250.00</span>
+<button aria-label="Tambah bajet Barang Dapur" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-tertiary flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-dapur', 25)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+<!-- Kategori 4: Lain-lain -->
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 p-space-md flex items-center justify-between gap-gutter">
+<div class="flex items-center gap-gutter min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/30 text-secondary flex items-center justify-center shrink-0" data-icon="shopping_bag">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Lain-lain</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sudah guna RM 45.90</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<button aria-label="Kurangkan bajet Lain-lain" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-on-surface flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-lain', -25)" type="button">
+<span class="material-symbols-outlined text-base">remove</span>
+</button>
+<span class="w-20 text-center font-label-lg text-label-lg text-on-surface" data-value="100" id="cat-lain">RM 100.00</span>
+<button aria-label="Tambah bajet Lain-lain" class="w-7 h-7 rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant hover:text-tertiary flex items-center justify-center active:scale-95 transition-all" onclick="adjustCategory('cat-lain', 25)" type="button">
+<span class="material-symbols-outlined text-base">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bahagian Peringatan & Amaran -->
+<section aria-label="Peringatan &amp; Amaran" class="space-y-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Peringatan &amp; Amaran</h2>
+<div class="rounded-xl bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 divide-y divide-outline-variant/20">
+<!-- Suis 1 -->
+<div class="p-space-md flex items-center justify-between gap-gutter">
+<div class="space-y-0.5">
+<p class="font-body-md text-body-md text-on-surface font-medium">Amaran apabila capai 80% bajet</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hantar peringatan awal ke telefon anda</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-tertiary transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<!-- Suis 2 -->
+<div class="p-space-md flex items-center justify-between gap-gutter">
+<div class="space-y-0.5">
+<p class="font-body-md text-body-md text-on-surface font-medium">Notifikasi jika melebihi had</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maklumkan serta-merta jika bajet terlampau</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-tertiary transition-colors duration-200 focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Butang CTA Utama (Bahagian Bawah) -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-lg px-margin py-space-md">
+<div class="max-w-md mx-auto">
+<button class="w-full py-3.5 px-space-lg rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-surface font-label-lg text-label-lg shadow-lg active:scale-95 transition-all duration-200" id="save-budget-btn" onclick="saveBudgetSettings()" type="button">
+        Simpan Tetapan Bajet
+      </button>
+</div>
+</div>
+<!-- Toast Pengesahan -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-space-md py-space-sm rounded-full bg-surface-container-high border border-tertiary text-tertiary font-label-md text-label-md shadow-xl" id="save-toast">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Tetapan bajet berjaya disimpan!</span>
+</div>
+<script>
+    const spentAmount = 495.50;
+    const budgetInput = document.getElementById('total-budget-input');
+    const budgetSlider = document.getElementById('budget-slider');
+    const summaryDisplay = document.getElementById('summary-budget-display');
+    const summaryProgress = document.getElementById('summary-progress-bar');
+    const summarySpent = document.getElementById('summary-spent-text');
+    const summaryBalance = document.getElementById('summary-balance-text');
+    const presetButtons = document.querySelectorAll('.preset-btn');
+
+    function formatRM(val) {
+      return 'RM ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateSummary(totalBudget) {
+      const budget = Math.max(100, Number(totalBudget) || 1000);
+      summaryDisplay.textContent = formatRM(budget);
+      const pct = Math.min(100, (spentAmount / budget) * 100);
+      const balance = Math.max(0, budget - spentAmount);
+      summaryProgress.style.width = pct.toFixed(1) + '%';
+      summarySpent.textContent = `${formatRM(spentAmount)} dibelanjakan (${pct.toFixed(1)}%)`;
+      summaryBalance.textContent = `Baki: ${formatRM(balance)}`;
+
+      presetButtons.forEach(btn => {
+        const presetVal = Number(btn.dataset.preset);
+        if (presetVal === budget) {
+          btn.className = 'preset-btn py-space-xs px-space-sm rounded-lg bg-tertiary/15 border border-tertiary text-tertiary font-label-md text-label-md active:scale-95 transition-all';
+        } else {
+          btn.className = 'preset-btn py-space-xs px-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant/30 text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high active:scale-95 transition-all';
+        }
+      });
+    }
+
+    budgetInput.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      if (!isNaN(val)) {
+        budgetSlider.value = Math.min(3000, Math.max(200, val));
+        updateSummary(val);
+      }
+    });
+
+    budgetSlider.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      budgetInput.value = val.toFixed(2);
+      updateSummary(val);
+    });
+
+    presetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.preset);
+        budgetInput.value = val.toFixed(2);
+        budgetSlider.value = val;
+        updateSummary(val);
+      });
+    });
+
+    function adjustCategory(id, delta) {
+      const el = document.getElementById(id);
+      const current = Number(el.dataset.value);
+      const next = Math.max(0, current + delta);
+      el.dataset.value = next;
+      el.textContent = formatRM(next);
+    }
+
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      btn.setAttribute('aria-checked', String(nextState));
+      const knob = btn.querySelector('span');
+      if (nextState) {
+        btn.classList.remove('bg-surface-container-highest');
+        btn.classList.add('bg-tertiary');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        btn.classList.remove('bg-tertiary');
+        btn.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+      }
+    }
+
+    function saveBudgetSettings() {
+      const toast = document.getElementById('save-toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+  </script>
+</body></html>

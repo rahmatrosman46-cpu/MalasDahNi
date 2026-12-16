@@ -1,0 +1,189 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDocId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidReceiptCategory(cat) {
+      return cat in ['Makanan', 'Pengangkutan', 'Barang Dapur', 'Lain-lain'];
+    }
+
+    function isValidWarrantyCategory(cat) {
+      return cat in ['Elektronik', 'Perkakasan Rumah', 'Gajet', 'Lain-lain'];
+    }
+
+    function isValidCurrency(curr) {
+      return curr in ['MYR', 'SGD', 'USD'];
+    }
+
+    function isValidDateISO(d) {
+      return d is string && d.size() == 10 && d.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidProfile(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'email', 'currency', 'dailyReminder',
+          'cloudBackup', 'monthlyBudget', 'budgetMakanan', 'budgetPengangkutan',
+          'budgetBarangDapur', 'budgetLainLain', 'budgetAlert80',
+          'budgetAlertExceeded', 'warrantyAutoReminder', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'displayName', 'email', 'currency', 'dailyReminder',
+          'cloudBackup', 'monthlyBudget', 'budgetMakanan', 'budgetPengangkutan',
+          'budgetBarangDapur', 'budgetLainLain', 'budgetAlert80',
+          'budgetAlertExceeded', 'warrantyAutoReminder', 'updatedAt'
+        ])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && isValidCurrency(data.currency)
+        && data.dailyReminder is bool
+        && data.cloudBackup is bool
+        && data.monthlyBudget is number && data.monthlyBudget >= 0 && data.monthlyBudget <= 1000000
+        && data.budgetMakanan is number && data.budgetMakanan >= 0 && data.budgetMakanan <= 1000000
+        && data.budgetPengangkutan is number && data.budgetPengangkutan >= 0 && data.budgetPengangkutan <= 1000000
+        && data.budgetBarangDapur is number && data.budgetBarangDapur >= 0 && data.budgetBarangDapur <= 1000000
+        && data.budgetLainLain is number && data.budgetLainLain >= 0 && data.budgetLainLain <= 1000000
+        && data.budgetAlert80 is bool
+        && data.budgetAlertExceeded is bool
+        && data.warrantyAutoReminder is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidReceipt(data, userId, receiptId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'merchant', 'amount', 'dateISO', 'time', 'category',
+          'paymentMethod', 'sst', 'notes', 'imageUrl', 'items', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'merchant', 'amount', 'dateISO', 'time', 'category',
+          'paymentMethod', 'sst', 'notes', 'imageUrl', 'items', 'createdAt', 'updatedAt'
+        ])
+        && data.id == receiptId
+        && isValidDocId(data.id)
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.merchant is string && data.merchant.size() >= 1 && data.merchant.size() <= 100
+        && data.amount is number && data.amount >= 0 && data.amount <= 1000000
+        && isValidDateISO(data.dateISO)
+        && data.time is string && data.time.size() <= 20
+        && isValidReceiptCategory(data.category)
+        && data.paymentMethod is string && data.paymentMethod.size() <= 50
+        && data.sst is number && data.sst >= 0 && data.sst <= 100000
+        && data.notes is string && data.notes.size() <= 300
+        && data.imageUrl is string && data.imageUrl.size() <= 2048
+        && data.items is list && data.items.size() <= 50
+        && (data.items.size() == 0 || data.items[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWarranty(data, userId, warrantyId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'productName', 'storeName', 'category',
+          'purchaseDateISO', 'durationLabel', 'expiryDateISO',
+          'linkedReceiptId', 'autoReminder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'productName', 'storeName', 'category',
+          'purchaseDateISO', 'durationLabel', 'expiryDateISO',
+          'linkedReceiptId', 'autoReminder', 'createdAt', 'updatedAt'
+        ])
+        && data.id == warrantyId
+        && isValidDocId(data.id)
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.productName is string && data.productName.size() >= 1 && data.productName.size() <= 120
+        && data.storeName is string && data.storeName.size() >= 1 && data.storeName.size() <= 100
+        && isValidWarrantyCategory(data.category)
+        && isValidDateISO(data.purchaseDateISO)
+        && data.durationLabel is string && data.durationLabel.size() >= 1 && data.durationLabel.size() <= 30
+        && isValidDateISO(data.expiryDateISO)
+        && data.linkedReceiptId is string && data.linkedReceiptId.size() <= 64
+        && data.autoReminder is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/profile/{docId} {
+      allow get: if isValidId(userId) && docId == 'settings' && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(userId) && docId == 'settings' && isOwner(userId)
+        && isValidProfile(incoming(), userId);
+      allow update: if isValidId(userId) && docId == 'settings' && isOwner(userId)
+        && isValidProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'currency', 'dailyReminder', 'cloudBackup',
+          'monthlyBudget', 'budgetMakanan', 'budgetPengangkutan',
+          'budgetBarangDapur', 'budgetLainLain', 'budgetAlert80',
+          'budgetAlertExceeded', 'warrantyAutoReminder', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /users/{userId}/receipts/{receiptId} {
+      allow get: if isValidId(userId) && isValidDocId(receiptId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidDocId(receiptId) && isOwner(userId)
+        && isValidReceipt(incoming(), userId, receiptId)
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(userId) && isValidDocId(receiptId) && isOwner(userId)
+        && isValidReceipt(incoming(), userId, receiptId)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'merchant', 'amount', 'dateISO', 'time', 'category',
+          'paymentMethod', 'sst', 'notes', 'imageUrl', 'items', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidDocId(receiptId) && isOwner(userId);
+    }
+
+    match /users/{userId}/warranties/{warrantyId} {
+      allow get: if isValidId(userId) && isValidDocId(warrantyId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+      allow create: if isValidId(userId) && isValidDocId(warrantyId) && isOwner(userId)
+        && isValidWarranty(incoming(), userId, warrantyId)
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(userId) && isValidDocId(warrantyId) && isOwner(userId)
+        && isValidWarranty(incoming(), userId, warrantyId)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'productName', 'storeName', 'category', 'purchaseDateISO',
+          'durationLabel', 'expiryDateISO', 'linkedReceiptId', 'autoReminder', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidDocId(warrantyId) && isOwner(userId);
+    }
+  }
+}

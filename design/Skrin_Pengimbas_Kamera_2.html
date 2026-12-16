@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Malasdahni — Pengimbas Kamera</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#93000a",
+          "on-tertiary-container": "#00302a",
+          "tertiary": "#00dfc6",
+          "secondary-container": "#b83900",
+          "electric-violet": "#8A2BE2",
+          "surface-container-high": "#252939",
+          "secondary": "#ffb59d",
+          "outline-variant": "#5b3f46",
+          "secondary-fixed-dim": "#ffb59d",
+          "surface-variant": "#303444",
+          "surface-dim": "#0f1321",
+          "on-surface": "#dfe1f6",
+          "inverse-primary": "#ba005c",
+          "on-secondary": "#5d1900",
+          "surface-tint": "#ffb1c5",
+          "error": "#ffb4ab",
+          "secondary-fixed": "#ffdbd0",
+          "on-error": "#690005",
+          "tertiary-fixed-dim": "#00dfc6",
+          "on-secondary-fixed-variant": "#832600",
+          "surface": "#0f1321",
+          "primary-container": "#ff4a8e",
+          "tertiary-fixed": "#41fce2",
+          "on-primary-fixed-variant": "#8f0045",
+          "on-tertiary-fixed": "#00201b",
+          "on-secondary-fixed": "#390c00",
+          "on-secondary-container": "#ffddd2",
+          "inverse-on-surface": "#2c303f",
+          "on-background": "#dfe1f6",
+          "surface-container": "#1b1f2e",
+          "surface-container-lowest": "#090e1c",
+          "inverse-surface": "#dfe1f6",
+          "on-surface-variant": "#e3bdc5",
+          "background": "#0f1321",
+          "primary-fixed-dim": "#ffb1c5",
+          "surface-container-highest": "#303444",
+          "on-error-container": "#ffdad6",
+          "on-primary-container": "#590028",
+          "on-primary-fixed": "#3f001b",
+          "on-tertiary": "#003730",
+          "primary-fixed": "#ffd9e1",
+          "tertiary-container": "#00a391",
+          "primary": "#ffb1c5",
+          "tropical-green": "#00C48C",
+          "on-primary": "#65002f",
+          "surface-container-low": "#171b2a",
+          "outline": "#aa888f",
+          "on-tertiary-fixed-variant": "#005047",
+          "surface-bright": "#353948"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "1.25rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "gutter": "0.75rem",
+          "space-md": "1rem",
+          "space-xl": "2rem"
+        },
+        "fontFamily": {
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    @keyframes scanlineSweep {
+      0% {
+        top: 6%;
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        top: 94%;
+        opacity: 0;
+      }
+    }
+    .animate-scanline {
+      animation: scanlineSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .cyan-frame-glow {
+      box-shadow: 0 0 18px rgba(0, 223, 198, 0.28), inset 0 0 14px rgba(0, 223, 198, 0.12);
+    }
+    .shutter-glow {
+      box-shadow: 0 0 28px rgba(255, 74, 142, 0.48), 0 0 12px rgba(184, 57, 0, 0.35);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<main class="relative w-full h-dvh min-h-[640px] flex flex-col justify-between overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-55 scale-105" data-alt="A dark atmospheric top-down view of a printed paper cafe receipt resting on a sleek matte black table at night, illuminated by subtle neon pink and electric cyan ambient reflections from a nearby city window. The moody scene captures a GTA 6 Vice City dark twilight aesthetic with deep purple-blue shadows, high-contrast highlights, and crisp paper texture." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNFfEfY8gxAY61u9jqAGyRuTA1yK8D2qshn9hamiynWKK78pD1mHN3tUg_z8YKgriDQbz2qEBcxa2FmYaQtjR6Jx5sdRv54_9oVX9ZNk86Ch5un1nd-inS82HH9ne7ER0Y6hyAB4kJRYyGi2BRSkVraG4uUa9oyJjaunBsF-2cw1VQETPmvpjHBETFPnTweCrUlxRvuk1YgiQIB7dW6NvfRsB-Xqlwl9t3COPPrg')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/90 via-surface/35 to-surface-container-lowest/95 pointer-events-none"></div>
+<div class="absolute inset-0 bg-tertiary/30 opacity-0 pointer-events-none transition-opacity duration-150 z-40" id="camera-flash"></div>
+<header class="relative z-20 flex items-center justify-between px-margin pt-space-lg pb-space-md">
+<button aria-label="Tutup pengimbas" class="w-11 h-11 rounded-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-icon="close" onclick="window.history.length &gt; 1 ? window.history.back() : null" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="px-space-md py-space-sm rounded-full bg-surface-container/80 backdrop-blur-md border border-tertiary/35 flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<p class="font-label-lg text-label-lg text-on-surface tracking-wide" id="instruction-text">Letak resit dalam bingkai</p>
+</div>
+<button aria-label="Lampu kilat" class="w-11 h-11 rounded-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-tertiary hover:border-tertiary/50 active:scale-95 transition-all duration-200" data-icon="flash_off" id="flash-toggle" type="button">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+</header>
+<section class="relative z-10 flex-1 flex items-center justify-center px-margin py-space-md">
+<div class="relative w-full max-w-[320px] aspect-[3/4] rounded-xl border border-tertiary/40 bg-surface-container-lowest/20 backdrop-blur-[2px] cyan-frame-glow flex items-center justify-center overflow-hidden">
+<div class="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-tertiary rounded-tl-xl"></div>
+<div class="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-tertiary rounded-tr-xl"></div>
+<div class="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-tertiary rounded-bl-xl"></div>
+<div class="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-tertiary rounded-br-xl"></div>
+<div class="animate-scanline absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-tertiary to-transparent shadow-[0_0_10px_rgba(0,223,198,0.9)]"></div>
+<div class="flex flex-col items-center gap-space-xs text-center px-space-md opacity-70 pointer-events-none">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="receipt_long">receipt_long</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pastikan jumlah &amp; tarikh jelas</span>
+</div>
+</div>
+</section>
+<footer class="relative z-20 flex flex-col items-center justify-center pb-space-xl pt-space-md px-margin">
+<button aria-label="Tangkap" class="group relative w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-primary-container to-secondary-container shutter-glow active:scale-95 transition-all duration-200 flex items-center justify-center" id="capture-btn" type="button">
+<span class="w-full h-full rounded-full border-2 border-on-secondary-container/80 bg-gradient-to-tr from-primary-container to-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" data-icon="photo_camera">photo_camera</span>
+</span>
+</button>
+<span class="mt-space-sm font-label-lg text-label-lg text-on-surface tracking-wide">Tangkap</span>
+</footer>
+</main>
+<script>
+    const captureBtn = document.getElementById('capture-btn');
+    const flashOverlay = document.getElementById('camera-flash');
+    const instructionText = document.getElementById('instruction-text');
+    const flashToggle = document.getElementById('flash-toggle');
+    let flashOn = false;
+
+    flashToggle.addEventListener('click', () => {
+      flashOn = !flashOn;
+      const iconSpan = flashToggle.querySelector('.material-symbols-outlined');
+      iconSpan.textContent = flashOn ? 'flash_on' : 'flash_off';
+      flashToggle.setAttribute('data-icon', flashOn ? 'flash_on' : 'flash_off');
+      flashToggle.classList.toggle('text-tertiary', flashOn);
+      flashToggle.classList.toggle('border-tertiary/60', flashOn);
+    });
+
+    captureBtn.addEventListener('click', () => {
+      flashOverlay.classList.remove('opacity-0');
+      flashOverlay.classList.add('opacity-100');
+      instructionText.textContent = 'Mengimbas resit...';
+
+      setTimeout(() => {
+        flashOverlay.classList.remove('opacity-100');
+        flashOverlay.classList.add('opacity-0');
+      }, 180);
+
+      setTimeout(() => {
+        instructionText.textContent = 'Letak resit dalam bingkai';
+      }, 1400);
+    });
+  </script>
+</body></html>

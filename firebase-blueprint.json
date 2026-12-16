@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tetapan profil, bajet bulanan, dan pilihan peringatan pengguna.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "currency": { "type": "string", "enum": ["MYR", "SGD", "USD"] },
+        "dailyReminder": { "type": "boolean" },
+        "cloudBackup": { "type": "boolean" },
+        "monthlyBudget": { "type": "number" },
+        "budgetMakanan": { "type": "number" },
+        "budgetPengangkutan": { "type": "number" },
+        "budgetBarangDapur": { "type": "number" },
+        "budgetLainLain": { "type": "number" },
+        "budgetAlert80": { "type": "boolean" },
+        "budgetAlertExceeded": { "type": "boolean" },
+        "warrantyAutoReminder": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "currency",
+        "dailyReminder",
+        "cloudBackup",
+        "monthlyBudget",
+        "budgetMakanan",
+        "budgetPengangkutan",
+        "budgetBarangDapur",
+        "budgetLainLain",
+        "budgetAlert80",
+        "budgetAlertExceeded",
+        "warrantyAutoReminder",
+        "updatedAt"
+      ]
+    },
+    "Receipt": {
+      "title": "Receipt",
+      "description": "Rekod resit perbelanjaan pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "merchant": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "amount": { "type": "number" },
+        "dateISO": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "enum": ["Makanan", "Pengangkutan", "Barang Dapur", "Lain-lain"] },
+        "paymentMethod": { "type": "string", "maxLength": 50 },
+        "sst": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "merchant",
+        "amount",
+        "dateISO",
+        "time",
+        "category",
+        "paymentMethod",
+        "sst",
+        "notes",
+        "imageUrl",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Warranty": {
+      "title": "Warranty",
+      "description": "Rekod jaminan produk dan peringatan tamat tempoh.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Elektronik", "Perkakasan Rumah", "Gajet", "Lain-lain"] },
+        "purchaseDateISO": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "durationLabel": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "expiryDateISO": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "linkedReceiptId": { "type": "string", "maxLength": 64 },
+        "autoReminder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "productName",
+        "storeName",
+        "category",
+        "purchaseDateISO",
+        "durationLabel",
+        "expiryDateISO",
+        "linkedReceiptId",
+        "autoReminder",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Tetapan peribadi dan bajet pengguna (docId: settings)"
+    },
+    "/users/{userId}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/Receipt" },
+      "description": "Koleksi resit perbelanjaan milik pengguna"
+    },
+    "/users/{userId}/warranties/{warrantyId}": {
+      "schema": { "$ref": "#/entities/Warranty" },
+      "description": "Koleksi waranti produk milik pengguna"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Skrin Utama - Ringkasan Belanja — Initial Screen
+2. Paparan Gambar Resit Skrin Penuh
+3. Skrin Rekod Penuh
+4. Skrin Utama - Resit Disimpan
+5. Skrin Pengimbas Kamera
+6. Skrin Semak & Simpan
+7. Skrin Butiran Resit
+8. Skrin Profil & Tetapan
+9. Skrin Eksport Rekod
+10. Skrin Tetapan Bajet Bulanan
+11. Skrin Tambah Waranti Baharu
+12. Skrin Peringatan Waranti
+13. Skrin Analisis & Carta Perbelanjaan
+14. Skrin Peringatan Waranti
+15. Skrin Tetapan Bajet Bulanan
+16. Skrin Eksport Rekod
+17. Skrin Profil & Tetapan
+18. Paparan Gambar Resit Skrin Penuh
+19. Skrin Butiran Resit
+20. Skrin Rekod Penuh
+21. Skrin Utama - Resit Disimpan
+22. Skrin Pengimbas Kamera
+23. Skrin Utama - Ringkasan Belanja
+24. Skrin Semak & Simpan
+
+### Navigation Flow
+- Skrin Butiran Resit:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Rekod Penuh (push_back transition)
+  - Element (xpath: `//img`) → Paparan Gambar Resit Skrin Penuh (slide_up transition)
+  - Element (xpath: `//button[contains(., 'Padam Rekod')]`) → Skrin Rekod Penuh (push_back transition)
+- Skrin Tetapan Bajet Bulanan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+  - Element (xpath: `//button[@id='save-budget-btn']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+- Skrin Profil & Tetapan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+  - Element (xpath: `//button[contains(., 'Eksport Rekod')]`) → Skrin Eksport Rekod (push transition)
+  - Element (xpath: `//button[contains(., 'Peringatan Waranti')]`) → Skrin Peringatan Waranti (push transition)
+  - Element (xpath: `//button[contains(., 'Tetapan Bajet Bulanan')]`) → Skrin Tetapan Bajet Bulanan (push transition)
+- Paparan Gambar Resit Skrin Penuh:
+  - Element (xpath: `//button[@id='btn-close']`) → Skrin Butiran Resit (push_back transition)
+- Skrin Utama - Ringkasan Belanja:
+  - Element (xpath: `//button[@aria-label='Akaun']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//a[contains(., 'Analisis')]`) → Skrin Analisis & Carta Perbelanjaan (push transition)
+  - Element (xpath: `//button[contains(., 'Ubah')]`) → Skrin Tetapan Bajet Bulanan (push transition)
+  - Element (xpath: `//button[contains(text(), 'Lihat Semua')]`) → Skrin Rekod Penuh (push transition)
+  - Element (xpath: `//article[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[@id='scan-fab']`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Rekod')]`) → Skrin Rekod Penuh (none transition)
+- Skrin Rekod Penuh:
+  - Element (xpath: `//button[@aria-label='Profil']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//div[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//nav//a[contains(., 'Utama')]`) → Skrin Utama - Ringkasan Belanja (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+- Skrin Tambah Waranti Baharu:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Peringatan Waranti (push_back transition)
+  - Element (xpath: `//button[contains(., 'Pilih Resit Sedia Ada')]`) → Skrin Rekod Penuh (push transition)
+  - Element (xpath: `//button[contains(., 'Imbas Resit Baharu')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//button[contains(., 'Simpan Waranti')]`) → Skrin Peringatan Waranti (push_back transition)
+  - Element (xpath: `//button[contains(text(), 'Batal')]`) → Skrin Peringatan Waranti (push_back transition)
+- Skrin Analisis & Carta Perbelanjaan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+  - Element (xpath: `//nav//a[contains(., 'Utama')]`) → Skrin Utama - Ringkasan Belanja (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Rekod')]`) → Skrin Rekod Penuh (none transition)
+- Skrin Tetapan Bajet Bulanan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+  - Element (xpath: `//button[@id='save-budget-btn']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+- Skrin Utama - Ringkasan Belanja:
+  - Element (xpath: `//button[@aria-label='Akaun']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//a[contains(., 'Analisis')]`) → Skrin Analisis & Carta Perbelanjaan (push transition)
+  - Element (xpath: `//button[contains(., 'Ubah')]`) → Skrin Tetapan Bajet Bulanan (push transition)
+  - Element (xpath: `//button[contains(text(), 'Lihat Semua')]`) → Skrin Rekod Penuh (push transition)
+  - Element (xpath: `//article[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[@id='scan-fab']`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Rekod')]`) → Skrin Rekod Penuh (none transition)
+- Skrin Rekod Penuh:
+  - Element (xpath: `//button[@aria-label='Profil']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//div[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//nav//a[contains(., 'Utama')]`) → Skrin Utama - Ringkasan Belanja (none transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+- Skrin Eksport Rekod:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+- Skrin Utama - Resit Disimpan:
+  - Element (xpath: `//button[@aria-label='Akaun']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//button[contains(text(), 'Lihat Semua')]`) → Skrin Rekod Penuh (push transition)
+  - Element (xpath: `//article[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[@id='scan-fab']`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Rekod')]`) → Skrin Rekod Penuh (none transition)
+- Skrin Pengimbas Kamera:
+  - Element (xpath: `//button[@aria-label='Tutup pengimbas']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+  - Element (xpath: `//button[@id='capture-btn']`) → Skrin Semak & Simpan (push transition)
+- Skrin Semak & Simpan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Pengimbas Kamera (push_back transition)
+  - Element (xpath: `//button[@type='submit']`) → Skrin Utama - Resit Disimpan (push transition)
+  - Element (xpath: `//a[contains(text(), 'Imbas Semula')]`) → Skrin Pengimbas Kamera (push_back transition)
+- Skrin Eksport Rekod:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+- Paparan Gambar Resit Skrin Penuh:
+  - Element (xpath: `//button[@id='btn-close']`) → Skrin Butiran Resit (push_back transition)
+- Skrin Butiran Resit:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Rekod Penuh (push_back transition)
+  - Element (xpath: `//img`) → Paparan Gambar Resit Skrin Penuh (slide_up transition)
+  - Element (xpath: `//button[contains(., 'Padam Rekod')]`) → Skrin Rekod Penuh (push_back transition)
+- Skrin Semak & Simpan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Pengimbas Kamera (push_back transition)
+  - Element (xpath: `//button[@type='submit']`) → Skrin Utama - Resit Disimpan (push transition)
+  - Element (xpath: `//a[contains(text(), 'Imbas Semula')]`) → Skrin Pengimbas Kamera (push_back transition)
+- Skrin Peringatan Waranti:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+  - Element (xpath: `//a[contains(., 'Lihat Resit')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[contains(., 'Tambah Waranti Baharu')]`) → Skrin Tambah Waranti Baharu (slide_up transition)
+- Skrin Profil & Tetapan:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+  - Element (xpath: `//button[contains(., 'Eksport Rekod')]`) → Skrin Eksport Rekod (push transition)
+  - Element (xpath: `//button[contains(., 'Peringatan Waranti')]`) → Skrin Peringatan Waranti (push transition)
+  - Element (xpath: `//button[contains(., 'Tetapan Bajet Bulanan')]`) → Skrin Tetapan Bajet Bulanan (push transition)
+- Skrin Pengimbas Kamera:
+  - Element (xpath: `//button[@aria-label='Tutup pengimbas']`) → Skrin Utama - Ringkasan Belanja (push_back transition)
+  - Element (xpath: `//button[@id='capture-btn']`) → Skrin Semak & Simpan (push transition)
+- Skrin Utama - Resit Disimpan:
+  - Element (xpath: `//button[@aria-label='Akaun']`) → Skrin Profil & Tetapan (push transition)
+  - Element (xpath: `//button[contains(text(), 'Lihat Semua')]`) → Skrin Rekod Penuh (push transition)
+  - Element (xpath: `//article[contains(@class, 'receipt-card')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[@id='scan-fab']`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Imbas')]`) → Skrin Pengimbas Kamera (slide_up transition)
+  - Element (xpath: `//nav//a[contains(., 'Rekod')]`) → Skrin Rekod Penuh (none transition)
+- Skrin Peringatan Waranti:
+  - Element (xpath: `//button[@aria-label='Kembali']`) → Skrin Profil & Tetapan (push_back transition)
+  - Element (xpath: `//a[contains(., 'Lihat Resit')]`) → Skrin Butiran Resit (push transition)
+  - Element (xpath: `//button[contains(., 'Tambah Waranti Baharu')]`) → Skrin Tambah Waranti Baharu (slide_up transition)
+
+Make sure the screen are connected as defined in the navigation flow.

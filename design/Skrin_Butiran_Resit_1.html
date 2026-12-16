@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Butiran Resit — Malasdahni</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#ffb694",
+            "on-primary-fixed": "#3e001e",
+            "on-secondary-fixed-variant": "#7b2f00",
+            "tertiary": "#00dbe9",
+            "on-error": "#690005",
+            "inverse-on-surface": "#322e40",
+            "surface-bright": "#3a3749",
+            "on-secondary": "#571f00",
+            "secondary-container": "#c55002",
+            "on-primary-fixed-variant": "#8e004c",
+            "outline-variant": "#5a3f48",
+            "surface-container-lowest": "#0f0c1c",
+            "surface-container-highest": "#363244",
+            "inverse-surface": "#e6dff7",
+            "primary-container": "#ff4799",
+            "surface-container-high": "#2b2839",
+            "surface-dim": "#141121",
+            "primary": "#ffb0c9",
+            "on-tertiary-container": "#002f33",
+            "surface-container-low": "#1c192a",
+            "primary-fixed": "#ffd9e3",
+            "on-secondary-container": "#fffbff",
+            "on-primary-container": "#58002d",
+            "primary-fixed-dim": "#ffb0c9",
+            "on-tertiary": "#00363a",
+            "tertiary-fixed": "#7df4ff",
+            "tertiary-fixed-dim": "#00dbe9",
+            "secondary-fixed-dim": "#ffb694",
+            "on-tertiary-fixed": "#002022",
+            "on-primary": "#640034",
+            "on-tertiary-fixed-variant": "#004f54",
+            "on-background": "#e6dff7",
+            "surface-tint": "#ffb0c9",
+            "outline": "#a98891",
+            "secondary-fixed": "#ffdbcc",
+            "on-surface-variant": "#e2bdc7",
+            "error-container": "#93000a",
+            "surface-variant": "#363244",
+            "on-error-container": "#ffdad6",
+            "background": "#141121",
+            "inverse-primary": "#b90066",
+            "error": "#ffb4ab",
+            "surface-container": "#211d2e",
+            "tertiary-container": "#00a0aa",
+            "on-secondary-fixed": "#351000",
+            "on-surface": "#e6dff7",
+            "surface": "#141121"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .neon-cyan-glow {
+      box-shadow: 0 0 14px rgba(0, 219, 233, 0.28);
+    }
+    .neon-pink-glow {
+      box-shadow: 0 0 16px rgba(255, 71, 153, 0.35);
+    }
+    .text-cyan-glow {
+      text-shadow: 0 0 16px rgba(0, 219, 233, 0.45);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Neon Twilight Background Orbs -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-tertiary/15 blur-3xl"></div>
+<div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-secondary-container/15 blur-3xl"></div>
+</div>
+<!-- Top App Bar (Task-Focused Sub-page) -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 backdrop-blur-md shadow-lg shadow-surface-container-lowest/50">
+<div class="max-w-2xl mx-auto flex justify-between items-center px-margin py-space-sm">
+<button aria-label="Kembali" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" onclick="history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Butiran Resit</h1>
+<button aria-label="Edit Resit" class="w-10 h-10 rounded-full flex items-center justify-center text-tertiary hover:bg-surface-container-high active:scale-95 transition-all duration-200" onclick="showToast('Mod edit dibuka')" type="button">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-2xl mx-auto px-margin pt-space-lg pb-space-xl flex flex-col gap-space-lg">
+<!-- Main Summary Card -->
+<section class="bg-surface-container/75 backdrop-blur-xl rounded-xl p-space-md border border-outline-variant/30 shadow-xl shadow-surface-container-lowest/40">
+<div class="flex items-start gap-space-md">
+<!-- Receipt Thumbnail Preview with Neon Cyan Glow -->
+<div class="relative shrink-0 w-20 h-28 rounded-lg overflow-hidden border-2 border-tertiary neon-cyan-glow bg-surface-container-lowest">
+<img class="w-full h-full object-cover" data-alt="A close-up photograph of a printed thermal paper coffee shop receipt resting on a dark purple-blue desk surface. Subtle neon cyan and magenta ambient light reflects softly off the paper edges, matching a nocturnal Vice City cyberpunk UI aesthetic. The receipt text is crisp and legible in high-contrast dark mode lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKLgjzv8B7MKaYH8jd8rHEKR8UD6uaXzeVjLOROvjbPpf3WR8LTKDct7h-C4fX36OvkamzK1k1Ihdbzn3icfBFSpPyJY4b6qWDJzxlw1Zil5fxVLlPhXtyLt0CzE4NH5j2wLdGLGY-vDUvb5d2x8Wljsfhxt-suqk_hCCoiHO9yjwiUdM6SndTNZhf_ulGREhgUlLz0Sp8ayP7m-SP3D6xINxGnvgvDlRs6rXOFw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/60 via-transparent to-transparent pointer-events-none"></div>
+</div>
+<!-- Store Info & Total -->
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-space-sm flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Zus Coffee</h2>
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-lg bg-tertiary/15 border border-tertiary/40 text-tertiary font-label-sm text-label-sm">
+                Makanan
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+              16 Dis 2026 • 10:42 PG
+            </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-outline-variant/20 flex items-baseline justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Jumlah</span>
+<span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-tertiary text-cyan-glow">
+              RM 12.90
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Item List Card -->
+<section class="bg-surface-container/75 backdrop-blur-xl rounded-xl p-space-md border border-outline-variant/30 shadow-xl shadow-surface-container-lowest/40">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Senarai Item</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 item</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-md py-space-xs">
+<span class="font-body-md text-body-md text-on-surface">Spanish Latte (Sejuk)</span>
+<span class="font-body-md text-body-md font-medium text-on-surface shrink-0">RM 10.90</span>
+</div>
+<div class="flex items-center justify-between gap-space-md py-space-xs">
+<span class="font-body-md text-body-md text-on-surface">Sirap Karamel Tambahan</span>
+<span class="font-body-md text-body-md font-medium text-on-surface shrink-0">RM 2.00</span>
+</div>
+</div>
+<!-- Subtle Divider -->
+<div class="my-space-md border-t border-outline-variant/25"></div>
+<!-- Totals Breakdown -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Subjumlah</span>
+<span class="font-body-sm text-body-sm text-on-surface">RM 12.90</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Caj SST (0%)</span>
+<span class="font-body-sm text-body-sm text-on-surface">RM 0.00</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Jumlah Dibayar</span>
+<span class="font-headline-sm text-headline-sm text-tertiary">RM 12.90</span>
+</div>
+</div>
+</section>
+<!-- Additional Info Card -->
+<section class="bg-surface-container/75 backdrop-blur-xl rounded-xl p-space-md border border-outline-variant/30 shadow-xl shadow-surface-container-lowest/40 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kaedah Bayaran</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">TNG eWallet</span>
+</div>
+<div class="border-t border-outline-variant/20"></div>
+<div class="flex items-start justify-between gap-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">Nota</span>
+<span class="font-body-md text-body-md text-on-surface text-right">Kopi pagi sebelum mesyuarat</span>
+</div>
+</section>
+<!-- Bottom Action Buttons -->
+<section class="grid grid-cols-2 gap-gutter pt-space-sm">
+<button class="w-full py-3 px-space-md rounded-lg bg-surface-container/80 border border-tertiary neon-cyan-glow text-tertiary font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-tertiary/10 active:scale-95 transition-all duration-200" onclick="showToast('Membuka penyunting resit...')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>Edit Resit</span>
+</button>
+<button class="w-full py-3 px-space-md rounded-lg bg-gradient-to-r from-primary-container to-secondary-container neon-pink-glow text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:opacity-95 active:scale-95 transition-all duration-200" onclick="showToast('Rekod resit dipadam')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Padam Rekod</span>
+</button>
+</section>
+</main>
+<!-- Lightweight Toast Feedback -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 px-space-md py-space-sm rounded-full bg-surface-container-highest/95 backdrop-blur-md border border-tertiary/40 text-on-surface font-label-md text-label-md opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="toast">
+    Tindakan berjaya
+  </div>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tambah Waranti Baharu - Malasdahni</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#dfe1f6",
+            "tertiary-container": "#00a391",
+            "outline-variant": "#5b3f46",
+            "surface-dim": "#0f1321",
+            "on-error": "#690005",
+            "secondary": "#ffb59d",
+            "primary-container": "#ff4a8e",
+            "on-secondary": "#5d1900",
+            "on-secondary-fixed": "#390c00",
+            "on-tertiary-fixed-variant": "#005047",
+            "primary-fixed": "#ffd9e1",
+            "tropical-green": "#00C48C",
+            "background": "#0f1321",
+            "inverse-surface": "#dfe1f6",
+            "surface-variant": "#303444",
+            "surface-tint": "#ffb1c5",
+            "tertiary-fixed": "#41fce2",
+            "surface-container-highest": "#303444",
+            "secondary-container": "#b83900",
+            "electric-violet": "#8A2BE2",
+            "on-surface": "#dfe1f6",
+            "tertiary": "#00dfc6",
+            "outline": "#aa888f",
+            "surface-container": "#1b1f2e",
+            "surface-container-lowest": "#090e1c",
+            "inverse-on-surface": "#2c303f",
+            "on-primary-container": "#590028",
+            "on-primary-fixed-variant": "#8f0045",
+            "surface-bright": "#353948",
+            "secondary-fixed": "#ffdbd0",
+            "primary": "#ffb1c5",
+            "on-surface-variant": "#e3bdc5",
+            "inverse-primary": "#ba005c",
+            "error-container": "#93000a",
+            "on-primary": "#65002f",
+            "primary-fixed-dim": "#ffb1c5",
+            "surface-container-low": "#171b2a",
+            "on-tertiary-container": "#00302a",
+            "surface": "#0f1321",
+            "tertiary-fixed-dim": "#00dfc6",
+            "surface-container-high": "#252939",
+            "on-tertiary-fixed": "#00201b",
+            "on-tertiary": "#003730",
+            "on-secondary-fixed-variant": "#832600",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "on-secondary-container": "#ffddd2",
+            "on-primary-fixed": "#3f001b",
+            "secondary-fixed-dim": "#ffb59d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .neon-teal-glow {
+      box-shadow: 0 0 14px rgba(0, 229, 204, 0.28);
+    }
+    .neon-pink-glow {
+      box-shadow: 0 6px 20px rgba(255, 74, 142, 0.35);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen relative overflow-x-hidden selection:bg-tertiary/30 selection:text-tertiary">
+<!-- Ambient Vice Dusk Neon Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 -left-20 w-72 h-72 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 bg-electric-violet/15 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 left-1/4 w-72 h-72 bg-tertiary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- TopAppBar (Task-Focused: Back button + Centered Title, No BottomNavBar) -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 backdrop-blur-md">
+<div class="max-w-md mx-auto flex justify-between items-center px-margin py-space-sm">
+<button aria-label="Kembali" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight text-center">Tambah Waranti Baharu</h1>
+<div class="w-10"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 max-w-md mx-auto px-margin pt-space-lg pb-space-xl space-y-space-lg">
+<!-- 2. Bahagian Pautan Resit (Pilihan) -->
+<section class="bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pautan Resit</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-space-sm py-space-xs rounded-full">Pilihan</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter mt-space-sm">
+<button class="receipt-link-btn flex flex-col items-center justify-center gap-space-sm p-space-md rounded-xl bg-surface-container-low/90 border border-outline-variant/40 hover:border-tertiary/60 hover:bg-surface-container-high active:scale-95 transition-all duration-200 text-center group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary group-hover:bg-tertiary/15 transition-colors">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Pilih Resit Sedia Ada</span>
+</button>
+<button class="receipt-link-btn flex flex-col items-center justify-center gap-space-sm p-space-md rounded-xl bg-surface-container-low/90 border border-outline-variant/40 hover:border-primary-container/60 hover:bg-surface-container-high active:scale-95 transition-all duration-200 text-center group" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container group-hover:bg-primary-container/15 transition-colors">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Imbas Resit Baharu</span>
+</button>
+</div>
+</section>
+<!-- 3. Bahagian Butiran Produk -->
+<section class="bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md space-y-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Butiran Produk</h2>
+<!-- Nama Produk -->
+<div class="space-y-space-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="product-name">Nama Produk</label>
+<input class="w-full bg-surface-container-lowest/90 border border-outline-variant/40 rounded-lg px-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all" id="product-name" placeholder="Contoh: Apple AirPods Pro (Gen 2)" type="text" value="Apple AirPods Pro (Gen 2)"/>
+</div>
+<!-- Nama Kedai -->
+<div class="space-y-space-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="store-name">Nama Kedai</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px] pointer-events-none">storefront</span>
+<input class="w-full bg-surface-container-lowest/90 border border-outline-variant/40 rounded-lg pl-11 pr-space-md py-space-sm font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all" id="store-name" placeholder="Contoh: Switch" type="text" value="Switch"/>
+</div>
+</div>
+<!-- Kategori -->
+<div class="space-y-space-sm">
+<span class="block font-label-md text-label-md text-on-surface-variant">Kategori</span>
+<div class="flex flex-wrap gap-space-sm" id="category-chips">
+<button class="chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-tertiary bg-tertiary/15 text-tertiary neon-teal-glow transition-all active:scale-95" data-active="true" type="button">
+            Elektronik
+          </button>
+<button class="chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95" data-active="false" type="button">
+            Perkakasan Rumah
+          </button>
+<button class="chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95" data-active="false" type="button">
+            Gajet
+          </button>
+<button class="chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95" data-active="false" type="button">
+            Lain-lain
+          </button>
+</div>
+</div>
+</section>
+<!-- 4. Bahagian Tempoh Waranti -->
+<section class="bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md space-y-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tempoh Waranti</h2>
+<!-- Tarikh Pembelian -->
+<div class="space-y-space-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="purchase-date">Tarikh Pembelian</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-tertiary text-[20px] pointer-events-none">calendar_today</span>
+<input class="w-full bg-surface-container-lowest/90 border border-outline-variant/40 rounded-lg pl-11 pr-space-md py-space-sm font-body-md text-body-md text-on-surface focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all" id="purchase-date" type="text" value="15 Jan 2026"/>
+</div>
+</div>
+<!-- Cip Pilihan Pantas Tempoh Waranti -->
+<div class="space-y-space-sm">
+<span class="block font-label-md text-label-md text-on-surface-variant">Tempoh Waranti</span>
+<div class="grid grid-cols-4 gap-space-sm" id="duration-chips">
+<button class="duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95 text-center" data-active="false" data-duration="6 Bulan" data-expiry="15 Jul 2026" type="button">
+            6 Bulan
+          </button>
+<button class="duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-tertiary bg-tertiary/15 text-tertiary neon-teal-glow transition-all active:scale-95 text-center" data-active="true" data-duration="1 Tahun" data-expiry="15 Jan 2027" type="button">
+            1 Tahun
+          </button>
+<button class="duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95 text-center" data-active="false" data-duration="2 Tahun" data-expiry="15 Jan 2028" type="button">
+            2 Tahun
+          </button>
+<button class="duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95 text-center" data-active="false" data-duration="Tersuai" data-expiry="Pilih Tarikh" type="button">
+            Tersuai
+          </button>
+</div>
+</div>
+<!-- Paparan Tarikh Tamat Waranti -->
+<div class="flex items-center justify-between bg-surface-container-lowest/90 border border-tertiary/40 rounded-lg px-space-md py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">event_available</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tarikh Tamat Waranti</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-tertiary" id="expiry-date-display">15 Jan 2027</span>
+</div>
+</section>
+<!-- 5. Bahagian Peringatan -->
+<section class="bg-surface-container/75 backdrop-blur-xl border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md">
+<div class="space-y-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Peringatan Automatik</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hantar notifikasi 30 hari sebelum waranti tamat</p>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-tertiary transition-colors duration-200 ease-in-out focus:outline-none neon-teal-glow" id="reminder-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-background shadow transition duration-200 ease-in-out translate-x-5"></span>
+</button>
+</section>
+<!-- 6. Bahagian Bawah -->
+<section class="pt-space-sm space-y-space-md">
+<button class="w-full py-space-md px-space-lg rounded-lg bg-gradient-to-r from-primary-container to-tertiary-container text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-sm neon-pink-glow hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">check</span>
+<span>Simpan Waranti</span>
+</button>
+<div class="text-center">
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface py-space-xs px-space-md transition-colors" type="button">
+          Batal
+        </button>
+</div>
+</section>
+</main>
+<script>
+    // Category chips interaction
+    const categoryButtons = document.querySelectorAll('#category-chips .chip-btn');
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach(b => {
+          b.dataset.active = 'false';
+          b.className = 'chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95';
+        });
+        btn.dataset.active = 'true';
+        btn.className = 'chip-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md border border-tertiary bg-tertiary/15 text-tertiary neon-teal-glow transition-all active:scale-95';
+      });
+    });
+
+    // Duration chips interaction & expiry date update
+    const durationButtons = document.querySelectorAll('#duration-chips .duration-btn');
+    const expiryDisplay = document.getElementById('expiry-date-display');
+    durationButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        durationButtons.forEach(b => {
+          b.dataset.active = 'false';
+          b.className = 'duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-outline-variant/40 bg-surface-container-lowest/80 text-on-surface-variant hover:text-on-surface hover:border-outline transition-all active:scale-95 text-center';
+        });
+        btn.dataset.active = 'true';
+        btn.className = 'duration-btn py-space-xs px-space-sm rounded-lg font-label-md text-label-md border border-tertiary bg-tertiary/15 text-tertiary neon-teal-glow transition-all active:scale-95 text-center';
+        if (btn.dataset.expiry) {
+          expiryDisplay.textContent = btn.dataset.expiry;
+        }
+      });
+    });
+
+    // Reminder toggle switch interaction
+    const reminderToggle = document.getElementById('reminder-toggle');
+    const toggleKnob = reminderToggle.querySelector('span');
+    reminderToggle.addEventListener('click', () => {
+      const isChecked = reminderToggle.getAttribute('aria-checked') === 'true';
+      reminderToggle.setAttribute('aria-checked', String(!isChecked));
+      if (!isChecked) {
+        reminderToggle.classList.remove('bg-surface-container-highest');
+        reminderToggle.classList.add('bg-tertiary', 'neon-teal-glow');
+        toggleKnob.classList.remove('translate-x-0');
+        toggleKnob.classList.add('translate-x-5');
+      } else {
+        reminderToggle.classList.remove('bg-tertiary', 'neon-teal-glow');
+        reminderToggle.classList.add('bg-surface-container-highest');
+        toggleKnob.classList.remove('translate-x-5');
+        toggleKnob.classList.add('translate-x-0');
+      }
+    });
+  </script>
+</body></html>

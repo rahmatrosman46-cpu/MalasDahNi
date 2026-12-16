@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Malasdahni - Paparan Resit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#3a3749",
+            "on-surface": "#e6dff7",
+            "surface-container": "#211d2e",
+            "surface-dim": "#141121",
+            "on-primary": "#640034",
+            "outline": "#a98891",
+            "on-secondary-fixed-variant": "#7b2f00",
+            "primary-fixed": "#ffd9e3",
+            "on-primary-fixed-variant": "#8e004c",
+            "on-primary-fixed": "#3e001e",
+            "on-tertiary": "#00363a",
+            "inverse-on-surface": "#322e40",
+            "on-secondary-fixed": "#351000",
+            "secondary": "#ffb694",
+            "on-tertiary-fixed": "#002022",
+            "tertiary-fixed-dim": "#00dbe9",
+            "on-tertiary-fixed-variant": "#004f54",
+            "on-surface-variant": "#e2bdc7",
+            "surface-variant": "#363244",
+            "primary-container": "#ff4799",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "tertiary": "#00dbe9",
+            "on-background": "#e6dff7",
+            "surface": "#141121",
+            "primary": "#ffb0c9",
+            "secondary-fixed-dim": "#ffb694",
+            "tertiary-fixed": "#7df4ff",
+            "on-tertiary-container": "#002f33",
+            "inverse-primary": "#b90066",
+            "secondary-container": "#c55002",
+            "on-secondary-container": "#fffbff",
+            "inverse-surface": "#e6dff7",
+            "background": "#141121",
+            "on-error": "#690005",
+            "surface-container-high": "#2b2839",
+            "on-primary-container": "#58002d",
+            "primary-fixed-dim": "#ffb0c9",
+            "surface-container-lowest": "#0f0c1c",
+            "secondary-fixed": "#ffdbcc",
+            "surface-container-highest": "#363244",
+            "on-secondary": "#571f00",
+            "error-container": "#93000a",
+            "tertiary-container": "#00a0aa",
+            "outline-variant": "#5a3f48",
+            "surface-container-low": "#1c192a",
+            "surface-tint": "#ffb0c9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "margin": "1.25rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .neon-cyan-glow {
+      box-shadow: 0 0 18px rgba(0, 219, 233, 0.25), inset 0 0 12px rgba(0, 219, 233, 0.08);
+    }
+    .neon-pink-orange-gradient {
+      background: linear-gradient(135deg, #ff4799 0%, #c55002 100%);
+    }
+    .neon-pink-orange-glow:active {
+      box-shadow: 0 0 20px rgba(255, 71, 153, 0.45);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col justify-between overflow-hidden select-none relative">
+<!-- Ambient Neon Twilight Glows -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-tertiary/15 blur-3xl"></div>
+</div>
+<!-- Top Overlay Bar -->
+<header class="fixed top-0 left-0 right-0 z-30 bg-surface-container/75 backdrop-blur-md px-margin py-space-md flex items-center justify-between">
+<!-- Close Button -->
+<button aria-label="Tutup" class="w-10 h-10 rounded-full bg-surface-container-high/80 border border-tertiary/40 flex items-center justify-center text-on-surface hover:border-tertiary hover:text-tertiary active:scale-95 transition-all duration-200" id="btn-close">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<!-- Title -->
+<div class="flex flex-col items-center text-center px-space-sm">
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Zus Coffee • 16 Dis 2026</h1>
+<span class="font-label-sm text-label-sm text-tertiary">Resit Digital • RM 28.50</span>
+</div>
+<!-- Top Right Actions -->
+<div class="flex items-center gap-space-sm">
+<button aria-label="Muat Turun" class="w-10 h-10 rounded-full bg-surface-container-high/80 border border-outline-variant/40 flex items-center justify-center text-on-surface hover:border-tertiary hover:text-tertiary active:scale-95 transition-all duration-200" id="btn-top-download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button aria-label="Kongsi" class="w-10 h-10 rounded-full bg-surface-container-high/80 border border-outline-variant/40 flex items-center justify-center text-on-surface hover:border-tertiary hover:text-tertiary active:scale-95 transition-all duration-200" id="btn-top-share">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</header>
+<!-- Center Receipt Image Viewer -->
+<main class="relative z-10 flex-1 flex items-center justify-center px-margin pt-24 pb-36 overflow-auto">
+<div class="relative max-w-md w-full rounded-xl border border-tertiary/70 neon-cyan-glow bg-surface-container-low/60 p-space-xs transition-transform duration-200 ease-out origin-center" id="receipt-frame">
+<!-- Corner Accents -->
+<div class="pointer-events-none absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-tertiary rounded-tl-sm"></div>
+<div class="pointer-events-none absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-tertiary rounded-tr-sm"></div>
+<div class="pointer-events-none absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-tertiary rounded-bl-sm"></div>
+<div class="pointer-events-none absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-tertiary rounded-br-sm"></div>
+<img class="w-full max-h-[548px] object-contain rounded-lg bg-surface-container" data-alt="A crisp, high-resolution vertical photograph of a Malaysian coffee shop paper receipt from Zus Coffee dated 16 Dis 2026, resting on a dark purple-blue glass surface. Subtle neon pink and electric cyan ambient light reflects softly off the edges of the paper, matching a sleek Neon Twilight Vice City dark-mode aesthetic." id="receipt-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9OpW7meCqjBHL0o2RxRP58kwPCfNHT4rNK_Vcg7ExqHQGiAEHiLFdlzfKRejy2bGfRatrZbkrXR16o5yy-p-lwFDHlwUFIfGvaeoP-Jn9Qkf6H-aUbFzs8G-T8nu3x4wco0LI5Hnk9rKGShKIidy3QHXrW28iSg5B9P0_aE4bHIZ86rZZwa16xiVFYeFgfEHZMXWZEeH4xdR31c1IZn7i7ebnmWKMIdh9ogOmTg"/>
+</div>
+</main>
+<!-- Bottom Overlay Bar -->
+<footer class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container/80 backdrop-blur-lg px-margin py-space-md flex flex-col gap-space-md">
+<!-- Zoom Controls -->
+<div class="flex items-center justify-center">
+<div class="inline-flex items-center gap-space-sm bg-surface-container-high/80 border border-tertiary/30 rounded-full px-space-sm py-space-xs backdrop-blur-md">
+<button aria-label="Zum Keluar" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-bright hover:text-tertiary active:scale-95 transition-all" id="btn-zoom-out">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-md text-label-md text-tertiary min-w-[3.25rem] text-center" id="zoom-label">100%</span>
+<button aria-label="Zum Masuk" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-bright hover:text-tertiary active:scale-95 transition-all" id="btn-zoom-in">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Primary & Secondary Action Buttons -->
+<div class="grid grid-cols-2 gap-gutter max-w-md w-full mx-auto">
+<button class="neon-pink-orange-gradient neon-pink-orange-glow rounded-lg py-space-sm px-space-md flex items-center justify-center gap-space-sm text-on-secondary-container font-label-lg text-label-lg active:scale-95 transition-all duration-200" id="btn-bottom-download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Muat Turun</span>
+</button>
+<button class="bg-surface-container-high/80 border border-tertiary/50 rounded-lg py-space-sm px-space-md flex items-center justify-center gap-space-sm text-on-surface font-label-lg text-label-lg hover:border-tertiary hover:text-tertiary active:scale-95 transition-all duration-200" id="btn-bottom-share">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Kongsi</span>
+</button>
+</div>
+</footer>
+<!-- Toast Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-surface-container-high/95 border border-tertiary text-on-surface font-label-md text-label-md px-space-md py-space-sm rounded-full neon-cyan-glow opacity-0 pointer-events-none transition-opacity duration-200" id="toast">
+    Tindakan berjaya
+  </div>
+<script>
+    const receiptFrame = document.getElementById('receipt-frame');
+    const zoomLabel = document.getElementById('zoom-label');
+    const toast = document.getElementById('toast');
+    let zoomLevel = 100;
+
+    function updateZoom() {
+      zoomLabel.textContent = zoomLevel + '%';
+      receiptFrame.style.transform = `scale(${zoomLevel / 100})`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => {
+      if (zoomLevel < 200) {
+        zoomLevel += 25;
+        updateZoom();
+      }
+    });
+
+    document.getElementById('btn-zoom-out').addEventListener('click', () => {
+      if (zoomLevel > 50) {
+        zoomLevel -= 25;
+        updateZoom();
+      }
+    });
+
+    document.getElementById('btn-close').addEventListener('click', () => {
+      showToast('Menutup paparan resit...');
+    });
+
+    ['btn-top-download', 'btn-bottom-download'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        showToast('Resit dimuat turun ke peranti');
+      });
+    });
+
+    ['btn-top-share', 'btn-bottom-share'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        showToast('Pautan resit sedia untuk dikongsi');
+      });
+    });
+  </script>
+</body></html>

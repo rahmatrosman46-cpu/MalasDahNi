@@ -1,0 +1,465 @@
+<!DOCTYPE html><html class="dark" lang="ms"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Malasdahni - Rekod Perbelanjaan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#93000a",
+          "on-tertiary-container": "#00302a",
+          "tertiary": "#00dfc6",
+          "secondary-container": "#b83900",
+          "electric-violet": "#8A2BE2",
+          "surface-container-high": "#252939",
+          "secondary": "#ffb59d",
+          "outline-variant": "#5b3f46",
+          "secondary-fixed-dim": "#ffb59d",
+          "surface-variant": "#303444",
+          "surface-dim": "#0f1321",
+          "on-surface": "#dfe1f6",
+          "inverse-primary": "#ba005c",
+          "on-secondary": "#5d1900",
+          "surface-tint": "#ffb1c5",
+          "error": "#ffb4ab",
+          "secondary-fixed": "#ffdbd0",
+          "on-error": "#690005",
+          "tertiary-fixed-dim": "#00dfc6",
+          "on-secondary-fixed-variant": "#832600",
+          "surface": "#0f1321",
+          "primary-container": "#ff4a8e",
+          "tertiary-fixed": "#41fce2",
+          "on-primary-fixed-variant": "#8f0045",
+          "on-tertiary-fixed": "#00201b",
+          "on-secondary-fixed": "#390c00",
+          "on-secondary-container": "#ffddd2",
+          "inverse-on-surface": "#2c303f",
+          "on-background": "#dfe1f6",
+          "surface-container": "#1b1f2e",
+          "surface-container-lowest": "#090e1c",
+          "inverse-surface": "#dfe1f6",
+          "on-surface-variant": "#e3bdc5",
+          "background": "#0f1321",
+          "primary-fixed-dim": "#ffb1c5",
+          "surface-container-highest": "#303444",
+          "on-error-container": "#ffdad6",
+          "on-primary-container": "#590028",
+          "on-primary-fixed": "#3f001b",
+          "on-tertiary": "#003730",
+          "primary-fixed": "#ffd9e1",
+          "tertiary-container": "#00a391",
+          "primary": "#ffb1c5",
+          "tropical-green": "#00C48C",
+          "on-primary": "#65002f",
+          "surface-container-low": "#171b2a",
+          "outline": "#aa888f",
+          "on-tertiary-fixed-variant": "#005047",
+          "surface-bright": "#353948"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "1.25rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "gutter": "0.75rem",
+          "space-md": "1rem",
+          "space-xl": "2rem"
+        },
+        "fontFamily": {
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .neon-cyan-glow {
+      box-shadow: 0 0 12px rgba(0, 223, 198, 0.28);
+    }
+    .glass-card {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen relative overflow-x-hidden pb-24" data-new-gr-c-s-check-loaded="14.1174.0" data-gr-ext-installed="">
+<!-- Ambient Neon Twilight Background Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-primary-container/20 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-tertiary/15 blur-3xl"></div>
+<div class="absolute bottom-16 left-1/4 w-64 h-64 rounded-full bg-secondary-container/15 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-none">
+<div class="flex justify-between items-center w-full px-margin py-space-sm max-w-5xl mx-auto">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Resit" class="p-space-xs rounded-lg text-primary dark:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</button>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface tracking-tight">Malasdahni</span>
+</div>
+<button aria-label="Profil" class="p-space-xs rounded-full text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 max-w-5xl mx-auto px-margin pt-space-md space-y-space-lg">
+<!-- Summary & Search Section -->
+<section class="space-y-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Rekod Perbelanjaan</h1>
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container/80 glass-card border border-tertiary/40 neon-cyan-glow">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-label-md font-label-md text-on-surface">Disember 2026 • <span class="text-tertiary">RM 495.50</span></span>
+</div>
+</div>
+<!-- Glassmorphism Search Bar -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-11 pr-space-md py-3 rounded-lg bg-surface-container/75 glass-card border border-outline-variant/40 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all duration-200" id="searchInput" placeholder="Cari kedai atau kategori..." type="text">
+</div>
+<!-- Horizontal Scrollable Category Filter Pills -->
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-space-xs pr-6" id="categoryFilters">
+<button class="category-pill shrink-0 rounded-lg font-label-md bg-tertiary/15 text-tertiary border border-tertiary neon-cyan-glow transition-all duration-200 active:scale-95 px-3 py-1.5 text-xs whitespace-nowrap" data-category="Semua" type="button">
+          Semua
+        </button>
+<button class="category-pill shrink-0 rounded-lg font-label-md bg-surface-container/70 text-on-surface-variant border border-outline-variant/30 hover:border-tertiary/50 hover:text-on-surface transition-all duration-200 active:scale-95 px-3 py-1.5 text-xs whitespace-nowrap" data-category="Makanan" type="button">
+          Makanan
+        </button>
+<button class="category-pill shrink-0 rounded-lg font-label-md bg-surface-container/70 text-on-surface-variant border border-outline-variant/30 hover:border-tertiary/50 hover:text-on-surface transition-all duration-200 active:scale-95 px-3 py-1.5 text-xs whitespace-nowrap" data-category="Pengangkutan" type="button">
+          Pengangkutan
+        </button>
+<button class="category-pill shrink-0 rounded-lg font-label-md bg-surface-container/70 text-on-surface-variant border border-outline-variant/30 hover:border-tertiary/50 hover:text-on-surface transition-all duration-200 active:scale-95 px-3 py-1.5 text-xs whitespace-nowrap" data-category="Barang Dapur" type="button">
+          Barang Dapur
+        </button>
+<button class="category-pill shrink-0 rounded-lg font-label-md bg-surface-container/70 text-on-surface-variant border border-outline-variant/30 hover:border-tertiary/50 hover:text-on-surface transition-all duration-200 active:scale-95 px-3 py-1.5 text-xs whitespace-nowrap" data-category="Lain-lain" type="button">
+          Lain-lain
+        </button>
+</div>
+</section>
+<!-- Receipt List Grouped by Date -->
+<section class="space-y-space-lg" id="receiptList">
+<!-- Group: 16 Dis 2026 -->
+<div class="date-group space-y-space-sm">
+<h2 class="text-label-md font-label-md text-on-surface-variant px-space-xs">16 Dis 2026</h2>
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Makanan" data-merchant="Zus Coffee">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="local_cafe">local_cafe</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">Zus Coffee</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Makanan • 16 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 12.90</p>
+</div>
+</div>
+<!-- Group: 15 Dis 2026 -->
+<div class="date-group space-y-space-sm">
+<h2 class="text-label-md font-label-md text-on-surface-variant px-space-xs">15 Dis 2026</h2>
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Makanan" data-merchant="Restoran Pelita">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">Restoran Pelita</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Makanan • 15 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 18.50</p>
+</div>
+</div>
+<!-- Group: 14 Dis 2026 -->
+<div class="date-group space-y-space-sm">
+<h2 class="text-label-md font-label-md text-on-surface-variant px-space-xs">14 Dis 2026</h2>
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Pengangkutan" data-merchant="Petronas">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-tertiary/15 border border-tertiary/40 flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined" data-icon="local_gas_station">local_gas_station</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">Petronas</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Pengangkutan • 14 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 50.00</p>
+</div>
+</div>
+<!-- Group: 13 Dis 2026 -->
+<div class="date-group space-y-space-sm">
+<h2 class="text-label-md font-label-md text-on-surface-variant px-space-xs">13 Dis 2026</h2>
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Barang Dapur" data-merchant="Jaya Grocer">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-secondary-container/25 border border-secondary/40 flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">Jaya Grocer</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Barang Dapur • 13 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 64.20</p>
+</div>
+</div>
+<!-- Group: 10 Dis 2026 -->
+<div class="date-group space-y-space-sm">
+<h2 class="text-label-md font-label-md text-on-surface-variant px-space-xs">10 Dis 2026</h2>
+<div class="space-y-space-sm">
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Pengangkutan" data-merchant="GrabCar">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-tertiary/15 border border-tertiary/40 flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">GrabCar</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Pengangkutan • 10 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 24.00</p>
+</div>
+<div class="receipt-card glass-card bg-surface-container/75 border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between gap-space-md hover:border-tertiary/50 transition-all duration-200" data-category="Lain-lain" data-merchant="Watsons">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-highest/80 border border-outline/40 flex items-center justify-center shrink-0 text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div class="min-w-0">
+<p class="text-headline-sm font-headline-sm text-on-surface truncate">Watsons</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Lain-lain • 10 Dis</p>
+</div>
+</div>
+<p class="text-headline-md font-headline-md text-on-surface shrink-0">RM 45.90</p>
+</div>
+</div>
+</div>
+<!-- Empty State -->
+<div class="hidden glass-card bg-surface-container/60 border border-outline-variant/25 rounded-xl p-space-xl text-center space-y-space-sm" id="emptyState">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl" data-icon="receipt_long">receipt_long</span>
+<p class="text-headline-sm font-headline-sm text-on-surface">Tiada rekod dijumpai</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Cuba kata kunci atau kategori lain.</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-sm bg-surface-container/85 dark:bg-surface-container/85 backdrop-blur-lg shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm">Utama</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-space-md py-space-xs hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span class="text-label-sm font-label-sm">Imbas</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 dark:bg-primary-container/20 text-tertiary dark:text-tertiary rounded-xl px-space-md py-space-xs neon-cyan-glow active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt">receipt</span>
+<span class="text-label-sm font-label-sm">Rekod</span>
+</a>
+</nav>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryPills = document.querySelectorAll('.category-pill');
+    const receiptCards = document.querySelectorAll('.receipt-card');
+    const dateGroups = document.querySelectorAll('.date-group');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCategory = 'Semua';
+
+    function filterReceipts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      receiptCards.forEach(card => {
+        const merchant = card.dataset.merchant.toLowerCase();
+        const category = card.dataset.category;
+        const matchesCategory = activeCategory === 'Semua' || category === activeCategory;
+        const matchesQuery = merchant.includes(query) || category.toLowerCase().includes(query);
+
+        if (matchesCategory && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      dateGroups.forEach(group => {
+        const visibleCards = group.querySelectorAll('.receipt-card:not(.hidden)');
+        if (visibleCards.length === 0) {
+          group.classList.add('hidden');
+        } else {
+          group.classList.remove('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    categoryPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.dataset.category;
+
+        categoryPills.forEach(p => {
+          p.className = 'category-pill shrink-0 px-space-md py-space-sm rounded-lg text-label-md font-label-md bg-surface-container/70 text-on-surface-variant border border-outline-variant/30 hover:border-tertiary/50 hover:text-on-surface transition-all duration-200 active:scale-95';
+        });
+
+        pill.className = 'category-pill shrink-0 px-space-md py-space-sm rounded-lg text-label-md font-label-md bg-tertiary/15 text-tertiary border border-tertiary neon-cyan-glow transition-all duration-200 active:scale-95';
+
+        filterReceipts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterReceipts);
+  </script>
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></html>

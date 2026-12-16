@@ -60,6 +60,10 @@ export function ExportScreen() {
       : 'Semua Rekod';
 
   const handleExport = () => {
+    if (exportReceipts.length === 0) {
+      showToast('Tiada resit untuk dieksport dalam tempoh ini.');
+      return;
+    }
     setExportStatus('generating');
 
     setTimeout(() => {
@@ -68,8 +72,11 @@ export function ExportScreen() {
           ? ['Tarikh', 'Masa', 'Kedai', 'Kategori', 'Kaedah Bayaran', 'Item', 'Jumlah (RM)', 'Nota']
           : ['Tarikh', 'Masa', 'Kedai', 'Kategori', 'Kaedah Bayaran', 'Jumlah (RM)', 'Nota'];
 
-        const escapeCell = (val: string | number) =>
-          `"${String(val).replace(/"/g, '""')}"`;
+        const escapeCell = (val: string | number) => {
+          const str = String(val ?? '');
+          const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+          return `"${safe.replace(/"/g, '""')}"`;
+        };
 
         const rows = exportReceipts.map((r) => {
           const itemStr = r.items
@@ -113,31 +120,39 @@ export function ExportScreen() {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       } else {
+        const escapeHtml = (val: string) =>
+          String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
         // Generate clean downloadable HTML/printable PDF report
         const rowsHtml = exportReceipts
           .map(
             (r) => `
             <tr>
-              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${formatDateLongMS(r.dateISO)}</td>
-              <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${r.merchant}</strong>${
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(formatDateLongMS(r.dateISO))}</td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(r.merchant)}</strong>${
                 includeLineItems && r.items.length
                   ? `<div style="font-size:11px;color:#475569;margin-top:4px;">${r.items
-                      .map((i) => `${i.name}: RM ${i.price.toFixed(2)}`)
+                      .map((i) => `${escapeHtml(i.name)}: RM ${Number(i.price || 0).toFixed(2)}`)
                       .join(' · ')}</div>`
                   : ''
               }</td>
-              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${r.category}</td>
-              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${r.paymentMethod}</td>
-              <td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:600;">RM ${r.amount.toFixed(2)}</td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(r.category)}</td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;">${escapeHtml(r.paymentMethod)}</td>
+              <td style="padding:8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:600;">RM ${Number(r.amount || 0).toFixed(2)}</td>
             </tr>`
           )
           .join('');
 
         const reportHtml = `<!doctype html>
-<html lang="ms"><head><meta charset="utf-8"><title>Laporan Perbelanjaan Malasdahni — ${periodLabel}</title></head>
+<html lang="ms"><head><meta charset="utf-8"><title>Laporan Perbelanjaan Malasdahni — ${escapeHtml(periodLabel)}</title></head>
 <body style="font-family:system-ui,sans-serif;max-width:820px;margin:32px auto;color:#0f172a;">
   <h1 style="margin-bottom:4px;">Malasdahni — Laporan Perbelanjaan</h1>
-  <p style="color:#475569;margin-top:0;">Tempoh: ${periodLabel} · ${exportReceipts.length} Resit · Jumlah: ${formatCurrency(exportTotal, profile.currency)}</p>
+  <p style="color:#475569;margin-top:0;">Tempoh: ${escapeHtml(periodLabel)} · ${exportReceipts.length} Resit · Jumlah: ${escapeHtml(formatCurrency(exportTotal, profile.currency))}</p>
   <table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:13px;">
     <thead>
       <tr style="background:#f1f5f9;text-align:left;">
@@ -430,13 +445,15 @@ export function ExportScreen() {
           <button
             id="export-btn"
             type="button"
-            disabled={exportStatus === 'generating'}
+            disabled={exportStatus === 'generating' || exportReceipts.length === 0}
             onClick={handleExport}
-            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#0891b2] text-white text-sm font-semibold flex items-center justify-center gap-2 neon-pink-glow hover:opacity-95 active:scale-95 transition-all disabled:opacity-60"
+            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#0891b2] text-white text-sm font-semibold flex items-center justify-center gap-2 neon-pink-glow hover:opacity-95 active:scale-95 transition-all disabled:opacity-50"
           >
             <Download className="w-5 h-5" />
             <span id="export-btn-text">
-              {exportStatus === 'generating'
+              {exportReceipts.length === 0
+                ? 'Tiada Rekod Untuk Tempoh Ini'
+                : exportStatus === 'generating'
                 ? 'Menjana Fail...'
                 : exportStatus === 'done'
                 ? 'Fail Berjaya Dieksport!'

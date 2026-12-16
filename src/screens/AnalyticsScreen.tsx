@@ -214,7 +214,7 @@ export function AnalyticsScreen() {
               <button
                 type="button"
                 onClick={() => navigate('records')}
-                className="text-xs font-semibold text-cyan-700 hover:text-cyan-900"
+                className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
               >
                 Rekod
               </button>
@@ -437,7 +437,10 @@ export function AnalyticsScreen() {
                         : 'text-slate-600 group-hover:text-slate-900'
                     }`}
                   >
-                    RM {Math.round(week.total)}
+                    {formatCurrency(Math.round(week.total), profile.currency).replace(
+                      /\.00$/,
+                      ''
+                    )}
                   </span>
                   <div
                     style={{ height: `${week.heightPct}%` }}

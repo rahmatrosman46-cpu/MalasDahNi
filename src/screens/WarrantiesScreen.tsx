@@ -67,12 +67,13 @@ export function WarrantiesScreen() {
 
   const handleOpenReceipt = (e: React.MouseEvent, linkedId: string) => {
     e.preventDefault();
-    const target =
-      receipts.find((r) => r.id === linkedId) || receipts[0];
+    const target = linkedId
+      ? receipts.find((r) => r.id === linkedId)
+      : undefined;
     if (target) {
       navigate('receipt-detail', { receiptId: target.id });
     } else {
-      navigate('records');
+      showToast('Resit pautan tidak ditemui atau telah dipadam.');
     }
   };
 
@@ -360,14 +361,21 @@ export function WarrantiesScreen() {
                           : `Tamat Tempoh (${Math.abs(w.daysLeft)} hari lalu)`}
                       </span>
 
-                      <a
-                        href="#lihat-resit"
-                        onClick={(e) => handleOpenReceipt(e, w.linkedReceiptId)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:underline"
-                      >
-                        <span>Lihat Resit</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
+                      {w.linkedReceiptId &&
+                      receipts.some((r) => r.id === w.linkedReceiptId) ? (
+                        <a
+                          href="#lihat-resit"
+                          onClick={(e) => handleOpenReceipt(e, w.linkedReceiptId)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:underline"
+                        >
+                          <span>Lihat Resit</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        <span className="text-[11px] text-slate-400">
+                          Tiada resit dipautkan
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>

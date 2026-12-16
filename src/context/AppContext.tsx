@@ -446,8 +446,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       if (options?.fromWarrantyFlow !== undefined) {
         setWarrantyReturnFlow(options.fromWarrantyFlow);
+      } else if (
+        next !== 'scanner' &&
+        next !== 'review-save' &&
+        next !== 'add-warranty'
+      ) {
+        setWarrantyReturnFlow(false);
       }
-      setHistory((prev) => [...prev, screen]);
+      if (next !== screen) {
+        setHistory((prev) => [...prev, screen]);
+      }
       setScreen(next);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     },
@@ -512,11 +520,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
+      const sanitizedItems = (draft.items || []).slice(0, 50).map((item) => ({
+        name: String(item.name || '').trim().slice(0, 100) || 'Item',
+        price: Math.min(1000000, Math.max(0, Number(item.price) || 0)),
+      }));
+
       const record: ReceiptRecord = {
         id,
         userId: uid,
         merchant: draft.merchant.trim().slice(0, 100) || 'Kedai',
-        amount: Math.max(0, Number(draft.amount) || 0),
+        amount: Math.min(1000000, Math.max(0, Number(draft.amount) || 0)),
         dateISO: /^\d{4}-\d{2}-\d{2}$/.test(draft.dateISO)
           ? draft.dateISO
           : user
@@ -525,10 +538,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         time: (draft.time || '12:00 PTG').slice(0, 20),
         category: draft.category,
         paymentMethod: (draft.paymentMethod || 'TNG eWallet').slice(0, 50),
-        sst: Math.max(0, Number(draft.sst) || 0),
+        sst: Math.min(100000, Math.max(0, Number(draft.sst) || 0)),
         notes: (draft.notes || '').slice(0, 300),
         imageUrl: safeImageUrl,
-        items: (draft.items || []).slice(0, 50),
+        items: sanitizedItems,
       };
 
       if (user) {
@@ -552,10 +565,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         showToast(
           `Resit disimpan ke ${formatMonthYearMS(record.dateISO)} (tidak dikira dalam bajet bulan ini)`
         );
+      } else {
+        const budget = Math.max(100, profile.monthlyBudget || 1000);
+        const projectedSpent =
+          receipts
+            .filter((r) => r.dateISO.startsWith(currentPrefix))
+            .reduce((sum, r) => sum + Number(r.amount || 0), 0) + record.amount;
+        if (profile.budgetAlertExceeded && projectedSpent > budget) {
+          showToast('Amaran: Perbelanjaan bulan ini telah melebihi bajet!');
+        } else if (profile.budgetAlert80 && projectedSpent >= budget * 0.8) {
+          showToast('Peringatan: Perbelanjaan bulan ini mencapai 80% bajet.');
+        }
       }
       return record;
     },
-    [user, showToast]
+    [user, showToast, profile.monthlyBudget, profile.budgetAlertExceeded, profile.budgetAlert80, receipts]
   );
 
   const updateReceipt = useCallback(
@@ -578,20 +602,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             updatedAt: serverTimestamp(),
           };
           if (patch.merchant !== undefined)
-            payload.merchant = patch.merchant.trim().slice(0, 100);
+            payload.merchant = patch.merchant.trim().slice(0, 100) || 'Kedai';
           if (patch.amount !== undefined)
-            payload.amount = Math.max(0, Number(patch.amount) || 0);
-          if (patch.dateISO !== undefined) payload.dateISO = patch.dateISO;
+            payload.amount = Math.min(1000000, Math.max(0, Number(patch.amount) || 0));
+          if (patch.dateISO !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(patch.dateISO))
+            payload.dateISO = patch.dateISO;
           if (patch.time !== undefined) payload.time = patch.time.slice(0, 20);
           if (patch.category !== undefined) payload.category = patch.category;
           if (patch.paymentMethod !== undefined)
             payload.paymentMethod = patch.paymentMethod.slice(0, 50);
           if (patch.sst !== undefined)
-            payload.sst = Math.max(0, Number(patch.sst) || 0);
+            payload.sst = Math.min(100000, Math.max(0, Number(patch.sst) || 0));
           if (patch.notes !== undefined) payload.notes = patch.notes.slice(0, 300);
           if (nextImageUrl !== undefined) payload.imageUrl = nextImageUrl;
           if (patch.items !== undefined)
-            payload.items = patch.items.slice(0, 50);
+            payload.items = patch.items.slice(0, 50).map((item) => ({
+              name: String(item.name || '').trim().slice(0, 100) || 'Item',
+              price: Math.min(1000000, Math.max(0, Number(item.price) || 0)),
+            }));
 
           await updateDoc(doc(db, 'users', user.uid, 'receipts', id), payload);
         } catch (error) {
@@ -648,15 +676,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     async (draft: Omit<WarrantyRecord, 'id' | 'userId'>) => {
       const id = `war-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       const uid = user?.uid || 'local-guest';
+      const fallbackDate = getLocalTodayISO();
+      const safePurchaseISO = /^\d{4}-\d{2}-\d{2}$/.test(draft.purchaseDateISO)
+        ? draft.purchaseDateISO
+        : fallbackDate;
+      const safeExpiryISO = /^\d{4}-\d{2}-\d{2}$/.test(draft.expiryDateISO)
+        ? draft.expiryDateISO
+        : fallbackDate;
+
       const record: WarrantyRecord = {
         id,
         userId: uid,
         productName: draft.productName.trim().slice(0, 120) || 'Produk Baharu',
         storeName: draft.storeName.trim().slice(0, 100) || 'Kedai',
         category: draft.category,
-        purchaseDateISO: draft.purchaseDateISO,
-        durationLabel: draft.durationLabel.slice(0, 30),
-        expiryDateISO: draft.expiryDateISO,
+        purchaseDateISO: safePurchaseISO,
+        durationLabel: draft.durationLabel.trim().slice(0, 30) || '1 Tahun',
+        expiryDateISO: safeExpiryISO,
         linkedReceiptId: (draft.linkedReceiptId || '').slice(0, 64),
         autoReminder: Boolean(draft.autoReminder),
       };
@@ -695,11 +731,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           if (patch.storeName !== undefined)
             payload.storeName = patch.storeName.trim().slice(0, 100) || 'Kedai';
           if (patch.category !== undefined) payload.category = patch.category;
-          if (patch.purchaseDateISO !== undefined)
+          if (
+            patch.purchaseDateISO !== undefined &&
+            /^\d{4}-\d{2}-\d{2}$/.test(patch.purchaseDateISO)
+          )
             payload.purchaseDateISO = patch.purchaseDateISO;
           if (patch.durationLabel !== undefined)
-            payload.durationLabel = patch.durationLabel.slice(0, 30);
-          if (patch.expiryDateISO !== undefined)
+            payload.durationLabel = patch.durationLabel.trim().slice(0, 30) || '1 Tahun';
+          if (
+            patch.expiryDateISO !== undefined &&
+            /^\d{4}-\d{2}-\d{2}$/.test(patch.expiryDateISO)
+          )
             payload.expiryDateISO = patch.expiryDateISO;
           if (patch.linkedReceiptId !== undefined)
             payload.linkedReceiptId = patch.linkedReceiptId.slice(0, 64);
@@ -755,11 +797,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             currency: merged.currency,
             dailyReminder: merged.dailyReminder,
             cloudBackup: merged.cloudBackup,
-            monthlyBudget: Math.max(0, Number(merged.monthlyBudget) || 1000),
-            budgetMakanan: Math.max(0, Number(merged.budgetMakanan) || 0),
-            budgetPengangkutan: Math.max(0, Number(merged.budgetPengangkutan) || 0),
-            budgetBarangDapur: Math.max(0, Number(merged.budgetBarangDapur) || 0),
-            budgetLainLain: Math.max(0, Number(merged.budgetLainLain) || 0),
+            monthlyBudget: Math.min(1000000, Math.max(0, Number(merged.monthlyBudget) || 1000)),
+            budgetMakanan: Math.min(1000000, Math.max(0, Number(merged.budgetMakanan) || 0)),
+            budgetPengangkutan: Math.min(1000000, Math.max(0, Number(merged.budgetPengangkutan) || 0)),
+            budgetBarangDapur: Math.min(1000000, Math.max(0, Number(merged.budgetBarangDapur) || 0)),
+            budgetLainLain: Math.min(1000000, Math.max(0, Number(merged.budgetLainLain) || 0)),
             budgetAlert80: merged.budgetAlert80,
             budgetAlertExceeded: merged.budgetAlertExceeded,
             warrantyAutoReminder: merged.warrantyAutoReminder,

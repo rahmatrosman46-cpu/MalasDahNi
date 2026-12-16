@@ -21,7 +21,22 @@ export function ReceiptImageScreen() {
     };
   }, [selectedReceipt?.id, selectedReceipt?.imageUrl]);
 
-  if (!selectedReceipt) return null;
+  if (!selectedReceipt) {
+    return (
+      <div className="min-h-screen bg-[#f6f7fb] flex flex-col items-center justify-center p-6 gap-4">
+        <p className="text-base font-semibold text-slate-900">
+          Tiada resit dipilih
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate('records')}
+          className="px-5 py-2.5 rounded-lg bg-cyan-50 border border-cyan-600 text-cyan-800 text-sm font-semibold"
+        >
+          Kembali ke Rekod
+        </button>
+      </div>
+    );
+  }
 
   const displayImageUrl = localHighResUrl || selectedReceipt.imageUrl;
 

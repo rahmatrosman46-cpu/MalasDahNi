@@ -8,6 +8,7 @@ import {
   ReceiptText,
   ScanLine,
   Store,
+  X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { WarrantyCategory } from '../types';
@@ -85,7 +86,7 @@ export function AddWarrantyScreen() {
         purchaseDateISO,
         durationLabel,
         expiryDateISO,
-        linkedReceiptId: linkedWarrantyReceiptId || receipts[0]?.id || '',
+        linkedReceiptId: linkedWarrantyReceiptId || '',
         autoReminder,
       });
       setLinkedWarrantyReceiptId('');
@@ -103,7 +104,10 @@ export function AddWarrantyScreen() {
           <button
             type="button"
             aria-label="Kembali"
-            onClick={() => navigate('warranties')}
+            onClick={() => {
+              setLinkedWarrantyReceiptId('');
+              navigate('warranties');
+            }}
             className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 hover:bg-slate-100 active:scale-95 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -118,13 +122,27 @@ export function AddWarrantyScreen() {
       <main className="relative z-10 max-w-xl mx-auto px-5 pt-6 space-y-6">
         {/* Pautan Resit (Pilihan) */}
         <section className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-3 gap-2">
             <h2 className="font-display text-base font-semibold text-slate-900">
               Pautan Resit
             </h2>
-            <span className="text-xs text-slate-600">
-              {linkedReceipt ? `Dipautkan: ${linkedReceipt.merchant}` : 'Pilihan'}
-            </span>
+            {linkedReceipt ? (
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2.5 py-1 rounded-lg">
+                <span className="truncate max-w-[140px]">
+                  {linkedReceipt.merchant}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Buang pautan resit"
+                  onClick={() => setLinkedWarrantyReceiptId('')}
+                  className="text-cyan-700 hover:text-slate-900"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <span className="text-xs text-slate-600">Pilihan</span>
+            )}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <button
@@ -375,7 +393,10 @@ export function AddWarrantyScreen() {
           <div className="text-center">
             <button
               type="button"
-              onClick={() => navigate('warranties')}
+              onClick={() => {
+                setLinkedWarrantyReceiptId('');
+                navigate('warranties');
+              }}
               className="text-sm font-semibold text-slate-600 hover:text-slate-900 py-2 px-4 transition-colors"
             >
               Batal

@@ -14,6 +14,7 @@ import { formatCurrency, formatMonthYearMS } from '../utils/format';
 export function BudgetScreen() {
   const {
     navigate,
+    goBack,
     profile,
     receipts,
     currentMonthPrefix,
@@ -55,7 +56,7 @@ export function BudgetScreen() {
     };
   }, [receipts, currentMonthPrefix]);
 
-  const effectiveBudget = Math.max(100, Number(totalBudget) || 1000);
+  const effectiveBudget = Math.min(1000000, Math.max(100, Number(totalBudget) || 1000));
   const pct = Math.min(100, (currentMonthSpent / effectiveBudget) * 100);
   const balance = Math.max(0, effectiveBudget - currentMonthSpent);
   const statusLabel =
@@ -87,7 +88,7 @@ export function BudgetScreen() {
           <button
             type="button"
             aria-label="Kembali"
-            onClick={() => navigate('profile')}
+            onClick={() => goBack('profile')}
             className="w-11 h-11 flex items-center justify-center rounded-full text-slate-800 hover:bg-slate-100 active:scale-95 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -168,9 +169,12 @@ export function BudgetScreen() {
                   id="total-budget-input"
                   type="number"
                   min={100}
+                  max={1000000}
                   step={50}
                   value={totalBudget}
-                  onChange={(e) => setTotalBudget(Number(e.target.value) || 0)}
+                  onChange={(e) =>
+                    setTotalBudget(Math.min(1000000, Number(e.target.value) || 0))
+                  }
                   className="w-full bg-transparent border-none p-0 font-display text-xl font-semibold text-slate-900 tabular-nums focus:outline-none"
                 />
               </div>

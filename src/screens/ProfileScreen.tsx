@@ -83,6 +83,12 @@ export function ProfileScreen() {
                 src={user?.photoURL || ASSET_IMAGES.avatarAiman}
                 alt={`Avatar ${user?.displayName || profile.displayName}`}
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.src !== ASSET_IMAGES.avatarAiman) {
+                    img.src = ASSET_IMAGES.avatarAiman;
+                  }
+                }}
                 className="w-16 h-16 rounded-full object-cover bg-slate-100"
               />
             </div>
@@ -363,13 +369,22 @@ export function ProfileScreen() {
                 if (user) {
                   signOutUser();
                 } else {
-                  showToast('Sesi tetamu tempatan aktif');
+                  signInWithGoogle();
                 }
               }}
               className="w-full py-3 px-4 rounded-[10.5px] bg-white hover:bg-pink-50 active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-slate-900 text-sm font-semibold"
             >
-              <LogOut className="w-5 h-5 text-pink-600" />
-              <span>Log Keluar</span>
+              {user ? (
+                <>
+                  <LogOut className="w-5 h-5 text-pink-600" />
+                  <span>Log Keluar</span>
+                </>
+              ) : (
+                <>
+                  <LogIn className="w-5 h-5 text-cyan-700" />
+                  <span>Log Masuk dengan Google</span>
+                </>
+              )}
             </button>
           </div>
           <p className="text-xs text-slate-500">Malasdahni</p>

@@ -15,7 +15,8 @@ import { ReceiptCategory } from '../types';
 import { getLocalTodayISO } from '../utils/format';
 
 export function ScannerScreen() {
-  const { user, navigate, setScannedDraft, showToast } = useApp();
+  const { user, navigate, setScannedDraft, setWarrantyReturnFlow, showToast } =
+    useApp();
   const [flashOn, setFlashOn] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [flashBurst, setFlashBurst] = useState(false);
@@ -200,6 +201,8 @@ export function ScannerScreen() {
     if (uploadedPreview) {
       const mime = uploadedPreview.startsWith('data:image/png')
         ? 'image/png'
+        : uploadedPreview.startsWith('data:image/webp')
+        ? 'image/webp'
         : 'image/jpeg';
       await analyzeImageBase64(uploadedPreview, mime, uploadedPreview);
       return;
@@ -258,13 +261,48 @@ export function ScannerScreen() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Sila pilih fail gambar resit (JPEG, PNG atau WebP).');
+      return;
+    }
     const reader = new FileReader();
     reader.onloadend = async () => {
       const dataUrl = typeof reader.result === 'string' ? reader.result : '';
       if (!dataUrl) return;
-      setUploadedPreview(dataUrl);
-      await analyzeImageBase64(dataUrl, file.type || 'image/jpeg', dataUrl);
+      const supportedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+      const normalizedType =
+        file.type === 'image/jpg' ? 'image/jpeg' : file.type.toLowerCase();
+
+      if (supportedMimes.includes(normalizedType)) {
+        setUploadedPreview(dataUrl);
+        await analyzeImageBase64(dataUrl, normalizedType, dataUrl);
+        return;
+      }
+
+      // Convert other browser-decodable image formats (e.g. AVIF/BMP/GIF) to JPEG
+      const img = new Image();
+      img.onload = async () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width || 1000;
+        canvas.height = img.height || 1200;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          showToast('Format gambar tidak disokong.');
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const jpegUrl = canvas.toDataURL('image/jpeg', 0.88);
+        setUploadedPreview(jpegUrl);
+        await analyzeImageBase64(jpegUrl, 'image/jpeg', jpegUrl);
+      };
+      img.onerror = () => {
+        showToast('Format gambar tidak disokong. Sila guna JPEG, PNG atau WebP.');
+      };
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -314,7 +352,10 @@ export function ScannerScreen() {
         <button
           type="button"
           aria-label="Tutup pengimbas"
-          onClick={() => navigate('home')}
+          onClick={() => {
+            setWarrantyReturnFlow(false);
+            navigate('home');
+          }}
           className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 hover:bg-white active:scale-95 transition-all"
         >
           <X className="w-5 h-5" />

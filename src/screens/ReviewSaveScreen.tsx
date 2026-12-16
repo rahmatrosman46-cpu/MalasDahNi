@@ -22,6 +22,7 @@ const CATEGORIES: ReceiptCategory[] = [
 export function ReviewSaveScreen() {
   const {
     user,
+    profile,
     scannedDraft,
     addReceipt,
     navigate,
@@ -31,7 +32,9 @@ export function ReviewSaveScreen() {
   } = useApp();
 
   const [merchant, setMerchant] = useState(scannedDraft.merchant);
-  const [amount, setAmount] = useState(scannedDraft.amount.toFixed(2));
+  const [amount, setAmount] = useState(
+    scannedDraft.amount > 0 ? scannedDraft.amount.toFixed(2) : ''
+  );
   const [dateISO, setDateISO] = useState(scannedDraft.dateISO);
   const [category, setCategory] = useState<ReceiptCategory>(
     scannedDraft.category
@@ -162,17 +165,19 @@ export function ReviewSaveScreen() {
                 htmlFor="jumlah"
                 className="text-xs font-semibold text-slate-700"
               >
-                Jumlah (RM)
+                Jumlah ({profile.currency})
               </label>
               <input
                 id="jumlah"
                 type="number"
                 step="0.01"
                 min="0"
+                max="1000000"
                 required
+                placeholder="0.00"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 font-display text-lg font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 font-display text-lg font-semibold text-slate-900 placeholder:text-slate-400 tabular-nums focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
               />
             </div>
 

@@ -89,12 +89,18 @@ export function daysRemainingFromToday(expiryISO: string): number {
 }
 
 export function addMonthsToISO(dateISO: string, months: number): string {
-  const dt = new Date(`${dateISO}T00:00:00`);
-  if (Number.isNaN(dt.getTime())) return dateISO;
-  dt.setMonth(dt.getMonth() + months);
-  const y = dt.getFullYear();
-  const m = String(dt.getMonth() + 1).padStart(2, '0');
-  const d = String(dt.getDate()).padStart(2, '0');
+  const [y0, m0, d0] = dateISO.split('-').map(Number);
+  if (!y0 || !m0 || !d0) return dateISO;
+  const targetFirst = new Date(y0, m0 - 1 + months, 1);
+  const lastDayOfTargetMonth = new Date(
+    targetFirst.getFullYear(),
+    targetFirst.getMonth() + 1,
+    0
+  ).getDate();
+  const clampedDay = Math.min(d0, lastDayOfTargetMonth);
+  const y = targetFirst.getFullYear();
+  const m = String(targetFirst.getMonth() + 1).padStart(2, '0');
+  const d = String(clampedDay).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 

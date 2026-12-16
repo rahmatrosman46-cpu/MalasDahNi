@@ -4,6 +4,44 @@
 
 ---
 
+## Pautan Aplikasi (Link URL)
+
+- **Aplikasi Langsung (Shared App URL)**: [https://ais-pre-eyjmjjrtjcdadqnvkuqz6l-1020239733128.asia-east1.run.app](https://ais-pre-eyjmjjrtjcdadqnvkuqz6l-1020239733128.asia-east1.run.app)
+- **Persekitaran Pembangunan (Development URL)**: [https://ais-dev-eyjmjjrtjcdadqnvkuqz6l-1020239733128.asia-east1.run.app](https://ais-dev-eyjmjjrtjcdadqnvkuqz6l-1020239733128.asia-east1.run.app)
+
+---
+
+## Tujuan Aplikasi (Purpose)
+
+**Malasdahni** direka untuk memudahkan pengguna di Malaysia merekod dan mengurus resit harian tanpa perlu menaip butiran secara manual satu per satu. Dengan menggabungkan imbasan resit berkuasa AI, penjejakan bajet bulanan, analitik visual, dan peringatan tarikh luput waranti dalam satu aplikasi mod cerah yang ringkas, pengguna dapat:
+
+- Mengelakkan resit fizikal hilang atau pudar dengan menyimpannya secara digital.
+- Mengawal aliran tunai bulanan dan menerima amaran awal sebelum melebihi had bajet.
+- Memantau tempoh waranti barangan elektronik dan perkakasan rumah berserta pautan terus ke resit pembelian asal.
+- Menyegerakkan rekod merentas peranti secara selamat apabila log masuk menggunakan akaun Google.
+
+---
+
+## Cara Penggunaan (How to Use)
+
+1. **Lihat Ringkasan Utama**: Buka aplikasi untuk melihat jumlah perbelanjaan bulan semasa, kemajuan bajet bulanan, dan senarai resit terkini.
+2. **Imbas atau Muat Naik Resit**:
+   - Tekan butang **Imbas Resit** di bar atas atau butang terapung di bawah.
+   - Halakan kamera kepada resit dan tekan **Tangkap**, atau tekan **Muat Naik Gambar** untuk memilih imej resit (JPEG, PNG, atau WebP).
+   - AI akan mengekstrak nama kedai, tarikh, jumlah, cukai SST, kategori, dan senarai item secara automatik.
+3. **Semak & Simpan**: Ubah suai sebarang maklumat atau tambah item pada skrin **Semak Resit**, kemudian tekan **Simpan Rekod**.
+4. **Urus Rekod & Paparan Resit**:
+   - Pergi ke **Rekod** untuk mencari transaksi mengikut nama kedai, kategori, atau nota.
+   - Ketik mana-mana resit untuk melihat butiran penuh, menyunting, memadam, atau mengetik gambar kecil resit untuk mod zum skrin penuh, muat turun, dan kongsi.
+5. **Pantau Analisis & Bajet**:
+   - Buka **Analisis** untuk menapis tempoh (*Minggu Ini*, *Bulan Ini*, *Tahun Ini*, atau *Tersuai*), melihat carta pecahan kategori, trend mingguan, dan 3 kedai tertinggi.
+   - Buka **Bajet** untuk melaraskan had keseluruhan bulanan, had mengikut kategori, dan amaran 80% / melebihi had.
+6. **Jejak Waranti & Eksport Data**:
+   - Buka **Waranti** untuk memantau produk yang masih aktif atau akan tamat dalam masa 30 hari, atau tambah waranti baharu dan pautkan terus kepada resit sedia ada.
+   - Pergi ke **Profil & Tetapan** untuk log masuk dengan Google bagi sandaran awan Firestore, menukar mata wang (`MYR`, `SGD`, `USD`), atau mengeksport rekod ke format **CSV** / **PDF (HTML)**.
+
+---
+
 ## Ciri-Ciri Utama
 
 - **Ringkasan Belanja & Bajet Bulanan**: Paparan jumlah perbelanjaan semasa, baki bajet bulanan, bar kemajuan status (*Terkawal*, *Hampir Had*, *Melebihi Had*), dan had khusus mengikut kategori (*Makanan*, *Pengangkutan*, *Barang Dapur*, *Lain-lain*).

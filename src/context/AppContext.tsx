@@ -96,7 +96,10 @@ interface AppContextValue {
   updateProfileSettings: (patch: Partial<UserProfileSettings>) => Promise<void>;
   resetUserCloudData: () => Promise<void>;
   activeMonthPrefix: string;
+  setSelectedMonthPrefix: (prefix: string | null) => void;
+  availableMonths: string[];
   monthlySpent: number;
+  allTimeSpent: number;
 }
 
 const DEFAULT_DRAFT: ScannedReceiptDraft = {
@@ -154,6 +157,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [warrantyPickerMode, setWarrantyPickerMode] = useState(false);
   const [linkedWarrantyReceiptId, setLinkedWarrantyReceiptId] = useState('');
   const [warrantyReturnFlow, setWarrantyReturnFlow] = useState(false);
+  const [selectedMonthPrefix, setSelectedMonthPrefix] = useState<string | null>(
+    null
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -471,6 +477,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const signOutUser = useCallback(async () => {
     try {
       await signOut(auth);
+      setSelectedMonthPrefix(null);
       setReceipts(loadLocal(LS_RECEIPTS, SEED_RECEIPTS));
       setWarranties(loadLocal(LS_WARRANTIES, SEED_WARRANTIES));
       setProfile(loadLocal(LS_PROFILE, DEFAULT_PROFILE_SETTINGS));
@@ -524,6 +531,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
 
       setSelectedReceiptId(id);
+      setSelectedMonthPrefix(record.dateISO.slice(0, 7));
       return record;
     },
     [user]
@@ -562,6 +570,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setReceipts((prev) =>
           prev.map((r) => (r.id === id ? { ...r, ...patch } : r))
         );
+      }
+      if (patch.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(patch.dateISO)) {
+        setSelectedMonthPrefix(patch.dateISO.slice(0, 7));
       }
       showToast('Rekod resit dikemas kini');
     },
@@ -713,19 +724,46 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [receipts, selectedReceiptId]
   );
 
-  const activeMonthPrefix = useMemo(() => {
+  const defaultMonthPrefix = useMemo(() => {
     if (!user) return '2026-12';
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    return `${y}-${m}`;
+    return getLocalTodayISO().slice(0, 7);
   }, [user]);
+
+  const availableMonths = useMemo(() => {
+    const set = new Set<string>([defaultMonthPrefix]);
+    for (const r of receipts) {
+      if (/^\d{4}-\d{2}/.test(r.dateISO)) {
+        set.add(r.dateISO.slice(0, 7));
+      }
+    }
+    return Array.from(set).sort((a, b) => b.localeCompare(a));
+  }, [receipts, defaultMonthPrefix]);
+
+  const activeMonthPrefix = useMemo(() => {
+    if (selectedMonthPrefix && availableMonths.includes(selectedMonthPrefix)) {
+      return selectedMonthPrefix;
+    }
+    if (!user) return '2026-12';
+    const hasDefaultMonthReceipts = receipts.some((r) =>
+      r.dateISO.startsWith(defaultMonthPrefix)
+    );
+    if (hasDefaultMonthReceipts || receipts.length === 0) {
+      return defaultMonthPrefix;
+    }
+    // If user only has receipts from another month (e.g., scanned an older receipt), surface that month automatically
+    const latestValid = receipts.find((r) => /^\d{4}-\d{2}/.test(r.dateISO));
+    return latestValid ? latestValid.dateISO.slice(0, 7) : defaultMonthPrefix;
+  }, [selectedMonthPrefix, availableMonths, user, receipts, defaultMonthPrefix]);
 
   const monthlySpent = useMemo(() => {
     return receipts
       .filter((r) => r.dateISO.startsWith(activeMonthPrefix))
       .reduce((sum, r) => sum + Number(r.amount || 0), 0);
   }, [receipts, activeMonthPrefix]);
+
+  const allTimeSpent = useMemo(() => {
+    return receipts.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+  }, [receipts]);
 
   const value: AppContextValue = {
     screen,
@@ -762,7 +800,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     updateProfileSettings,
     resetUserCloudData,
     activeMonthPrefix,
+    setSelectedMonthPrefix,
+    availableMonths,
     monthlySpent,
+    allTimeSpent,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

@@ -34,6 +34,9 @@ export function ReceiptDetailScreen() {
   const [editAmount, setEditAmount] = useState(
     selectedReceipt ? selectedReceipt.amount.toFixed(2) : '0.00'
   );
+  const [editDateISO, setEditDateISO] = useState(
+    selectedReceipt?.dateISO || ''
+  );
   const [editCategory, setEditCategory] = useState<ReceiptCategory>(
     selectedReceipt?.category || 'Makanan'
   );
@@ -62,6 +65,7 @@ export function ReceiptDetailScreen() {
   const openEditor = () => {
     setEditMerchant(selectedReceipt.merchant);
     setEditAmount(selectedReceipt.amount.toFixed(2));
+    setEditDateISO(selectedReceipt.dateISO);
     setEditCategory(selectedReceipt.category);
     setEditPayment(selectedReceipt.paymentMethod);
     setEditNotes(selectedReceipt.notes);
@@ -74,6 +78,9 @@ export function ReceiptDetailScreen() {
     await updateReceipt(selectedReceipt.id, {
       merchant: editMerchant.trim() || selectedReceipt.merchant,
       amount: numericAmount,
+      dateISO: /^\d{4}-\d{2}-\d{2}$/.test(editDateISO)
+        ? editDateISO
+        : selectedReceipt.dateISO,
       category: editCategory,
       paymentMethod: editPayment.trim() || 'TNG eWallet',
       notes: editNotes.trim(),
@@ -137,7 +144,7 @@ export function ReceiptDetailScreen() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-slate-600">
                   Nama Kedai
@@ -160,6 +167,18 @@ export function ReceiptDetailScreen() {
                   min="0"
                   value={editAmount}
                   onChange={(e) => setEditAmount(e.target.value)}
+                  required
+                  className="w-full rounded-lg bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-slate-600">
+                  Tarikh
+                </label>
+                <input
+                  type="date"
+                  value={editDateISO}
+                  onChange={(e) => setEditDateISO(e.target.value)}
                   required
                   className="w-full rounded-lg bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700"
                 />

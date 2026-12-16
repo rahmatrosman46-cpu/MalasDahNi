@@ -25,7 +25,10 @@ export function HomeScreen() {
     receipts,
     profile,
     activeMonthPrefix,
+    setSelectedMonthPrefix,
+    availableMonths,
     monthlySpent,
+    allTimeSpent,
     receiptSavedBanner,
     dismissSavedBanner,
     signInWithGoogle,
@@ -107,9 +110,24 @@ export function HomeScreen() {
                 <span>Log Masuk Google</span>
               </button>
             )}
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-700 whitespace-nowrap">
-              <Calendar className="w-4 h-4" />
-              <span>{currentMonthLabel}</span>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 whitespace-nowrap">
+              <Calendar className="w-4 h-4 shrink-0" />
+              {availableMonths.length > 1 ? (
+                <select
+                  aria-label="Pilih bulan"
+                  value={activeMonthPrefix}
+                  onChange={(e) => setSelectedMonthPrefix(e.target.value)}
+                  className="bg-transparent text-xs font-semibold text-cyan-700 focus:outline-none cursor-pointer pr-1"
+                >
+                  {availableMonths.map((prefix) => (
+                    <option key={prefix} value={prefix}>
+                      {formatMonthYearMS(`${prefix}-01`)}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span>{currentMonthLabel}</span>
+              )}
             </div>
           </div>
         </div>
@@ -151,7 +169,13 @@ export function HomeScreen() {
                     {currentMonthReceipts.length} Resit Direkod
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>{user ? 'Data Peribadi Anda' : 'Dikemas kini hari ini'}</span>
+                  <span>
+                    {receipts.length > currentMonthReceipts.length
+                      ? `Keseluruhan: ${formatCurrency(allTimeSpent, profile.currency)} (${receipts.length})`
+                      : user
+                      ? 'Data Peribadi Anda'
+                      : 'Dikemas kini hari ini'}
+                  </span>
                 </div>
               </div>
             </section>

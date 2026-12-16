@@ -54,7 +54,7 @@ app.post('/api/scan-receipt', async (req, res) => {
       return;
     }
 
-    const { imageBase64, mimeType } = req.body ?? {};
+    const { imageBase64, mimeType, clientDateISO } = req.body ?? {};
     if (
       typeof imageBase64 !== 'string' ||
       imageBase64.length < 20 ||
@@ -67,13 +67,18 @@ app.post('/api/scan-receipt', async (req, res) => {
       return;
     }
 
+    const safeClientDate =
+      typeof clientDateISO === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(clientDateISO)
+        ? clientDateISO
+        : new Date().toISOString().slice(0, 10);
+
     const cleanBase64 = imageBase64.replace(/^data:image\/\w+;base64,/, '');
     const normalizedMime =
       mimeType.toLowerCase() === 'image/jpg' ? 'image/jpeg' : mimeType.toLowerCase();
 
     const imageHash = crypto
       .createHash('sha256')
-      .update(`${normalizedMime}:${cleanBase64}`)
+      .update(`${normalizedMime}:${safeClientDate}:${cleanBase64}`)
       .digest('hex');
 
     const cached = scanCache.get(imageHash);
@@ -96,7 +101,7 @@ app.post('/api/scan-receipt', async (req, res) => {
         system_instruction:
           'Anda ialah sistem OCR resit Malaysia yang tepat. Ekstrak butiran daripada gambar resit dalam Bahasa Melayu/Inggeris. ' +
           'Pilih kategori daripada tepat satu pilihan ini: "Makanan", "Pengangkutan", "Barang Dapur", atau "Lain-lain". ' +
-          'Gunakan format tarikh ISO YYYY-MM-DD jika dapat dibaca, atau tarikh hari ini jika tiada.',
+          `Tarikh hari ini ialah ${safeClientDate}. Gunakan tarikh yang tercetak pada resit dalam format YYYY-MM-DD jika dapat dibaca, atau ${safeClientDate} jika tiada tarikh pada resit.`,
         input: [
           {
             type: 'image',

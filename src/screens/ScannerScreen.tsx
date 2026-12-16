@@ -124,6 +124,7 @@ export function ScannerScreen() {
         body: JSON.stringify({
           imageBase64: base64DataUrl,
           mimeType,
+          clientDateISO: getLocalTodayISO(),
         }),
       });
 
@@ -145,9 +146,13 @@ export function ScannerScreen() {
         : 'Lain-lain';
 
       const defaultDateISO = user ? getLocalTodayISO() : '2026-12-16';
+      const parsedAmount =
+        typeof parsed.amount === 'number'
+          ? parsed.amount
+          : Number(String(parsed.amount ?? '').replace(/[^0-9.]/g, '')) || 0;
       setScannedDraft({
         merchant: parsed.merchant || 'Kedai Baharu',
-        amount: Number(parsed.amount) || 0,
+        amount: parsedAmount,
         dateISO: /^\d{4}-\d{2}-\d{2}$/.test(parsed.dateISO)
           ? parsed.dateISO
           : defaultDateISO,

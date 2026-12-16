@@ -49,6 +49,12 @@ import {
   WarrantyRecord,
 } from '../types';
 import { getLocalTodayISO } from '../utils/format';
+import {
+  clearAllLocalReceiptImages,
+  compressReceiptImage,
+  deleteLocalReceiptImage,
+  saveLocalReceiptImage,
+} from '../utils/image';
 
 const LS_RECEIPTS = 'malasdahni_receipts_v1';
 const LS_WARRANTIES = 'malasdahni_warranties_v1';
@@ -492,10 +498,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     async (draft: Omit<ReceiptRecord, 'id' | 'userId'>) => {
       const id = `rcpt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       const uid = user?.uid || 'local-guest';
-      const safeImageUrl =
-        draft.imageUrl.length > 2000
-          ? ASSET_IMAGES.zusReceipt
-          : draft.imageUrl || ASSET_IMAGES.zusReceipt;
+
+      let safeImageUrl = ASSET_IMAGES.zusReceipt;
+      if (draft.imageUrl) {
+        if (draft.imageUrl.startsWith('data:image/')) {
+          await saveLocalReceiptImage(id, draft.imageUrl);
+          const compressed = await compressReceiptImage(draft.imageUrl, 65000);
+          safeImageUrl = compressed || ASSET_IMAGES.zusReceipt;
+        } else {
+          safeImageUrl = draft.imageUrl.slice(0, 65000);
+        }
+      }
 
       const record: ReceiptRecord = {
         id,
@@ -540,6 +553,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const updateReceipt = useCallback(
     async (id: string, patch: Partial<ReceiptRecord>) => {
+      let nextImageUrl = patch.imageUrl;
+      if (patch.imageUrl !== undefined) {
+        if (patch.imageUrl.startsWith('data:image/')) {
+          await saveLocalReceiptImage(id, patch.imageUrl);
+          const compressed = await compressReceiptImage(patch.imageUrl, 65000);
+          nextImageUrl = compressed || ASSET_IMAGES.zusReceipt;
+        } else {
+          nextImageUrl = patch.imageUrl.slice(0, 65000);
+        }
+      }
+
       if (user) {
         const path = `users/${user.uid}/receipts/${id}`;
         try {
@@ -558,8 +582,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           if (patch.sst !== undefined)
             payload.sst = Math.max(0, Number(patch.sst) || 0);
           if (patch.notes !== undefined) payload.notes = patch.notes.slice(0, 300);
-          if (patch.imageUrl !== undefined)
-            payload.imageUrl = patch.imageUrl.slice(0, 2048);
+          if (nextImageUrl !== undefined) payload.imageUrl = nextImageUrl;
           if (patch.items !== undefined)
             payload.items = patch.items.slice(0, 50);
 
@@ -569,7 +592,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
       } else {
         setReceipts((prev) =>
-          prev.map((r) => (r.id === id ? { ...r, ...patch } : r))
+          prev.map((r) =>
+            r.id === id
+              ? {
+                  ...r,
+                  ...patch,
+                  ...(nextImageUrl !== undefined ? { imageUrl: nextImageUrl } : {}),
+                }
+              : r
+          )
         );
       }
       if (patch.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(patch.dateISO)) {
@@ -592,6 +623,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       } else {
         setReceipts((prev) => prev.filter((r) => r.id !== id));
       }
+      await deleteLocalReceiptImage(id);
       showToast('Rekod resit dipadam');
     },
     [user, showToast]
@@ -750,6 +782,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       rcptSnap.docs.forEach((d) => batch.delete(d.ref));
       warSnap.docs.forEach((d) => batch.delete(d.ref));
       await batch.commit();
+      await clearAllLocalReceiptImages();
       setReceipts([]);
       setWarranties([]);
       showToast('Semua rekod akaun anda telah dikosongkan');

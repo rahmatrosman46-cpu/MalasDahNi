@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
   FileEdit,
+  ImagePlus,
   Pencil,
   Trash2,
   X,
@@ -10,6 +11,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { ReceiptCategory } from '../types';
 import { formatCurrency, formatDateLongMS } from '../utils/format';
+import { getLocalReceiptImage } from '../utils/image';
 
 const CATEGORIES: ReceiptCategory[] = [
   'Makanan',
@@ -44,6 +46,23 @@ export function ReceiptDetailScreen() {
     selectedReceipt?.paymentMethod || 'TNG eWallet'
   );
   const [editNotes, setEditNotes] = useState(selectedReceipt?.notes || '');
+  const [editImageUrl, setEditImageUrl] = useState(
+    selectedReceipt?.imageUrl || ''
+  );
+  const [localHighResUrl, setLocalHighResUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setLocalHighResUrl(null);
+    if (!selectedReceipt?.id) return;
+    getLocalReceiptImage(selectedReceipt.id).then((cached) => {
+      if (active && cached) setLocalHighResUrl(cached);
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedReceipt?.id, selectedReceipt?.imageUrl]);
 
   if (!selectedReceipt) {
     return (
@@ -62,6 +81,8 @@ export function ReceiptDetailScreen() {
     );
   }
 
+  const displayImageUrl = localHighResUrl || selectedReceipt.imageUrl;
+
   const openEditor = () => {
     setEditMerchant(selectedReceipt.merchant);
     setEditAmount(selectedReceipt.amount.toFixed(2));
@@ -69,7 +90,20 @@ export function ReceiptDetailScreen() {
     setEditCategory(selectedReceipt.category);
     setEditPayment(selectedReceipt.paymentMethod);
     setEditNotes(selectedReceipt.notes);
+    setEditImageUrl(displayImageUrl);
     setIsEditing(true);
+  };
+
+  const handleImageReplace = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        setEditImageUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveEdit = async (e: React.FormEvent) => {
@@ -84,6 +118,7 @@ export function ReceiptDetailScreen() {
       category: editCategory,
       paymentMethod: editPayment.trim() || 'TNG eWallet',
       notes: editNotes.trim(),
+      ...(editImageUrl !== displayImageUrl ? { imageUrl: editImageUrl } : {}),
     });
     setIsEditing(false);
   };
@@ -232,21 +267,40 @@ export function ReceiptDetailScreen() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsEditing(false)}
-                className="px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-cyan-700 text-white text-xs font-bold hover:bg-cyan-800 active:scale-95 transition-all"
-              >
-                <Check className="w-4 h-4" />
-                Simpan Perubahan
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={handleImageReplace}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-700 hover:border-cyan-700 hover:text-cyan-800"
+                >
+                  <ImagePlus className="w-4 h-4" />
+                  <span>Tukar Gambar Resit</span>
+                </button>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-cyan-700 text-white text-xs font-bold hover:bg-cyan-800 active:scale-95 transition-all"
+                >
+                  <Check className="w-4 h-4" />
+                  Simpan Perubahan
+                </button>
+              </div>
             </div>
           </form>
         ) : null}
@@ -262,7 +316,7 @@ export function ReceiptDetailScreen() {
               aria-label="Lihat gambar resit skrin penuh"
             >
               <img
-                src={selectedReceipt.imageUrl}
+                src={displayImageUrl}
                 alt={`Gambar resit ${selectedReceipt.merchant}`}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"

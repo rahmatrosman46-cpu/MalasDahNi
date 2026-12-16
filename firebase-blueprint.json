@@ -54,7 +54,7 @@
         "paymentMethod": { "type": "string", "maxLength": 50 },
         "sst": { "type": "number" },
         "notes": { "type": "string", "maxLength": 300 },
-        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "imageUrl": { "type": "string", "maxLength": 70000 },
         "items": { "type": "array" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }

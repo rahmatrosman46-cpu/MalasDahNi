@@ -1,17 +1,33 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Download, Minus, Plus, Share2, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatCurrency, formatDateLongMS } from '../utils/format';
+import { getLocalReceiptImage } from '../utils/image';
 
 export function ReceiptImageScreen() {
   const { selectedReceipt, profile, navigate, showToast } = useApp();
   const [zoomLevel, setZoomLevel] = useState(100);
+  const [localHighResUrl, setLocalHighResUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setLocalHighResUrl(null);
+    if (!selectedReceipt?.id) return;
+    getLocalReceiptImage(selectedReceipt.id).then((cached) => {
+      if (active && cached) setLocalHighResUrl(cached);
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedReceipt?.id, selectedReceipt?.imageUrl]);
 
   if (!selectedReceipt) return null;
 
+  const displayImageUrl = localHighResUrl || selectedReceipt.imageUrl;
+
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = selectedReceipt.imageUrl;
+    link.href = displayImageUrl;
     link.download = `resit-${selectedReceipt.merchant
       .toLowerCase()
       .replace(/\s+/g, '-')}-${selectedReceipt.dateISO}.jpg`;
@@ -112,7 +128,7 @@ export function ReceiptImageScreen() {
           <div className="pointer-events-none absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-cyan-700 rounded-br-sm" />
           <img
             id="receipt-image"
-            src={selectedReceipt.imageUrl}
+            src={displayImageUrl}
             alt={`Gambar resit ${selectedReceipt.merchant}`}
             referrerPolicy="no-referrer"
             className="w-full max-h-[548px] object-contain rounded-lg bg-slate-50"

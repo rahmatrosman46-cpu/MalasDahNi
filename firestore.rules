@@ -99,7 +99,7 @@ service cloud.firestore {
         && data.paymentMethod is string && data.paymentMethod.size() <= 50
         && data.sst is number && data.sst >= 0 && data.sst <= 100000
         && data.notes is string && data.notes.size() <= 300
-        && data.imageUrl is string && data.imageUrl.size() <= 2048
+        && data.imageUrl is string && data.imageUrl.size() <= 70000
         && data.items is list && data.items.size() <= 50
         && (data.items.size() == 0 || data.items[0] is map)
         && data.createdAt is timestamp

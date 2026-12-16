@@ -229,7 +229,7 @@ export function ScannerScreen() {
         await analyzeImageBase64(
           result,
           'image/jpeg',
-          ASSET_IMAGES.zusReceipt
+          ASSET_IMAGES.scannerBackdrop
         );
       };
       reader.readAsDataURL(blob);

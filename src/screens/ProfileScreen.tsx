@@ -27,8 +27,8 @@ export function ProfileScreen() {
     user,
     receipts,
     profile,
-    activeMonthPrefix,
-    monthlySpent,
+    currentMonthPrefix,
+    currentMonthSpent,
     updateProfileSettings,
     resetUserCloudData,
     signInWithGoogle,
@@ -128,12 +128,12 @@ export function ProfileScreen() {
           <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-600 mb-1">
               <span className="text-xs">
-                {formatMonthShortYearMS(activeMonthPrefix)}
+                {formatMonthShortYearMS(currentMonthPrefix)}
               </span>
               <Wallet className="w-5 h-5 text-pink-600" />
             </div>
             <p className="font-display text-2xl font-bold text-slate-900 tabular-nums">
-              {formatCurrency(monthlySpent, profile.currency)}
+              {formatCurrency(currentMonthSpent, profile.currency)}
             </p>
           </div>
         </section>

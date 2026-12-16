@@ -9,7 +9,6 @@ import {
   formatCurrency,
   formatDateLongMS,
   formatDateShortMS,
-  formatMonthYearMS,
 } from '../utils/format';
 
 const CATEGORIES: ('Semua' | ReceiptCategory)[] = [
@@ -24,7 +23,6 @@ export function RecordsScreen() {
   const {
     receipts,
     profile,
-    activeMonthPrefix,
     navigate,
     warrantyPickerMode,
     setWarrantyPickerMode,
@@ -32,7 +30,6 @@ export function RecordsScreen() {
     goBack,
     showToast,
   } = useApp();
-  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'Semua' | ReceiptCategory>(
@@ -112,7 +109,7 @@ export function RecordsScreen() {
             </h1>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
               <Calendar className="w-4 h-4 text-cyan-700" />
-              <span>{currentMonthLabel}</span>
+              <span>{filteredReceipts.length} Rekod</span>
               <span aria-hidden="true">·</span>
               <span className="text-cyan-700 tabular-nums">
                 {formatCurrency(filteredTotal, profile.currency)}

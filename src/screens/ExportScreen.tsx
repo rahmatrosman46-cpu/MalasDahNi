@@ -23,7 +23,7 @@ type ExportFormat = 'pdf' | 'csv';
 type ExportPeriod = 'this-month' | 'last-month' | 'all';
 
 export function ExportScreen() {
-  const { navigate, receipts, profile, activeMonthPrefix, showToast } = useApp();
+  const { navigate, receipts, profile, currentMonthPrefix, showToast } = useApp();
   const [format, setFormat] = useState<ExportFormat>('pdf');
   const [period, setPeriod] = useState<ExportPeriod>('this-month');
   const [includeImages, setIncludeImages] = useState(true);
@@ -33,19 +33,19 @@ export function ExportScreen() {
   >('idle');
 
   const lastMonthPrefix = useMemo(
-    () => getPreviousMonthPrefix(activeMonthPrefix),
-    [activeMonthPrefix]
+    () => getPreviousMonthPrefix(currentMonthPrefix),
+    [currentMonthPrefix]
   );
 
   const exportReceipts = useMemo(() => {
     if (period === 'this-month') {
-      return receipts.filter((r) => r.dateISO.startsWith(activeMonthPrefix));
+      return receipts.filter((r) => r.dateISO.startsWith(currentMonthPrefix));
     }
     if (period === 'last-month') {
       return receipts.filter((r) => r.dateISO.startsWith(lastMonthPrefix));
     }
     return receipts;
-  }, [receipts, period, activeMonthPrefix, lastMonthPrefix]);
+  }, [receipts, period, currentMonthPrefix, lastMonthPrefix]);
 
   const exportTotal = useMemo(
     () => exportReceipts.reduce((sum, r) => sum + Number(r.amount || 0), 0),
@@ -54,10 +54,10 @@ export function ExportScreen() {
 
   const periodLabel =
     period === 'this-month'
-      ? formatMonthYearMS(`${activeMonthPrefix}-01`)
+      ? formatMonthYearMS(`${currentMonthPrefix}-01`)
       : period === 'last-month'
       ? formatMonthYearMS(`${lastMonthPrefix}-01`)
-      : `Semua Rekod (${activeMonthPrefix.slice(0, 4)})`;
+      : 'Semua Rekod';
 
   const handleExport = () => {
     setExportStatus('generating');

@@ -24,6 +24,8 @@ export function HomeScreen() {
     user,
     receipts,
     profile,
+    currentMonthPrefix,
+    currentMonthSpent,
     activeMonthPrefix,
     setSelectedMonthPrefix,
     availableMonths,
@@ -34,17 +36,19 @@ export function HomeScreen() {
     signInWithGoogle,
   } = useApp();
 
-  const currentMonthReceipts = receipts.filter((r) =>
+  const isViewingCurrentMonth = activeMonthPrefix === currentMonthPrefix;
+  const viewedMonthReceipts = receipts.filter((r) =>
     r.dateISO.startsWith(activeMonthPrefix)
   );
-  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
+  const viewedMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
+  const currentMonthLabel = formatMonthYearMS(`${currentMonthPrefix}-01`);
   const fullName = user?.displayName || profile.displayName || 'Pengguna';
   const firstName = fullName.trim().split(/\s+/)[0] || 'Pengguna';
   const recentReceipts = receipts.slice(0, 4);
   const budget = Math.max(100, profile.monthlyBudget || 1000);
-  const pct = Math.min(100, (monthlySpent / budget) * 100);
-  const balance = Math.max(0, budget - monthlySpent);
-  const isOverBudget = monthlySpent > budget;
+  const pct = Math.min(100, (currentMonthSpent / budget) * 100);
+  const balance = Math.max(0, budget - currentMonthSpent);
+  const isOverBudget = currentMonthSpent > budget;
   const isNearBudget = !isOverBudget && pct >= 80;
 
   return (
@@ -122,11 +126,12 @@ export function HomeScreen() {
                   {availableMonths.map((prefix) => (
                     <option key={prefix} value={prefix}>
                       {formatMonthYearMS(`${prefix}-01`)}
+                      {prefix === currentMonthPrefix ? ' (Bulan Ini)' : ''}
                     </option>
                   ))}
                 </select>
               ) : (
-                <span>{currentMonthLabel}</span>
+                <span>{viewedMonthLabel}</span>
               )}
             </div>
           </div>
@@ -138,14 +143,20 @@ export function HomeScreen() {
           <div className="lg:col-span-5 flex flex-col gap-5">
             {/* Main Gradient Card */}
             <section
-              aria-label="Jumlah Belanja Bulan Ini"
+              aria-label={
+                isViewingCurrentMonth
+                  ? 'Jumlah Belanja Bulan Ini'
+                  : `Jumlah Belanja ${viewedMonthLabel}`
+              }
               className="relative rounded-2xl p-6 bg-gradient-to-br from-[#ff4799] via-[#ff4799] to-[#c55002] neon-card-glow overflow-hidden"
             >
               <div className="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/15 blur-xl pointer-events-none" />
               <div className="relative z-10 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-white/95">
-                    Jumlah Belanja Bulan Ini
+                    {isViewingCurrentMonth
+                      ? 'Jumlah Belanja Bulan Ini'
+                      : `Jumlah Belanja (${viewedMonthLabel})`}
                   </p>
                   <a
                     href="#analisis"
@@ -166,12 +177,13 @@ export function HomeScreen() {
 
                 <div className="pt-1 flex flex-wrap items-center gap-3 text-xs text-white/90">
                   <span className="font-semibold tabular-nums">
-                    {currentMonthReceipts.length} Resit Direkod
+                    {viewedMonthReceipts.length}{' '}
+                    {isViewingCurrentMonth ? 'Resit Bulan Ini' : 'Resit'}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {receipts.length > currentMonthReceipts.length
-                      ? `Keseluruhan: ${formatCurrency(allTimeSpent, profile.currency)} (${receipts.length})`
+                    {receipts.length > viewedMonthReceipts.length
+                      ? `Semua Rekod: ${formatCurrency(allTimeSpent, profile.currency)} (${receipts.length})`
                       : user
                       ? 'Data Peribadi Anda'
                       : 'Dikemas kini hari ini'}
@@ -187,10 +199,12 @@ export function HomeScreen() {
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-900">
-                  Bajet Bulan Ini
+                  {isViewingCurrentMonth
+                    ? 'Bajet Bulan Ini'
+                    : `Bajet Bulan Ini (${currentMonthLabel})`}
                 </span>
                 <span className="text-xs font-semibold text-cyan-700 tabular-nums">
-                  {formatCurrency(monthlySpent, profile.currency)} /{' '}
+                  {formatCurrency(currentMonthSpent, profile.currency)} /{' '}
                   {formatCurrency(budget, profile.currency)}
                 </span>
               </div>
@@ -212,7 +226,7 @@ export function HomeScreen() {
                 <span className="text-xs text-slate-600 tabular-nums">
                   {isOverBudget
                     ? `Melebihi bajet sebanyak ${formatCurrency(
-                        monthlySpent - budget,
+                        currentMonthSpent - budget,
                         profile.currency
                       )}`
                     : `Baki: ${formatCurrency(balance, profile.currency)} (${pct.toFixed(

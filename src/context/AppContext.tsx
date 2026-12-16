@@ -48,7 +48,7 @@ import {
   UserProfileSettings,
   WarrantyRecord,
 } from '../types';
-import { getLocalTodayISO } from '../utils/format';
+import { formatMonthYearMS, getLocalTodayISO } from '../utils/format';
 import {
   clearAllLocalReceiptImages,
   compressReceiptImage,
@@ -102,6 +102,8 @@ interface AppContextValue {
   deleteWarranty: (id: string) => Promise<void>;
   updateProfileSettings: (patch: Partial<UserProfileSettings>) => Promise<void>;
   resetUserCloudData: () => Promise<void>;
+  currentMonthPrefix: string;
+  currentMonthSpent: number;
   activeMonthPrefix: string;
   setSelectedMonthPrefix: (prefix: string | null) => void;
   availableMonths: string[];
@@ -545,10 +547,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
 
       setSelectedReceiptId(id);
-      setSelectedMonthPrefix(record.dateISO.slice(0, 7));
+      const currentPrefix = user ? getLocalTodayISO().slice(0, 7) : '2026-12';
+      if (record.dateISO.slice(0, 7) !== currentPrefix) {
+        showToast(
+          `Resit disimpan ke ${formatMonthYearMS(record.dateISO)} (tidak dikira dalam bajet bulan ini)`
+        );
+      }
       return record;
     },
-    [user]
+    [user, showToast]
   );
 
   const updateReceipt = useCallback(
@@ -603,10 +610,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           )
         );
       }
-      if (patch.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(patch.dateISO)) {
-        setSelectedMonthPrefix(patch.dateISO.slice(0, 7));
+      const currentPrefix = user ? getLocalTodayISO().slice(0, 7) : '2026-12';
+      if (
+        patch.dateISO &&
+        /^\d{4}-\d{2}-\d{2}$/.test(patch.dateISO) &&
+        patch.dateISO.slice(0, 7) !== currentPrefix
+      ) {
+        showToast(
+          `Rekod dikemas kini ke ${formatMonthYearMS(patch.dateISO)} (di luar bajet bulan ini)`
+        );
+      } else {
+        showToast('Rekod resit dikemas kini');
       }
-      showToast('Rekod resit dikemas kini');
     },
     [user, showToast]
   );
@@ -796,36 +811,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [receipts, selectedReceiptId]
   );
 
-  const defaultMonthPrefix = useMemo(() => {
+  const currentMonthPrefix = useMemo(() => {
     if (!user) return '2026-12';
     return getLocalTodayISO().slice(0, 7);
   }, [user]);
 
   const availableMonths = useMemo(() => {
-    const set = new Set<string>([defaultMonthPrefix]);
+    const set = new Set<string>([currentMonthPrefix]);
     for (const r of receipts) {
       if (/^\d{4}-\d{2}/.test(r.dateISO)) {
         set.add(r.dateISO.slice(0, 7));
       }
     }
     return Array.from(set).sort((a, b) => b.localeCompare(a));
-  }, [receipts, defaultMonthPrefix]);
+  }, [receipts, currentMonthPrefix]);
 
   const activeMonthPrefix = useMemo(() => {
     if (selectedMonthPrefix && availableMonths.includes(selectedMonthPrefix)) {
       return selectedMonthPrefix;
     }
-    if (!user) return '2026-12';
-    const hasDefaultMonthReceipts = receipts.some((r) =>
-      r.dateISO.startsWith(defaultMonthPrefix)
-    );
-    if (hasDefaultMonthReceipts || receipts.length === 0) {
-      return defaultMonthPrefix;
-    }
-    // If user only has receipts from another month (e.g., scanned an older receipt), surface that month automatically
-    const latestValid = receipts.find((r) => /^\d{4}-\d{2}/.test(r.dateISO));
-    return latestValid ? latestValid.dateISO.slice(0, 7) : defaultMonthPrefix;
-  }, [selectedMonthPrefix, availableMonths, user, receipts, defaultMonthPrefix]);
+    return currentMonthPrefix;
+  }, [selectedMonthPrefix, availableMonths, currentMonthPrefix]);
+
+  const currentMonthSpent = useMemo(() => {
+    return receipts
+      .filter((r) => r.dateISO.startsWith(currentMonthPrefix))
+      .reduce((sum, r) => sum + Number(r.amount || 0), 0);
+  }, [receipts, currentMonthPrefix]);
 
   const monthlySpent = useMemo(() => {
     return receipts
@@ -872,6 +884,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     deleteWarranty,
     updateProfileSettings,
     resetUserCloudData,
+    currentMonthPrefix,
+    currentMonthSpent,
     activeMonthPrefix,
     setSelectedMonthPrefix,
     availableMonths,

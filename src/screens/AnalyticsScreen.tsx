@@ -15,7 +15,7 @@ import {
   getPreviousMonthPrefix,
 } from '../utils/format';
 
-type PeriodFilter = 'week' | 'month' | 'year' | 'custom';
+type PeriodFilter = 'week' | 'month' | 'year' | 'all' | 'custom';
 
 const CATEGORY_COLORS: Record<ReceiptCategory, { hex: string; dotClass: string }> = {
   Makanan: { hex: '#ec4899', dotClass: 'bg-[#ec4899]' },
@@ -25,10 +25,10 @@ const CATEGORY_COLORS: Record<ReceiptCategory, { hex: string; dotClass: string }
 };
 
 export function AnalyticsScreen() {
-  const { user, receipts, profile, activeMonthPrefix, navigate } = useApp();
+  const { user, receipts, profile, currentMonthPrefix, navigate } = useApp();
   const [period, setPeriod] = useState<PeriodFilter>('month');
-  const [customStart, setCustomStart] = useState(`${activeMonthPrefix}-01`);
-  const [customEnd, setCustomEnd] = useState(`${activeMonthPrefix}-31`);
+  const [customStart, setCustomStart] = useState(`${currentMonthPrefix}-01`);
+  const [customEnd, setCustomEnd] = useState(`${currentMonthPrefix}-31`);
   const [showCustomDatePicker, setShowCustomDatePicker] = useState(false);
 
   const weekCutoffISO = useMemo(() => {
@@ -41,36 +41,44 @@ export function AnalyticsScreen() {
     return `${y}-${m}-${day}`;
   }, [user]);
 
-  const currentYear = activeMonthPrefix.slice(0, 4);
+  const currentYear = currentMonthPrefix.slice(0, 4);
 
   const periodReceipts = useMemo(() => {
     if (period === 'week') {
       return receipts.filter((r) => r.dateISO >= weekCutoffISO);
     }
     if (period === 'month') {
-      return receipts.filter((r) => r.dateISO.startsWith(activeMonthPrefix));
+      return receipts.filter((r) => r.dateISO.startsWith(currentMonthPrefix));
     }
     if (period === 'year') {
       return receipts.filter((r) => r.dateISO.startsWith(currentYear));
     }
+    if (period === 'all') {
+      return receipts;
+    }
     return receipts.filter(
       (r) => r.dateISO >= customStart && r.dateISO <= customEnd
     );
-  }, [receipts, period, weekCutoffISO, activeMonthPrefix, currentYear, customStart, customEnd]);
+  }, [receipts, period, weekCutoffISO, currentMonthPrefix, currentYear, customStart, customEnd]);
 
   const prevMonthSpent = useMemo(() => {
-    const prevPrefix = getPreviousMonthPrefix(activeMonthPrefix);
+    const prevPrefix = getPreviousMonthPrefix(currentMonthPrefix);
     return receipts
       .filter((r) => r.dateISO.startsWith(prevPrefix))
       .reduce((s, r) => s + Number(r.amount || 0), 0);
-  }, [receipts, activeMonthPrefix]);
+  }, [receipts, currentMonthPrefix]);
 
   const totalSpent = useMemo(
     () => periodReceipts.reduce((s, r) => s + Number(r.amount || 0), 0),
     [periodReceipts]
   );
 
-  const daysDivisor = period === 'week' ? 7 : period === 'year' ? 365 : 30;
+  const daysDivisor = useMemo(() => {
+    if (period === 'week') return 7;
+    if (period === 'month') return 30;
+    if (period === 'year') return 365;
+    return Math.max(1, new Set(periodReceipts.map((r) => r.dateISO)).size);
+  }, [period, periodReceipts]);
   const dailyAvg = totalSpent / daysDivisor;
 
   const categoryBreakdown = useMemo(() => {
@@ -156,12 +164,18 @@ export function AnalyticsScreen() {
 
   const periodTitleMap: Record<PeriodFilter, string> = {
     week: 'Jumlah Belanja (Minggu Ini)',
-    month: `Jumlah Belanja (${formatMonthYearMS(`${activeMonthPrefix}-01`)})`,
+    month: `Jumlah Belanja (${formatMonthYearMS(`${currentMonthPrefix}-01`)})`,
     year: `Jumlah Belanja (Tahun ${currentYear})`,
+    all: 'Jumlah Belanja (Semua Rekod)',
     custom: `Jumlah Belanja (${customStart} – ${customEnd})`,
   };
 
-  const monthShortLabel = formatMonthShortYearMS(activeMonthPrefix);
+  const monthShortLabel =
+    period === 'all'
+      ? 'Semua'
+      : period === 'year'
+      ? currentYear
+      : formatMonthShortYearMS(currentMonthPrefix);
 
   return (
     <div className="min-h-screen pb-24 md:pb-12 bg-[#f6f7fb] text-slate-900 relative">
@@ -233,6 +247,7 @@ export function AnalyticsScreen() {
                 { id: 'week', label: 'Minggu Ini' },
                 { id: 'month', label: 'Bulan Ini' },
                 { id: 'year', label: 'Tahun Ini' },
+                { id: 'all', label: 'Semua' },
                 { id: 'custom', label: 'Tersuai' },
               ] as { id: PeriodFilter; label: string }[]
             ).map((item) => {
@@ -292,18 +307,18 @@ export function AnalyticsScreen() {
               </h2>
               <span
                 className={`text-xs font-semibold ${
-                  prevMonthSpent > 0 && totalSpent > prevMonthSpent
+                  period === 'month' && prevMonthSpent > 0 && totalSpent > prevMonthSpent
                     ? 'text-orange-700'
-                    : prevMonthSpent > 0
+                    : period === 'month' && prevMonthSpent > 0
                     ? 'text-emerald-700'
                     : 'text-slate-500'
                 }`}
               >
-                {prevMonthSpent > 0
+                {period === 'month' && prevMonthSpent > 0
                   ? `${totalSpent > prevMonthSpent ? '↑' : '↓'} ${Math.abs(
                       ((totalSpent - prevMonthSpent) / prevMonthSpent) * 100
                     ).toFixed(1)}% berbanding bulan lepas`
-                  : totalSpent > 0
+                  : totalSpent > 0 || periodReceipts.length > 0
                   ? `${periodReceipts.length} resit dalam tempoh ini`
                   : 'Tiada data untuk tempoh ini'}
               </span>

@@ -16,12 +16,12 @@ export function BudgetScreen() {
     navigate,
     profile,
     receipts,
-    activeMonthPrefix,
-    monthlySpent,
+    currentMonthPrefix,
+    currentMonthSpent,
     updateProfileSettings,
     showToast,
   } = useApp();
-  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
+  const currentMonthLabel = formatMonthYearMS(`${currentMonthPrefix}-01`);
 
   const [totalBudget, setTotalBudget] = useState(profile.monthlyBudget);
   const [catMakanan, setCatMakanan] = useState(profile.budgetMakanan);
@@ -37,7 +37,7 @@ export function BudgetScreen() {
 
   const spentByCategory = useMemo(() => {
     const monthReceipts = receipts.filter((r) =>
-      r.dateISO.startsWith(activeMonthPrefix)
+      r.dateISO.startsWith(currentMonthPrefix)
     );
     return {
       Makanan: monthReceipts
@@ -53,13 +53,13 @@ export function BudgetScreen() {
         .filter((r) => r.category === 'Lain-lain')
         .reduce((s, r) => s + Number(r.amount || 0), 0),
     };
-  }, [receipts, activeMonthPrefix]);
+  }, [receipts, currentMonthPrefix]);
 
   const effectiveBudget = Math.max(100, Number(totalBudget) || 1000);
-  const pct = Math.min(100, (monthlySpent / effectiveBudget) * 100);
-  const balance = Math.max(0, effectiveBudget - monthlySpent);
+  const pct = Math.min(100, (currentMonthSpent / effectiveBudget) * 100);
+  const balance = Math.max(0, effectiveBudget - currentMonthSpent);
   const statusLabel =
-    monthlySpent > effectiveBudget
+    currentMonthSpent > effectiveBudget
       ? 'Melebihi Had'
       : pct >= 80
       ? 'Hampir Had'
@@ -112,7 +112,7 @@ export function BudgetScreen() {
               </span>
               <span
                 className={`text-xs font-semibold ${
-                  monthlySpent > effectiveBudget
+                  currentMonthSpent > effectiveBudget
                     ? 'text-red-700'
                     : pct >= 80
                     ? 'text-orange-700'
@@ -136,7 +136,7 @@ export function BudgetScreen() {
               </div>
               <div className="flex items-center justify-between text-xs tabular-nums">
                 <span className="text-slate-600">
-                  {formatCurrency(monthlySpent, profile.currency)} dibelanjakan (
+                  {formatCurrency(currentMonthSpent, profile.currency)} dibelanjakan (
                   {pct.toFixed(1)}%)
                 </span>
                 <span className="text-cyan-700 font-semibold">

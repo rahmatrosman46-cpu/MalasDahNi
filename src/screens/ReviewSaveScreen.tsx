@@ -147,6 +147,7 @@ export function ReviewSaveScreen() {
                 type="text"
                 required
                 value={merchant}
+                placeholder="Contoh: Zus Coffee, Mydin, Petronas"
                 onChange={(e) => setMerchant(e.target.value)}
                 className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 pr-10 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
               />

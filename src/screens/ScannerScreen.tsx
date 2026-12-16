@@ -166,21 +166,18 @@ export function ScannerScreen() {
         err instanceof Error ? err.message : 'Ralat mengimbas resit.';
       showToast(msg);
       const defaultDateISO = user ? getLocalTodayISO() : '2026-12-16';
-      // Still let user manually review & save with pre-filled sample
+      // Still let user manually review & save without injecting fake sample merchant/items
       setScannedDraft({
-        merchant: 'Zus Coffee',
-        amount: 12.9,
+        merchant: '',
+        amount: 0,
         dateISO: defaultDateISO,
-        time: '10:42 PG',
+        time: '12:00 PTG',
         category: 'Makanan',
         paymentMethod: 'TNG eWallet',
         sst: 0,
-        notes: 'Semakan manual resit',
+        notes: 'Isi butiran resit secara manual',
         imageUrl: previewAssetUrl,
-        items: [
-          { name: 'Spanish Latte (Sejuk)', price: 10.9 },
-          { name: 'Sirap Karamel Tambahan', price: 2.0 },
-        ],
+        items: [],
         aiScanned: false,
       });
       navigate('review-save');

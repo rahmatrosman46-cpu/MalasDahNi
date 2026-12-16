@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ReceiptCategory, ReceiptItem } from '../types';
+import { getLocalTodayISO } from '../utils/format';
 
 const CATEGORIES: ReceiptCategory[] = [
   'Makanan',
@@ -20,6 +21,7 @@ const CATEGORIES: ReceiptCategory[] = [
 
 export function ReviewSaveScreen() {
   const {
+    user,
     scannedDraft,
     addReceipt,
     navigate,
@@ -51,7 +53,7 @@ export function ReviewSaveScreen() {
       const saved = await addReceipt({
         merchant: merchant.trim() || 'Kedai',
         amount: numericAmount,
-        dateISO: dateISO || '2026-12-16',
+        dateISO: dateISO || (user ? getLocalTodayISO() : '2026-12-16'),
         time: scannedDraft.time || '12:00 PTG',
         category,
         paymentMethod: paymentMethod.trim() || 'TNG eWallet',

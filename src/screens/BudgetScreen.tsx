@@ -9,17 +9,19 @@ import {
   Utensils,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { formatCurrency } from '../utils/format';
+import { formatCurrency, formatMonthYearMS } from '../utils/format';
 
 export function BudgetScreen() {
   const {
     navigate,
     profile,
     receipts,
+    activeMonthPrefix,
     monthlySpent,
     updateProfileSettings,
     showToast,
   } = useApp();
+  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
 
   const [totalBudget, setTotalBudget] = useState(profile.monthlyBudget);
   const [catMakanan, setCatMakanan] = useState(profile.budgetMakanan);
@@ -34,22 +36,24 @@ export function BudgetScreen() {
   );
 
   const spentByCategory = useMemo(() => {
-    const dec = receipts.filter((r) => r.dateISO.startsWith('2026-12'));
+    const monthReceipts = receipts.filter((r) =>
+      r.dateISO.startsWith(activeMonthPrefix)
+    );
     return {
-      Makanan: dec
+      Makanan: monthReceipts
         .filter((r) => r.category === 'Makanan')
         .reduce((s, r) => s + Number(r.amount || 0), 0),
-      Pengangkutan: dec
+      Pengangkutan: monthReceipts
         .filter((r) => r.category === 'Pengangkutan')
         .reduce((s, r) => s + Number(r.amount || 0), 0),
-      'Barang Dapur': dec
+      'Barang Dapur': monthReceipts
         .filter((r) => r.category === 'Barang Dapur')
         .reduce((s, r) => s + Number(r.amount || 0), 0),
-      'Lain-lain': dec
+      'Lain-lain': monthReceipts
         .filter((r) => r.category === 'Lain-lain')
         .reduce((s, r) => s + Number(r.amount || 0), 0),
     };
-  }, [receipts]);
+  }, [receipts, activeMonthPrefix]);
 
   const effectiveBudget = Math.max(100, Number(totalBudget) || 1000);
   const pct = Math.min(100, (monthlySpent / effectiveBudget) * 100);
@@ -104,7 +108,7 @@ export function BudgetScreen() {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-600">
-                Bajet Bulan Disember 2026
+                Bajet Bulan {currentMonthLabel}
               </span>
               <span
                 className={`text-xs font-semibold ${

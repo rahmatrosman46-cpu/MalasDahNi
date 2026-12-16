@@ -10,7 +10,11 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { WarrantyCategory } from '../types';
-import { addMonthsToISO, formatDateLongMS } from '../utils/format';
+import {
+  addMonthsToISO,
+  formatDateLongMS,
+  getLocalTodayISO,
+} from '../utils/format';
 
 const WARRANTY_CATEGORIES: WarrantyCategory[] = [
   'Elektronik',
@@ -28,6 +32,7 @@ const DURATIONS = [
 
 export function AddWarrantyScreen() {
   const {
+    user,
     navigate,
     addWarranty,
     linkedWarrantyReceiptId,
@@ -40,18 +45,19 @@ export function AddWarrantyScreen() {
     [receipts, linkedWarrantyReceiptId]
   );
 
+  const defaultPurchaseISO = linkedReceipt?.dateISO || (user ? getLocalTodayISO() : '2026-01-15');
   const [productName, setProductName] = useState(
-    linkedReceipt?.items[0]?.name || 'Apple AirPods Pro (Gen 2)'
+    linkedReceipt?.items[0]?.name || (user ? '' : 'Apple AirPods Pro (Gen 2)')
   );
   const [storeName, setStoreName] = useState(
-    linkedReceipt?.merchant || 'Switch'
+    linkedReceipt?.merchant || (user ? '' : 'Switch')
   );
   const [category, setCategory] = useState<WarrantyCategory>('Elektronik');
-  const [purchaseDateISO, setPurchaseDateISO] = useState(
-    linkedReceipt?.dateISO || '2026-01-15'
-  );
+  const [purchaseDateISO, setPurchaseDateISO] = useState(defaultPurchaseISO);
   const [durationLabel, setDurationLabel] = useState('1 Tahun');
-  const [customExpiryISO, setCustomExpiryISO] = useState('2027-01-15');
+  const [customExpiryISO, setCustomExpiryISO] = useState(
+    addMonthsToISO(defaultPurchaseISO, 12)
+  );
   const [autoReminder, setAutoReminder] = useState(true);
   const [saving, setSaving] = useState(false);
 

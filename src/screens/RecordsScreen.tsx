@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, Check, ReceiptText, Search, X } from 'lucide-react';
+import { Calendar, Camera, Check, ReceiptText, Search, X } from 'lucide-react';
 import { BottomNavBar } from '../components/BottomNavBar';
 import { CategoryIcon, getCategoryIconBoxStyle } from '../components/CategoryIcon';
 import { DesktopTopBar } from '../components/DesktopTopBar';
@@ -9,6 +9,7 @@ import {
   formatCurrency,
   formatDateLongMS,
   formatDateShortMS,
+  formatMonthYearMS,
 } from '../utils/format';
 
 const CATEGORIES: ('Semua' | ReceiptCategory)[] = [
@@ -23,6 +24,7 @@ export function RecordsScreen() {
   const {
     receipts,
     profile,
+    activeMonthPrefix,
     navigate,
     warrantyPickerMode,
     setWarrantyPickerMode,
@@ -30,6 +32,7 @@ export function RecordsScreen() {
     goBack,
     showToast,
   } = useApp();
+  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'Semua' | ReceiptCategory>(
@@ -109,7 +112,7 @@ export function RecordsScreen() {
             </h1>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
               <Calendar className="w-4 h-4 text-cyan-700" />
-              <span>Disember 2026</span>
+              <span>{currentMonthLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="text-cyan-700 tabular-nums">
                 {formatCurrency(filteredTotal, profile.currency)}
@@ -170,15 +173,31 @@ export function RecordsScreen() {
           {groupedByDate.length === 0 ? (
             <div
               id="emptyState"
-              className="bg-white border border-slate-200 shadow-sm rounded-2xl p-10 text-center space-y-2.5"
+              className="bg-white border border-slate-200 shadow-sm rounded-2xl p-10 text-center space-y-3"
             >
               <ReceiptText className="w-10 h-10 text-slate-400 mx-auto" />
               <p className="font-display text-lg font-semibold text-slate-900">
-                Tiada rekod dijumpai
+                {receipts.length === 0
+                  ? 'Belum ada rekod resit'
+                  : 'Tiada rekod dijumpai'}
               </p>
               <p className="text-xs text-slate-600">
-                Cuba kata kunci atau kategori lain.
+                {receipts.length === 0
+                  ? 'Imbas resit pertama anda untuk mula merekod perbelanjaan peribadi.'
+                  : 'Cuba kata kunci atau kategori lain.'}
               </p>
+              {receipts.length === 0 && (
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigate('scanner')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#c55002] text-white text-xs font-semibold hover:brightness-105 active:scale-95 transition-all neon-pink-glow"
+                  >
+                    <Camera className="w-4 h-4" />
+                    <span>Imbas Resit Pertama</span>
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             groupedByDate.map(([dateISO, items]) => (

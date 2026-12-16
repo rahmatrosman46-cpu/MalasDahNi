@@ -17,13 +17,14 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   limit,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import {
@@ -47,6 +48,7 @@ import {
   UserProfileSettings,
   WarrantyRecord,
 } from '../types';
+import { getLocalTodayISO } from '../utils/format';
 
 const LS_RECEIPTS = 'malasdahni_receipts_v1';
 const LS_WARRANTIES = 'malasdahni_warranties_v1';
@@ -92,6 +94,8 @@ interface AppContextValue {
   addWarranty: (draft: Omit<WarrantyRecord, 'id' | 'userId'>) => Promise<WarrantyRecord>;
   deleteWarranty: (id: string) => Promise<void>;
   updateProfileSettings: (patch: Partial<UserProfileSettings>) => Promise<void>;
+  resetUserCloudData: () => Promise<void>;
+  activeMonthPrefix: string;
   monthlySpent: number;
 }
 
@@ -208,46 +212,99 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [profile, user]);
 
-  // Seed Firestore once when user signs in for the first time
+  // Ensure user's Firestore profile exists without injecting fake sample receipts
   const seedUserCloudIfNeeded = useCallback(async (fbUser: User) => {
     const uid = fbUser.uid;
     const settingsRef = doc(db, 'users', uid, 'profile', 'settings');
     try {
       const snap = await getDoc(settingsRef);
-      if (snap.exists()) return;
+      const realName = (fbUser.displayName || fbUser.email?.split('@')[0] || 'Pengguna').slice(0, 80);
+      const realEmail = (fbUser.email || 'user@email.com').slice(0, 120);
 
-      const batch = writeBatch(db);
-      const initialProfile: UserProfileSettings & { updatedAt: unknown } = {
-        ...DEFAULT_PROFILE_SETTINGS,
-        userId: uid,
-        displayName: (fbUser.displayName || 'Aiman Hakim').slice(0, 80),
-        email: (fbUser.email || 'aiman.hakim@email.com').slice(0, 120),
-        cloudBackup: true,
-        updatedAt: serverTimestamp(),
-      };
-      batch.set(settingsRef, initialProfile);
-
-      for (const r of SEED_RECEIPTS) {
-        const ref = doc(db, 'users', uid, 'receipts', r.id);
-        batch.set(ref, {
-          ...r,
+      if (!snap.exists()) {
+        const initialProfile: UserProfileSettings & { updatedAt: unknown } = {
+          ...DEFAULT_PROFILE_SETTINGS,
           userId: uid,
-          createdAt: serverTimestamp(),
+          displayName: realName,
+          email: realEmail,
+          cloudBackup: true,
           updatedAt: serverTimestamp(),
-        });
+        };
+        await setDoc(settingsRef, initialProfile);
+        try {
+          localStorage.setItem(`malasdahni_cleaned_seed_${uid}`, '1');
+        } catch {
+          // ignore
+        }
+        return;
       }
 
-      for (const w of SEED_WARRANTIES) {
-        const ref = doc(db, 'users', uid, 'warranties', w.id);
-        batch.set(ref, {
-          ...w,
-          userId: uid,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
+      // Clean up auto-seeded guest demo records from earlier logins if untouched
+      let alreadyCleaned = false;
+      try {
+        alreadyCleaned = localStorage.getItem(`malasdahni_cleaned_seed_${uid}`) === '1';
+      } catch {
+        alreadyCleaned = false;
       }
 
-      await batch.commit();
+      if (!alreadyCleaned) {
+        const seedReceiptIds = new Set(SEED_RECEIPTS.map((r) => r.id));
+        const seedWarrantyIds = new Set(SEED_WARRANTIES.map((w) => w.id));
+
+        const [rcptSnap, warSnap] = await Promise.all([
+          getDocs(
+            query(
+              collection(db, 'users', uid, 'receipts'),
+              where('userId', '==', uid),
+              limit(50)
+            )
+          ),
+          getDocs(
+            query(
+              collection(db, 'users', uid, 'warranties'),
+              where('userId', '==', uid),
+              limit(50)
+            )
+          ),
+        ]);
+
+        const allReceiptsAreSeed =
+          rcptSnap.docs.length > 0 &&
+          rcptSnap.docs.every((d) => seedReceiptIds.has(d.id));
+        const allWarrantiesAreSeed =
+          warSnap.docs.length > 0 &&
+          warSnap.docs.every((d) => seedWarrantyIds.has(d.id));
+
+        if (allReceiptsAreSeed || allWarrantiesAreSeed) {
+          const batch = writeBatch(db);
+          if (allReceiptsAreSeed) {
+            rcptSnap.docs.forEach((d) => batch.delete(d.ref));
+          }
+          if (allWarrantiesAreSeed) {
+            warSnap.docs.forEach((d) => batch.delete(d.ref));
+          }
+          await batch.commit();
+        }
+
+        const existingData = snap.data() as Partial<UserProfileSettings>;
+        if (
+          (existingData.displayName === DEFAULT_PROFILE_SETTINGS.displayName ||
+            existingData.email === DEFAULT_PROFILE_SETTINGS.email) &&
+          (fbUser.displayName || fbUser.email)
+        ) {
+          await updateDoc(settingsRef, {
+            displayName: realName,
+            email: realEmail,
+            updatedAt: serverTimestamp(),
+          });
+        }
+
+        try {
+          localStorage.setItem(`malasdahni_cleaned_seed_${uid}`, '1');
+        } catch {
+          // ignore
+        }
+      }
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, `users/${uid}`);
     }
@@ -258,78 +315,96 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!authReady || !user) return;
 
     let cancelled = false;
-    setCloudSyncing(true);
+    let unsubProfile = () => {};
+    let unsubReceipts = () => {};
+    let unsubWarranties = () => {};
 
-    seedUserCloudIfNeeded(user)
-      .then(() => {
+    const startCloudSync = async () => {
+      // Immediately clear guest demo records so signed-in view never shows stale guest data
+      setReceipts([]);
+      setWarranties([]);
+      setProfile((prev) => ({
+        ...prev,
+        userId: user.uid,
+        displayName:
+          (user.displayName || user.email?.split('@')[0] || prev.displayName).slice(0, 80),
+        email: (user.email || prev.email).slice(0, 120),
+        cloudBackup: true,
+      }));
+      setCloudSyncing(true);
+      try {
+        await seedUserCloudIfNeeded(user);
+      } finally {
         if (!cancelled) setCloudSyncing(false);
-      })
-      .catch(() => {
-        if (!cancelled) setCloudSyncing(false);
-      });
-
-    const uid = user.uid;
-    const profileRef = doc(db, 'users', uid, 'profile', 'settings');
-    const unsubProfile = onSnapshot(
-      profileRef,
-      (snap) => {
-        if (snap.exists()) {
-          const data = snap.data() as UserProfileSettings;
-          setProfile(data);
-        }
-      },
-      (error) => {
-        handleFirestoreError(
-          error,
-          OperationType.GET,
-          `users/${uid}/profile/settings`
-        );
       }
-    );
 
-    const receiptsQuery = query(
-      collection(db, 'users', uid, 'receipts'),
-      orderBy('dateISO', 'desc'),
-      limit(100)
-    );
-    const unsubReceipts = onSnapshot(
-      receiptsQuery,
-      (snap) => {
-        if (!snap.empty) {
-          const list = snap.docs.map((d) => d.data() as ReceiptRecord);
+      if (cancelled) return;
+
+      const uid = user.uid;
+      const profileRef = doc(db, 'users', uid, 'profile', 'settings');
+      unsubProfile = onSnapshot(
+        profileRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data() as UserProfileSettings;
+            setProfile(data);
+          }
+        },
+        (error) => {
+          handleFirestoreError(
+            error,
+            OperationType.GET,
+            `users/${uid}/profile/settings`
+          );
+        }
+      );
+
+      const receiptsQuery = query(
+        collection(db, 'users', uid, 'receipts'),
+        where('userId', '==', uid),
+        limit(250)
+      );
+      unsubReceipts = onSnapshot(
+        receiptsQuery,
+        (snap) => {
+          const list = snap.docs
+            .map((d) => d.data() as ReceiptRecord)
+            .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
           setReceipts(list);
+        },
+        (error) => {
+          handleFirestoreError(
+            error,
+            OperationType.LIST,
+            `users/${uid}/receipts`
+          );
         }
-      },
-      (error) => {
-        handleFirestoreError(
-          error,
-          OperationType.LIST,
-          `users/${uid}/receipts`
-        );
-      }
-    );
+      );
 
-    const warrantiesQuery = query(
-      collection(db, 'users', uid, 'warranties'),
-      orderBy('expiryDateISO', 'asc'),
-      limit(100)
-    );
-    const unsubWarranties = onSnapshot(
-      warrantiesQuery,
-      (snap) => {
-        if (!snap.empty) {
-          const list = snap.docs.map((d) => d.data() as WarrantyRecord);
+      const warrantiesQuery = query(
+        collection(db, 'users', uid, 'warranties'),
+        where('userId', '==', uid),
+        limit(250)
+      );
+      unsubWarranties = onSnapshot(
+        warrantiesQuery,
+        (snap) => {
+          const list = snap.docs
+            .map((d) => d.data() as WarrantyRecord)
+            .sort((a, b) => a.expiryDateISO.localeCompare(b.expiryDateISO));
           setWarranties(list);
+        },
+        (error) => {
+          handleFirestoreError(
+            error,
+            OperationType.LIST,
+            `users/${uid}/warranties`
+          );
         }
-      },
-      (error) => {
-        handleFirestoreError(
-          error,
-          OperationType.LIST,
-          `users/${uid}/warranties`
-        );
-      }
-    );
+      );
+    };
+
+    startCloudSync();
 
     return () => {
       cancelled = true;
@@ -421,6 +496,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         amount: Math.max(0, Number(draft.amount) || 0),
         dateISO: /^\d{4}-\d{2}-\d{2}$/.test(draft.dateISO)
           ? draft.dateISO
+          : user
+          ? getLocalTodayISO()
           : '2026-12-16',
         time: (draft.time || '12:00 PTG').slice(0, 20),
         category: draft.category,
@@ -576,8 +653,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const path = `users/${user.uid}/profile/settings`;
         try {
           await updateDoc(doc(db, 'users', user.uid, 'profile', 'settings'), {
-            displayName: merged.displayName.slice(0, 80),
-            email: merged.email.slice(0, 120),
+            displayName: (merged.displayName || 'Pengguna').trim().slice(0, 80) || 'Pengguna',
+            email: (merged.email || 'user@email.com').trim().slice(0, 120) || 'user@email.com',
             currency: merged.currency,
             dailyReminder: merged.dailyReminder,
             cloudBackup: merged.cloudBackup,
@@ -599,16 +676,56 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [profile, user]
   );
 
+  const resetUserCloudData = useCallback(async () => {
+    if (!user) return;
+    const uid = user.uid;
+    try {
+      const [rcptSnap, warSnap] = await Promise.all([
+        getDocs(
+          query(
+            collection(db, 'users', uid, 'receipts'),
+            where('userId', '==', uid),
+            limit(250)
+          )
+        ),
+        getDocs(
+          query(
+            collection(db, 'users', uid, 'warranties'),
+            where('userId', '==', uid),
+            limit(250)
+          )
+        ),
+      ]);
+      const batch = writeBatch(db);
+      rcptSnap.docs.forEach((d) => batch.delete(d.ref));
+      warSnap.docs.forEach((d) => batch.delete(d.ref));
+      await batch.commit();
+      setReceipts([]);
+      setWarranties([]);
+      showToast('Semua rekod akaun anda telah dikosongkan');
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, `users/${uid}`);
+    }
+  }, [user, showToast]);
+
   const selectedReceipt = useMemo(
     () => receipts.find((r) => r.id === selectedReceiptId) || receipts[0] || null,
     [receipts, selectedReceiptId]
   );
 
+  const activeMonthPrefix = useMemo(() => {
+    if (!user) return '2026-12';
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    return `${y}-${m}`;
+  }, [user]);
+
   const monthlySpent = useMemo(() => {
     return receipts
-      .filter((r) => r.dateISO.startsWith('2026-12'))
+      .filter((r) => r.dateISO.startsWith(activeMonthPrefix))
       .reduce((sum, r) => sum + Number(r.amount || 0), 0);
-  }, [receipts]);
+  }, [receipts, activeMonthPrefix]);
 
   const value: AppContextValue = {
     screen,
@@ -643,6 +760,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     addWarranty,
     deleteWarranty,
     updateProfileSettings,
+    resetUserCloudData,
+    activeMonthPrefix,
     monthlySpent,
   };
 

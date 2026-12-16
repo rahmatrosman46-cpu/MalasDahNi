@@ -10,7 +10,9 @@ export function DesktopTopBar({
   activeScreen: ScreenId;
   accountAriaLabel?: 'Akaun' | 'Profil';
 }) {
-  const { navigate } = useApp();
+  const { navigate, user, profile } = useApp();
+  const fullName = user?.displayName || profile.displayName || 'Pengguna';
+  const firstName = fullName.trim().split(/\s+/)[0] || 'Akaun';
 
   const navItems: { id: ScreenId; label: string }[] = [
     { id: 'home', label: 'Utama' },
@@ -75,9 +77,33 @@ export function DesktopTopBar({
             type="button"
             aria-label={accountAriaLabel}
             onClick={() => navigate('profile')}
-            className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-all"
+            className={
+              user
+                ? 'h-10 pl-1.5 pr-3 rounded-full flex items-center gap-2 border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-cyan-600/50 active:scale-95 transition-all'
+                : 'w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-all'
+            }
           >
-            <CircleUser className="w-6 h-6" />
+            {user ? (
+              <>
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={fullName}
+                    referrerPolicy="no-referrer"
+                    className="w-7 h-7 rounded-full object-cover border border-cyan-600/40 shrink-0"
+                  />
+                ) : (
+                  <span className="w-7 h-7 rounded-full bg-cyan-700 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                    {firstName.charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <span className="hidden sm:inline text-xs font-semibold text-slate-900 max-w-[100px] truncate">
+                  {firstName}
+                </span>
+              </>
+            ) : (
+              <CircleUser className="w-6 h-6" />
+            )}
           </button>
         </div>
       </div>

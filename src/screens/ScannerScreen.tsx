@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Camera,
   Loader2,
   ReceiptText,
+  RefreshCw,
   Upload,
   X,
   Zap,
@@ -11,39 +12,104 @@ import {
 import { useApp } from '../context/AppContext';
 import { ASSET_IMAGES } from '../data/seed';
 import { ReceiptCategory } from '../types';
+import { getLocalTodayISO } from '../utils/format';
 
 export function ScannerScreen() {
-  const { navigate, setScannedDraft, showToast } = useApp();
+  const { user, navigate, setScannedDraft, showToast } = useApp();
   const [flashOn, setFlashOn] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [flashBurst, setFlashBurst] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
   const [uploadedPreview, setUploadedPreview] = useState<string | null>(null);
+
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
-    let activeStream: MediaStream | null = null;
-    if (navigator.mediaDevices?.getUserMedia) {
-      navigator.mediaDevices
-        .getUserMedia({ video: { facingMode: 'environment' } })
-        .then((stream) => {
-          activeStream = stream;
-          if (videoRef.current) {
-            videoRef.current.srcObject = stream;
-            setCameraActive(true);
-          }
-        })
-        .catch(() => {
-          setCameraActive(false);
-        });
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
     }
-    return () => {
-      if (activeStream) {
-        activeStream.getTracks().forEach((t) => t.stop());
-      }
-    };
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCameraActive(false);
   }, []);
+
+  const startCamera = useCallback(async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError('Pelayar tidak menyokong akses kamera langsung.');
+      setCameraActive(false);
+      return;
+    }
+
+    stopCamera();
+    setCameraError(null);
+
+    try {
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
+          audio: false,
+        });
+      } catch {
+        // Fallback to any available camera (e.g. desktop webcam)
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
+      }
+
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        try {
+          await videoRef.current.play();
+        } catch {
+          // Autoplay policy handled by muted + playsInline
+        }
+        setCameraActive(true);
+      }
+    } catch (err) {
+      setCameraActive(false);
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        setCameraError('Kebenaran kamera disekat. Sila benarkan akses kamera atau muat naik gambar.');
+      } else if (err instanceof DOMException && err.name === 'NotFoundError') {
+        setCameraError('Tiada kamera dikesan pada peranti ini.');
+      } else {
+        setCameraError('Kamera tidak dapat dimulakan. Gunakan Muat Naik Gambar.');
+      }
+    }
+  }, [stopCamera]);
+
+  useEffect(() => {
+    startCamera();
+    return () => {
+      stopCamera();
+    };
+  }, [startCamera, stopCamera]);
+
+  const handleToggleFlash = async () => {
+    const next = !flashOn;
+    setFlashOn(next);
+    const track = streamRef.current?.getVideoTracks()?.[0];
+    if (track) {
+      try {
+        await track.applyConstraints({
+          advanced: [{ torch: next } as MediaTrackConstraintSet],
+        });
+      } catch {
+        // Device camera does not expose hardware torch
+      }
+    }
+  };
 
   const analyzeImageBase64 = async (
     base64DataUrl: string,
@@ -78,12 +144,13 @@ export function ScannerScreen() {
         ? parsed.category
         : 'Lain-lain';
 
+      const defaultDateISO = user ? getLocalTodayISO() : '2026-12-16';
       setScannedDraft({
         merchant: parsed.merchant || 'Kedai Baharu',
         amount: Number(parsed.amount) || 0,
         dateISO: /^\d{4}-\d{2}-\d{2}$/.test(parsed.dateISO)
           ? parsed.dateISO
-          : '2026-12-16',
+          : defaultDateISO,
         time: parsed.time || '12:00 PTG',
         category: safeCategory,
         paymentMethod: parsed.paymentMethod || 'TNG eWallet',
@@ -98,11 +165,12 @@ export function ScannerScreen() {
       const msg =
         err instanceof Error ? err.message : 'Ralat mengimbas resit.';
       showToast(msg);
+      const defaultDateISO = user ? getLocalTodayISO() : '2026-12-16';
       // Still let user manually review & save with pre-filled sample
       setScannedDraft({
         merchant: 'Zus Coffee',
         amount: 12.9,
-        dateISO: '2026-12-16',
+        dateISO: defaultDateISO,
         time: '10:42 PG',
         category: 'Makanan',
         paymentMethod: 'TNG eWallet',
@@ -131,7 +199,7 @@ export function ScannerScreen() {
       const mime = uploadedPreview.startsWith('data:image/png')
         ? 'image/png'
         : 'image/jpeg';
-      await analyzeImageBase64(uploadedPreview, mime, ASSET_IMAGES.zusReceipt);
+      await analyzeImageBase64(uploadedPreview, mime, uploadedPreview);
       return;
     }
 
@@ -144,7 +212,7 @@ export function ScannerScreen() {
       if (ctx) {
         ctx.drawImage(videoRef.current, 0, 0);
         const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        await analyzeImageBase64(dataUrl, 'image/jpeg', ASSET_IMAGES.zusReceipt);
+        await analyzeImageBase64(dataUrl, 'image/jpeg', dataUrl);
         return;
       }
     }
@@ -167,7 +235,7 @@ export function ScannerScreen() {
       setScannedDraft({
         merchant: 'Kedai Kopi Senja',
         amount: 32.75,
-        dateISO: '2026-12-16',
+        dateISO: user ? getLocalTodayISO() : '2026-12-16',
         time: '09:48 MLM',
         category: 'Makanan',
         paymentMethod: 'Tunai',
@@ -194,32 +262,44 @@ export function ScannerScreen() {
       const dataUrl = typeof reader.result === 'string' ? reader.result : '';
       if (!dataUrl) return;
       setUploadedPreview(dataUrl);
-      await analyzeImageBase64(dataUrl, file.type || 'image/jpeg', ASSET_IMAGES.zusReceipt);
+      await analyzeImageBase64(dataUrl, file.type || 'image/jpeg', dataUrl);
     };
     reader.readAsDataURL(file);
   };
 
   return (
     <main className="relative w-full h-dvh min-h-[640px] flex flex-col justify-between overflow-hidden bg-[#f1f5f9] text-slate-900">
-      {/* Camera Video or Light-Tinted Backdrop */}
-      {cameraActive ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          playsInline
-          muted
-          className="absolute inset-0 w-full h-full object-cover opacity-90"
-        />
-      ) : (
+      {/* Always keep video element mounted so videoRef.current exists when getUserMedia resolves */}
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+          cameraActive && !uploadedPreview
+            ? 'opacity-100'
+            : 'opacity-0 pointer-events-none'
+        }`}
+      />
+
+      {/* Fallback Light Backdrop when camera is inactive or user selected an image */}
+      {(!cameraActive || uploadedPreview) && (
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center opacity-50 scale-105"
+          className="absolute inset-0 w-full h-full bg-cover bg-center opacity-55 scale-105"
           style={{
             backgroundImage: `url('${uploadedPreview || ASSET_IMAGES.scannerBackdrop}')`,
           }}
         />
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/25 to-white/85 pointer-events-none" />
+      <div
+        className={`absolute inset-0 pointer-events-none ${
+          cameraActive && !uploadedPreview
+            ? 'bg-gradient-to-b from-white/65 via-transparent to-white/75'
+            : 'bg-gradient-to-b from-white/80 via-white/25 to-white/85'
+        }`}
+      />
+
       <div
         id="camera-flash"
         className={`absolute inset-0 bg-cyan-400/35 pointer-events-none transition-opacity duration-150 z-40 ${
@@ -254,7 +334,7 @@ export function ScannerScreen() {
           id="flash-toggle"
           type="button"
           aria-label="Lampu kilat"
-          onClick={() => setFlashOn((f) => !f)}
+          onClick={handleToggleFlash}
           className={`w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border shadow-sm flex items-center justify-center active:scale-95 transition-all ${
             flashOn
               ? 'text-cyan-700 border-cyan-600'
@@ -270,8 +350,8 @@ export function ScannerScreen() {
       </header>
 
       {/* Center Reticle Frame */}
-      <section className="relative z-10 flex-1 flex items-center justify-center px-5 py-4">
-        <div className="relative w-full max-w-[320px] aspect-[3/4] rounded-xl border-2 border-cyan-600/50 bg-white/30 backdrop-blur-[2px] shadow-lg flex items-center justify-center overflow-hidden">
+      <section className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-4 gap-3">
+        <div className="relative w-full max-w-[320px] aspect-[3/4] rounded-xl border-2 border-cyan-600/60 bg-transparent shadow-lg flex items-center justify-center overflow-hidden">
           <div className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-cyan-700 rounded-tl-xl" />
           <div className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-cyan-700 rounded-tr-xl" />
           <div className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-cyan-700 rounded-bl-xl" />
@@ -279,12 +359,22 @@ export function ScannerScreen() {
 
           <div className="animate-scanline absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-cyan-600 to-transparent shadow-[0_0_10px_rgba(8,145,178,0.85)]" />
 
-          <div className="flex flex-col items-center gap-2 text-center px-4 py-3 rounded-xl bg-white/85 backdrop-blur-sm border border-slate-200 shadow-xs pointer-events-none">
-            <ReceiptText className="w-7 h-7 text-cyan-700" />
-            <span className="text-xs font-medium text-slate-700">
-              Pastikan jumlah &amp; tarikh jelas
-            </span>
-          </div>
+          {!cameraActive && !uploadedPreview && (
+            <div className="flex flex-col items-center gap-2 text-center px-4 py-3 rounded-xl bg-white/90 backdrop-blur-sm border border-slate-200 shadow-xs mx-4">
+              <ReceiptText className="w-7 h-7 text-cyan-700" />
+              <span className="text-xs font-medium text-slate-700">
+                {cameraError || 'Pastikan jumlah & tarikh jelas'}
+              </span>
+              <button
+                type="button"
+                onClick={startCamera}
+                className="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-50 border border-cyan-600 text-cyan-800 text-xs font-semibold hover:bg-cyan-100 active:scale-95 transition-all"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Aktifkan Kamera</span>
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

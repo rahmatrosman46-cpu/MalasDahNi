@@ -3,6 +3,7 @@ import {
   Calendar,
   Camera,
   CheckCircle2,
+  LogIn,
   SlidersHorizontal,
   TrendingUp,
   X,
@@ -11,19 +12,31 @@ import { BottomNavBar } from '../components/BottomNavBar';
 import { CategoryIcon, getCategoryIconBoxStyle } from '../components/CategoryIcon';
 import { DesktopTopBar } from '../components/DesktopTopBar';
 import { useApp } from '../context/AppContext';
-import { formatCurrency, formatDateShortMS } from '../utils/format';
+import {
+  formatCurrency,
+  formatDateShortMS,
+  formatMonthYearMS,
+} from '../utils/format';
 
 export function HomeScreen() {
   const {
     navigate,
+    user,
     receipts,
     profile,
+    activeMonthPrefix,
     monthlySpent,
     receiptSavedBanner,
     dismissSavedBanner,
+    signInWithGoogle,
   } = useApp();
 
-  const decemberReceipts = receipts.filter((r) => r.dateISO.startsWith('2026-12'));
+  const currentMonthReceipts = receipts.filter((r) =>
+    r.dateISO.startsWith(activeMonthPrefix)
+  );
+  const currentMonthLabel = formatMonthYearMS(`${activeMonthPrefix}-01`);
+  const fullName = user?.displayName || profile.displayName || 'Pengguna';
+  const firstName = fullName.trim().split(/\s+/)[0] || 'Pengguna';
   const recentReceipts = receipts.slice(0, 4);
   const budget = Math.max(100, profile.monthlyBudget || 1000);
   const pct = Math.min(100, (monthlySpent / budget) * 100);
@@ -59,15 +72,46 @@ export function HomeScreen() {
       )}
 
       <main className="relative z-10 max-w-6xl mx-auto px-5 pt-5 flex flex-col gap-6">
-        {/* Period Header */}
-        <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-700">
-            <Calendar className="w-4 h-4" />
-            <span>Disember 2026</span>
+        {/* Personalized Greeting & Period Header */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-0.5">
+            {user ? (
+              <>
+                <h1 className="font-display text-xl font-bold text-slate-900">
+                  Hai, {firstName}
+                </h1>
+                <p className="text-xs font-medium text-emerald-700">
+                  Akaun Google Disegerak · {user.email || profile.email}
+                </p>
+              </>
+            ) : (
+              <>
+                <h1 className="font-display text-lg font-bold text-slate-900">
+                  Ringkasan Belanja
+                </h1>
+                <p className="text-xs text-slate-600">
+                  Mod Tetamu (Data Contoh)
+                </p>
+              </>
+            )}
           </div>
-          <span className="text-xs font-medium text-slate-600">
-            Ringkasan Belanja
-          </span>
+
+          <div className="flex items-center gap-3">
+            {!user && (
+              <button
+                type="button"
+                onClick={signInWithGoogle}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-50 border border-cyan-600 text-cyan-800 text-xs font-semibold hover:bg-cyan-100 active:scale-95 transition-all whitespace-nowrap shrink-0"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Log Masuk Google</span>
+              </button>
+            )}
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-700 whitespace-nowrap">
+              <Calendar className="w-4 h-4" />
+              <span>{currentMonthLabel}</span>
+            </div>
+          </div>
         </div>
 
         {/* Desktop 2-column / Mobile stacked grid */}
@@ -104,10 +148,10 @@ export function HomeScreen() {
 
                 <div className="pt-1 flex flex-wrap items-center gap-3 text-xs text-white/90">
                   <span className="font-semibold tabular-nums">
-                    {decemberReceipts.length} Resit Direkod
+                    {currentMonthReceipts.length} Resit Direkod
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Dikemas kini hari ini</span>
+                  <span>{user ? 'Data Peribadi Anda' : 'Dikemas kini hari ini'}</span>
                 </div>
               </div>
             </section>
@@ -184,11 +228,23 @@ export function HomeScreen() {
             {recentReceipts.length === 0 ? (
               <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-8 text-center space-y-3">
                 <p className="text-base font-semibold text-slate-900">
-                  Belum ada resit direkod
+                  {user
+                    ? `Selamat datang, ${firstName}!`
+                    : 'Belum ada resit direkod'}
                 </p>
-                <p className="text-xs text-slate-600">
-                  Tekan butang Imbas Resit untuk mula merekod perbelanjaan anda.
+                <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                  Akaun peribadi anda sudah sedia. Imbas atau muat naik resit pertama anda untuk mula menjejak perbelanjaan.
                 </p>
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigate('scanner')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#c55002] text-white text-xs font-semibold hover:brightness-105 active:scale-95 transition-all neon-pink-glow"
+                  >
+                    <Camera className="w-4 h-4" />
+                    <span>Imbas Resit Pertama</span>
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="flex flex-col gap-3" id="receipt-list">

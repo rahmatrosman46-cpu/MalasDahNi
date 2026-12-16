@@ -12,13 +12,14 @@ import {
   Share,
   Shield,
   ShieldCheck,
+  Trash2,
   Wallet,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ASSET_IMAGES } from '../data/seed';
 import { CurrencyCode } from '../types';
-import { formatCurrency } from '../utils/format';
+import { formatCurrency, formatMonthShortYearMS } from '../utils/format';
 
 export function ProfileScreen() {
   const {
@@ -26,14 +27,18 @@ export function ProfileScreen() {
     user,
     receipts,
     profile,
+    activeMonthPrefix,
     monthlySpent,
     updateProfileSettings,
+    resetUserCloudData,
     signInWithGoogle,
     signOutUser,
     showToast,
   } = useApp();
 
   const [infoModal, setInfoModal] = useState<'help' | 'privacy' | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   const cycleCurrency = async () => {
     const order: CurrencyCode[] = ['MYR', 'SGD', 'USD'];
@@ -87,7 +92,7 @@ export function ProfileScreen() {
                   {user?.displayName || profile.displayName}
                 </h2>
                 <span className="text-xs font-semibold text-cyan-700">
-                  · {user ? 'Disegerak Awan' : 'Ahli Aktif'}
+                  · {user ? 'Akaun Google Disegerak' : 'Mod Tetamu'}
                 </span>
               </div>
               <p className="text-xs text-slate-600 truncate mt-0.5">
@@ -122,7 +127,9 @@ export function ProfileScreen() {
 
           <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-600 mb-1">
-              <span className="text-xs">Bulan Ini</span>
+              <span className="text-xs">
+                {formatMonthShortYearMS(activeMonthPrefix)}
+              </span>
               <Wallet className="w-5 h-5 text-pink-600" />
             </div>
             <p className="font-display text-2xl font-bold text-slate-900 tabular-nums">
@@ -302,8 +309,53 @@ export function ProfileScreen() {
           </div>
         </section>
 
-        {/* Bottom Log Out / Account Action */}
+        {/* Bottom Log Out / Cloud Reset Actions */}
         <section className="pt-2 flex flex-col items-center gap-3">
+          {user && !confirmReset && (
+            <button
+              type="button"
+              onClick={() => setConfirmReset(true)}
+              className="w-full py-3 px-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:bg-red-50/50 active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-red-700 text-xs font-semibold"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>Kosongkan Rekod Awan</span>
+            </button>
+          )}
+
+          {user && confirmReset && (
+            <div className="w-full rounded-xl bg-red-50 border border-red-200 p-3.5 space-y-2.5">
+              <p className="text-xs font-medium text-red-800 text-center">
+                Padam semua rekod resit dan waranti dalam akaun Google anda?
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  disabled={resetting}
+                  onClick={() => setConfirmReset(false)}
+                  className="py-2 px-3 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  disabled={resetting}
+                  onClick={async () => {
+                    setResetting(true);
+                    try {
+                      await resetUserCloudData();
+                      setConfirmReset(false);
+                    } finally {
+                      setResetting(false);
+                    }
+                  }}
+                  className="py-2 px-3 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 disabled:opacity-60"
+                >
+                  {resetting ? 'Memadam...' : 'Ya, Kosongkan'}
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="w-full p-[1.5px] rounded-xl bg-gradient-to-r from-[#ff4799] to-[#c55002]">
             <button
               type="button"

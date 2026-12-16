@@ -12,13 +12,18 @@ import {
   Table,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { formatCurrency, formatDateLongMS } from '../utils/format';
+import {
+  formatCurrency,
+  formatDateLongMS,
+  formatMonthYearMS,
+  getPreviousMonthPrefix,
+} from '../utils/format';
 
 type ExportFormat = 'pdf' | 'csv';
 type ExportPeriod = 'this-month' | 'last-month' | 'all';
 
 export function ExportScreen() {
-  const { navigate, receipts, profile, showToast } = useApp();
+  const { navigate, receipts, profile, activeMonthPrefix, showToast } = useApp();
   const [format, setFormat] = useState<ExportFormat>('pdf');
   const [period, setPeriod] = useState<ExportPeriod>('this-month');
   const [includeImages, setIncludeImages] = useState(true);
@@ -27,15 +32,20 @@ export function ExportScreen() {
     'idle' | 'generating' | 'done'
   >('idle');
 
+  const lastMonthPrefix = useMemo(
+    () => getPreviousMonthPrefix(activeMonthPrefix),
+    [activeMonthPrefix]
+  );
+
   const exportReceipts = useMemo(() => {
     if (period === 'this-month') {
-      return receipts.filter((r) => r.dateISO.startsWith('2026-12'));
+      return receipts.filter((r) => r.dateISO.startsWith(activeMonthPrefix));
     }
     if (period === 'last-month') {
-      return receipts.filter((r) => r.dateISO.startsWith('2026-11'));
+      return receipts.filter((r) => r.dateISO.startsWith(lastMonthPrefix));
     }
     return receipts;
-  }, [receipts, period]);
+  }, [receipts, period, activeMonthPrefix, lastMonthPrefix]);
 
   const exportTotal = useMemo(
     () => exportReceipts.reduce((sum, r) => sum + Number(r.amount || 0), 0),
@@ -44,10 +54,10 @@ export function ExportScreen() {
 
   const periodLabel =
     period === 'this-month'
-      ? 'Disember 2026'
+      ? formatMonthYearMS(`${activeMonthPrefix}-01`)
       : period === 'last-month'
-      ? 'November 2026'
-      : 'Semua Rekod 2026';
+      ? formatMonthYearMS(`${lastMonthPrefix}-01`)
+      : `Semua Rekod (${activeMonthPrefix.slice(0, 4)})`;
 
   const handleExport = () => {
     setExportStatus('generating');

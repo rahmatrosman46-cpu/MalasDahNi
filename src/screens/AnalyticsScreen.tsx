@@ -8,7 +8,12 @@ import { BottomNavBar } from '../components/BottomNavBar';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { useApp } from '../context/AppContext';
 import { ReceiptCategory } from '../types';
-import { formatCurrency } from '../utils/format';
+import {
+  formatCurrency,
+  formatMonthShortYearMS,
+  formatMonthYearMS,
+  getPreviousMonthPrefix,
+} from '../utils/format';
 
 type PeriodFilter = 'week' | 'month' | 'year' | 'custom';
 
@@ -20,26 +25,45 @@ const CATEGORY_COLORS: Record<ReceiptCategory, { hex: string; dotClass: string }
 };
 
 export function AnalyticsScreen() {
-  const { receipts, profile, navigate } = useApp();
+  const { user, receipts, profile, activeMonthPrefix, navigate } = useApp();
   const [period, setPeriod] = useState<PeriodFilter>('month');
-  const [customStart, setCustomStart] = useState('2026-12-01');
-  const [customEnd, setCustomEnd] = useState('2026-12-31');
+  const [customStart, setCustomStart] = useState(`${activeMonthPrefix}-01`);
+  const [customEnd, setCustomEnd] = useState(`${activeMonthPrefix}-31`);
   const [showCustomDatePicker, setShowCustomDatePicker] = useState(false);
+
+  const weekCutoffISO = useMemo(() => {
+    if (!user) return '2026-12-10';
+    const d = new Date();
+    d.setDate(d.getDate() - 6);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }, [user]);
+
+  const currentYear = activeMonthPrefix.slice(0, 4);
 
   const periodReceipts = useMemo(() => {
     if (period === 'week') {
-      return receipts.filter((r) => r.dateISO >= '2026-12-10');
+      return receipts.filter((r) => r.dateISO >= weekCutoffISO);
     }
     if (period === 'month') {
-      return receipts.filter((r) => r.dateISO.startsWith('2026-12'));
+      return receipts.filter((r) => r.dateISO.startsWith(activeMonthPrefix));
     }
-    if (period === 'custom') {
-      return receipts.filter(
-        (r) => r.dateISO >= customStart && r.dateISO <= customEnd
-      );
+    if (period === 'year') {
+      return receipts.filter((r) => r.dateISO.startsWith(currentYear));
     }
-    return receipts;
-  }, [receipts, period, customStart, customEnd]);
+    return receipts.filter(
+      (r) => r.dateISO >= customStart && r.dateISO <= customEnd
+    );
+  }, [receipts, period, weekCutoffISO, activeMonthPrefix, currentYear, customStart, customEnd]);
+
+  const prevMonthSpent = useMemo(() => {
+    const prevPrefix = getPreviousMonthPrefix(activeMonthPrefix);
+    return receipts
+      .filter((r) => r.dateISO.startsWith(prevPrefix))
+      .reduce((s, r) => s + Number(r.amount || 0), 0);
+  }, [receipts, activeMonthPrefix]);
 
   const totalSpent = useMemo(
     () => periodReceipts.reduce((s, r) => s + Number(r.amount || 0), 0),
@@ -132,10 +156,12 @@ export function AnalyticsScreen() {
 
   const periodTitleMap: Record<PeriodFilter, string> = {
     week: 'Jumlah Belanja (Minggu Ini)',
-    month: 'Jumlah Belanja (Disember 2026)',
-    year: 'Jumlah Belanja (Tahun 2026)',
+    month: `Jumlah Belanja (${formatMonthYearMS(`${activeMonthPrefix}-01`)})`,
+    year: `Jumlah Belanja (Tahun ${currentYear})`,
     custom: `Jumlah Belanja (${customStart} – ${customEnd})`,
   };
+
+  const monthShortLabel = formatMonthShortYearMS(activeMonthPrefix);
 
   return (
     <div className="min-h-screen pb-24 md:pb-12 bg-[#f6f7fb] text-slate-900 relative">
@@ -264,8 +290,22 @@ export function AnalyticsScreen() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {formatCurrency(totalSpent, profile.currency)}
               </h2>
-              <span className="text-xs font-semibold text-emerald-700">
-                ↓ 12.4% berbanding bulan lepas
+              <span
+                className={`text-xs font-semibold ${
+                  prevMonthSpent > 0 && totalSpent > prevMonthSpent
+                    ? 'text-orange-700'
+                    : prevMonthSpent > 0
+                    ? 'text-emerald-700'
+                    : 'text-slate-500'
+                }`}
+              >
+                {prevMonthSpent > 0
+                  ? `${totalSpent > prevMonthSpent ? '↑' : '↓'} ${Math.abs(
+                      ((totalSpent - prevMonthSpent) / prevMonthSpent) * 100
+                    ).toFixed(1)}% berbanding bulan lepas`
+                  : totalSpent > 0
+                  ? `${periodReceipts.length} resit dalam tempoh ini`
+                  : 'Tiada data untuk tempoh ini'}
               </span>
             </div>
             <div className="pt-1 flex items-center gap-2 text-slate-600">
@@ -365,7 +405,7 @@ export function AnalyticsScreen() {
                 Trend Perbelanjaan Mingguan
               </h3>
               <span className="text-xs font-semibold text-pink-600">
-                Dis 2026
+                {monthShortLabel}
               </span>
             </div>
 
@@ -414,43 +454,54 @@ export function AnalyticsScreen() {
             <span className="text-xs text-slate-500">3 Teratas</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {topMerchants.map((m, idx) => (
-              <button
-                key={m.merchant}
-                type="button"
-                onClick={() =>
-                  navigate('receipt-detail', { receiptId: m.latestId })
-                }
-                className="text-left flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-cyan-600/60 hover:bg-white hover:shadow-sm transition-all active:scale-[0.99]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                      idx === 0
-                        ? 'bg-violet-100 text-violet-700'
-                        : idx === 1
-                        ? 'bg-pink-100 text-pink-700'
-                        : 'bg-cyan-100 text-cyan-700'
-                    }`}
-                  >
-                    <CategoryIcon category={m.category} merchant={m.merchant} />
+          {topMerchants.length === 0 ? (
+            <div className="py-8 text-center rounded-xl bg-slate-50 border border-dashed border-slate-200">
+              <p className="text-sm font-medium text-slate-600">
+                Tiada data untuk tempoh ini
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                Rekod resit anda akan dipaparkan di sini mengikut kedai paling kerap.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {topMerchants.map((m, idx) => (
+                <button
+                  key={m.merchant}
+                  type="button"
+                  onClick={() =>
+                    navigate('receipt-detail', { receiptId: m.latestId })
+                  }
+                  className="text-left flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-cyan-600/60 hover:bg-white hover:shadow-sm transition-all active:scale-[0.99]"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                        idx === 0
+                          ? 'bg-violet-100 text-violet-700'
+                          : idx === 1
+                          ? 'bg-pink-100 text-pink-700'
+                          : 'bg-cyan-100 text-cyan-700'
+                      }`}
+                    >
+                      <CategoryIcon category={m.category} merchant={m.merchant} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 truncate">
+                        {m.merchant}
+                      </p>
+                      <p className="text-xs text-slate-600 tabular-nums">
+                        {m.count} resit
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 truncate">
-                      {m.merchant}
-                    </p>
-                    <p className="text-xs text-slate-600 tabular-nums">
-                      {m.count} resit
-                    </p>
-                  </div>
-                </div>
-                <span className="font-display text-base font-bold text-slate-900 tabular-nums shrink-0 pl-2">
-                  {formatCurrency(m.total, profile.currency)}
-                </span>
-              </button>
-            ))}
-          </div>
+                  <span className="font-display text-base font-bold text-slate-900 tabular-nums shrink-0 pl-2">
+                    {formatCurrency(m.total, profile.currency)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </section>
       </main>
 

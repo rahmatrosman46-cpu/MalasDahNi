@@ -21,18 +21,18 @@ export function DesktopTopBar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#211d2e]/85 backdrop-blur-md border-b border-[#5a3f48]/25">
+    <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
       <div className="max-w-6xl mx-auto flex justify-between items-center gap-8 px-5 py-2.5">
         {/* Zone 1: Brand Title */}
         <button
           type="button"
           onClick={() => navigate('home')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00dbe9] rounded-lg py-1"
+          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700 rounded-lg py-1"
         >
-          <span className="text-[#00dbe9]">
+          <span className="text-[#ff4799]">
             <ReceiptText className="w-6 h-6" />
           </span>
-          <span className="font-display text-xl font-bold text-[#e6dff7] tracking-tight">
+          <span className="font-display text-xl font-bold text-slate-900 tracking-tight">
             Malasdahni
           </span>
         </button>
@@ -51,8 +51,8 @@ export function DesktopTopBar({
                 onClick={() => navigate(item.id)}
                 className={`text-sm font-semibold whitespace-nowrap shrink-0 pb-0.5 transition-colors border-b-2 ${
                   isActive
-                    ? 'text-[#00dbe9] border-[#00dbe9]'
-                    : 'text-[#e2bdc7] border-transparent hover:text-[#e6dff7] hover:border-[#5a3f48]'
+                    ? 'text-pink-700 border-[#ff4799]'
+                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
                 {item.label}
@@ -66,7 +66,7 @@ export function DesktopTopBar({
           <button
             type="button"
             onClick={() => navigate('scanner')}
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#ff4799] to-[#c55002] text-[#fffbff] text-xs font-semibold hover:brightness-110 active:scale-95 transition-all whitespace-nowrap shrink-0 neon-pink-glow"
+            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#ff4799] to-[#c55002] text-white text-xs font-semibold hover:brightness-105 active:scale-95 transition-all whitespace-nowrap shrink-0 neon-pink-glow"
           >
             <Camera className="w-4 h-4" />
             <span>Imbas Resit</span>
@@ -75,7 +75,7 @@ export function DesktopTopBar({
             type="button"
             aria-label={accountAriaLabel}
             onClick={() => navigate('profile')}
-            className="w-11 h-11 rounded-full flex items-center justify-center text-[#e2bdc7] hover:bg-[#2b2839] hover:text-[#e6dff7] active:scale-95 transition-all"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-95 transition-all"
           >
             <CircleUser className="w-6 h-6" />
           </button>

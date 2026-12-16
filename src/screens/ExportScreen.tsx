@@ -167,17 +167,17 @@ export function ExportScreen() {
   return (
     <div className="min-h-screen flex flex-col relative pb-12">
       {/* TopAppBar */}
-      <header className="sticky top-0 z-40 w-full bg-[#211d2e]/85 backdrop-blur-md shadow-sm border-b border-[#5a3f48]/25">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md shadow-xs border-b border-slate-200">
         <div className="max-w-xl mx-auto flex items-center justify-between px-5 py-2.5">
           <button
             type="button"
             aria-label="Kembali"
             onClick={() => navigate('profile')}
-            className="w-11 h-11 rounded-full flex items-center justify-center text-[#e6dff7] hover:bg-[#2b2839] active:scale-95 transition-all"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 hover:bg-slate-100 active:scale-95 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-display text-lg font-bold text-[#e6dff7] tracking-tight">
+          <h1 className="font-display text-lg font-bold text-slate-900 tracking-tight">
             Eksport Rekod
           </h1>
           <div className="w-11 h-11" />
@@ -187,7 +187,7 @@ export function ExportScreen() {
       <main className="relative z-10 flex-1 w-full max-w-xl mx-auto px-5 pt-6 flex flex-col gap-6">
         {/* Format Selection */}
         <section aria-labelledby="format-heading" className="flex flex-col gap-2.5">
-          <h2 id="format-heading" className="text-xs font-semibold text-[#e2bdc7]">
+          <h2 id="format-heading" className="text-xs font-semibold text-slate-600">
             Pilih Format Fail
           </h2>
           <div className="grid grid-cols-2 gap-3">
@@ -195,33 +195,33 @@ export function ExportScreen() {
               id="card-pdf"
               type="button"
               onClick={() => setFormat('pdf')}
-              className={`text-left rounded-2xl p-4 backdrop-blur-md transition-all active:scale-95 flex flex-col justify-between gap-4 ${
+              className={`text-left rounded-2xl p-4 transition-all active:scale-95 flex flex-col justify-between gap-4 shadow-xs ${
                 format === 'pdf'
-                  ? 'bg-[#211d2e]/85 border-[1.5px] border-[#00dbe9] neon-cyan-glow'
-                  : 'bg-[#211d2e]/70 border border-[#5a3f48]/40 hover:bg-[#2b2839]/80'
+                  ? 'bg-cyan-50/70 border-[1.5px] border-cyan-600 neon-cyan-glow'
+                  : 'bg-white border border-slate-200 hover:bg-slate-50'
               }`}
             >
               <div className="flex items-start justify-between w-full">
                 <div
                   className={`w-10 h-10 rounded-lg flex items-center justify-center ${
                     format === 'pdf'
-                      ? 'bg-[#00dbe9]/15 text-[#00dbe9]'
-                      : 'bg-[#363244] text-[#e2bdc7]'
+                      ? 'bg-cyan-100 text-cyan-800'
+                      : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   <FileText className="w-5 h-5" />
                 </div>
                 {format === 'pdf' ? (
-                  <CheckCircle2 className="w-5 h-5 text-[#00dbe9]" />
+                  <CheckCircle2 className="w-5 h-5 text-cyan-700" />
                 ) : (
-                  <Circle className="w-5 h-5 text-[#5a3f48]" />
+                  <Circle className="w-5 h-5 text-slate-300" />
                 )}
               </div>
               <div>
-                <div className="font-display text-base font-semibold text-[#e6dff7]">
+                <div className="font-display text-base font-semibold text-slate-900">
                   PDF
                 </div>
-                <p className="text-xs text-[#e2bdc7] mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Dokumen Lengkap dengan ringkasan &amp; gambar resit
                 </p>
               </div>
@@ -231,33 +231,33 @@ export function ExportScreen() {
               id="card-csv"
               type="button"
               onClick={() => setFormat('csv')}
-              className={`text-left rounded-2xl p-4 backdrop-blur-md transition-all active:scale-95 flex flex-col justify-between gap-4 ${
+              className={`text-left rounded-2xl p-4 transition-all active:scale-95 flex flex-col justify-between gap-4 shadow-xs ${
                 format === 'csv'
-                  ? 'bg-[#211d2e]/85 border-[1.5px] border-[#00dbe9] neon-cyan-glow'
-                  : 'bg-[#211d2e]/70 border border-[#5a3f48]/40 hover:bg-[#2b2839]/80'
+                  ? 'bg-cyan-50/70 border-[1.5px] border-cyan-600 neon-cyan-glow'
+                  : 'bg-white border border-slate-200 hover:bg-slate-50'
               }`}
             >
               <div className="flex items-start justify-between w-full">
                 <div
                   className={`w-10 h-10 rounded-lg flex items-center justify-center ${
                     format === 'csv'
-                      ? 'bg-[#00dbe9]/15 text-[#00dbe9]'
-                      : 'bg-[#363244] text-[#e2bdc7]'
+                      ? 'bg-cyan-100 text-cyan-800'
+                      : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   <Table className="w-5 h-5" />
                 </div>
                 {format === 'csv' ? (
-                  <CheckCircle2 className="w-5 h-5 text-[#00dbe9]" />
+                  <CheckCircle2 className="w-5 h-5 text-cyan-700" />
                 ) : (
-                  <Circle className="w-5 h-5 text-[#5a3f48]" />
+                  <Circle className="w-5 h-5 text-slate-300" />
                 )}
               </div>
               <div>
-                <div className="font-display text-base font-semibold text-[#e6dff7]">
+                <div className="font-display text-base font-semibold text-slate-900">
                   CSV
                 </div>
-                <p className="text-xs text-[#e2bdc7] mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Data Jadual untuk Excel / Google Sheets
                 </p>
               </div>
@@ -267,22 +267,22 @@ export function ExportScreen() {
 
         {/* Time Period */}
         <section aria-labelledby="tempoh-heading" className="flex flex-col gap-2.5">
-          <h2 id="tempoh-heading" className="text-xs font-semibold text-[#e2bdc7]">
+          <h2 id="tempoh-heading" className="text-xs font-semibold text-slate-600">
             Tempoh Masa
           </h2>
-          <div className="rounded-2xl p-4 bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/35 flex flex-col gap-4">
-            <div className="w-full flex items-center justify-between p-3 rounded-xl bg-[#1c192a]/85 border border-[#5a3f48]/35">
+          <div className="rounded-2xl p-4 bg-white border border-slate-200 shadow-sm flex flex-col gap-4">
+            <div className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#ff4799]/15 text-[#ffb0c9] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div className="text-left">
-                  <span className="block text-[11px] text-[#e2bdc7]">
+                  <span className="block text-[11px] text-slate-500">
                     Julat Tarikh
                   </span>
                   <span
                     id="selected-date-label"
-                    className="block font-display text-base font-semibold text-[#e6dff7]"
+                    className="block font-display text-base font-semibold text-slate-900"
                   >
                     {periodLabel}
                   </span>
@@ -306,8 +306,8 @@ export function ExportScreen() {
                     onClick={() => setPeriod(item.id)}
                     className={`period-chip px-4 py-2 rounded-lg text-xs font-semibold border transition-all active:scale-95 whitespace-nowrap ${
                       isActive
-                        ? 'border-[#00dbe9] bg-[#00dbe9]/15 text-[#00dbe9]'
-                        : 'border-[#5a3f48]/40 bg-[#1c192a] text-[#e2bdc7] hover:text-[#e6dff7]'
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-800'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {item.label}
@@ -320,28 +320,28 @@ export function ExportScreen() {
 
         {/* Export Summary */}
         <section aria-label="Ringkasan Eksport">
-          <div className="rounded-2xl p-4 bg-gradient-to-br from-[#2b2839]/90 to-[#211d2e]/85 backdrop-blur-md border border-[#5a3f48]/40 flex items-center justify-between">
+          <div className="rounded-2xl p-4 bg-white border border-slate-200 shadow-sm flex items-center justify-between">
             <div className="flex flex-col gap-1">
-              <span className="text-[11px] text-[#e2bdc7]">
+              <span className="text-[11px] text-slate-500">
                 Ringkasan Eksport
               </span>
               <div className="flex items-center gap-2">
-                <ReceiptText className="w-5 h-5 text-[#00dbe9]" />
+                <ReceiptText className="w-5 h-5 text-cyan-700" />
                 <span
                   id="summary-count"
-                  className="font-display text-base font-semibold text-[#e6dff7] tabular-nums"
+                  className="font-display text-base font-semibold text-slate-900 tabular-nums"
                 >
                   {exportReceipts.length} Resit
                 </span>
               </div>
             </div>
             <div className="text-right flex flex-col gap-1">
-              <span className="text-[11px] text-[#e2bdc7]">
+              <span className="text-[11px] text-slate-500">
                 Jumlah Keseluruhan
               </span>
               <span
                 id="summary-total"
-                className="font-display text-2xl font-bold text-[#00dbe9] tabular-nums"
+                className="font-display text-2xl font-bold text-cyan-800 tabular-nums"
               >
                 {formatCurrency(exportTotal, profile.currency)}
               </span>
@@ -351,18 +351,18 @@ export function ExportScreen() {
 
         {/* Extra Options */}
         <section aria-labelledby="tambahan-heading" className="flex flex-col gap-2.5">
-          <h2 id="tambahan-heading" className="text-xs font-semibold text-[#e2bdc7]">
+          <h2 id="tambahan-heading" className="text-xs font-semibold text-slate-600">
             Pilihan Tambahan
           </h2>
-          <div className="rounded-2xl bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/35 divide-y divide-[#5a3f48]/25">
+          <div className="rounded-2xl bg-white border border-slate-200 shadow-sm divide-y divide-slate-200">
             <label className="flex items-center justify-between p-4 cursor-pointer select-none">
               <div className="flex items-center gap-3 pr-2">
-                <ImageIcon className="w-5 h-5 text-[#e2bdc7]" />
+                <ImageIcon className="w-5 h-5 text-slate-500" />
                 <div>
-                  <span className="block text-sm font-semibold text-[#e6dff7]">
+                  <span className="block text-sm font-semibold text-slate-900">
                     Sertakan Gambar Resit
                   </span>
-                  <span className="block text-xs text-[#e2bdc7]">
+                  <span className="block text-xs text-slate-600">
                     Lampirkan salinan imej asal resit
                   </span>
                 </div>
@@ -372,17 +372,13 @@ export function ExportScreen() {
                 role="switch"
                 aria-checked={includeImages}
                 onClick={() => setIncludeImages((v) => !v)}
-                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border transition-colors ${
-                  includeImages
-                    ? 'bg-[#00dbe9]/30 border-[#00dbe9]'
-                    : 'bg-[#363244] border-[#5a3f48]/50'
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors ${
+                  includeImages ? 'bg-cyan-600' : 'bg-slate-300'
                 }`}
               >
                 <span
-                  className={`mt-0.5 ml-0.5 w-4 h-4 rounded-full transition-transform ${
-                    includeImages
-                      ? 'translate-x-5 bg-[#00dbe9]'
-                      : 'translate-x-0 bg-[#e2bdc7]'
+                  className={`inline-block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                    includeImages ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>
@@ -390,12 +386,12 @@ export function ExportScreen() {
 
             <label className="flex items-center justify-between p-4 cursor-pointer select-none">
               <div className="flex items-center gap-3 pr-2">
-                <List className="w-5 h-5 text-[#e2bdc7]" />
+                <List className="w-5 h-5 text-slate-500" />
                 <div>
-                  <span className="block text-sm font-semibold text-[#e6dff7]">
+                  <span className="block text-sm font-semibold text-slate-900">
                     Pecahan Item Terperinci
                   </span>
-                  <span className="block text-xs text-[#e2bdc7]">
+                  <span className="block text-xs text-slate-600">
                     Senaraikan setiap baris item &amp; cukai
                   </span>
                 </div>
@@ -405,17 +401,13 @@ export function ExportScreen() {
                 role="switch"
                 aria-checked={includeLineItems}
                 onClick={() => setIncludeLineItems((v) => !v)}
-                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border transition-colors ${
-                  includeLineItems
-                    ? 'bg-[#00dbe9]/30 border-[#00dbe9]'
-                    : 'bg-[#363244] border-[#5a3f48]/50'
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors ${
+                  includeLineItems ? 'bg-cyan-600' : 'bg-slate-300'
                 }`}
               >
                 <span
-                  className={`mt-0.5 ml-0.5 w-4 h-4 rounded-full transition-transform ${
-                    includeLineItems
-                      ? 'translate-x-5 bg-[#00dbe9]'
-                      : 'translate-x-0 bg-[#e2bdc7]'
+                  className={`inline-block w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                    includeLineItems ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>
@@ -430,7 +422,7 @@ export function ExportScreen() {
             type="button"
             disabled={exportStatus === 'generating'}
             onClick={handleExport}
-            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#00dbe9] text-[#fffbff] text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_8px_24px_-4px_rgba(255,71,153,0.4)] hover:opacity-95 active:scale-95 transition-all disabled:opacity-60"
+            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#0891b2] text-white text-sm font-semibold flex items-center justify-center gap-2 neon-pink-glow hover:opacity-95 active:scale-95 transition-all disabled:opacity-60"
           >
             <Download className="w-5 h-5" />
             <span id="export-btn-text">

@@ -200,29 +200,29 @@ export function ScannerScreen() {
   };
 
   return (
-    <main className="relative w-full h-dvh min-h-[640px] flex flex-col justify-between overflow-hidden bg-[#0f0c1c] text-[#e6dff7]">
-      {/* Camera Video or Atmospheric Backdrop */}
+    <main className="relative w-full h-dvh min-h-[640px] flex flex-col justify-between overflow-hidden bg-[#f1f5f9] text-slate-900">
+      {/* Camera Video or Light-Tinted Backdrop */}
       {cameraActive ? (
         <video
           ref={videoRef}
           autoPlay
           playsInline
           muted
-          className="absolute inset-0 w-full h-full object-cover opacity-70"
+          className="absolute inset-0 w-full h-full object-cover opacity-90"
         />
       ) : (
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center opacity-55 scale-105"
+          className="absolute inset-0 w-full h-full bg-cover bg-center opacity-50 scale-105"
           style={{
             backgroundImage: `url('${uploadedPreview || ASSET_IMAGES.scannerBackdrop}')`,
           }}
         />
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0f0c1c]/90 via-[#141121]/35 to-[#0f0c1c]/95 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/25 to-white/85 pointer-events-none" />
       <div
         id="camera-flash"
-        className={`absolute inset-0 bg-[#00dbe9]/35 pointer-events-none transition-opacity duration-150 z-40 ${
+        className={`absolute inset-0 bg-cyan-400/35 pointer-events-none transition-opacity duration-150 z-40 ${
           flashBurst ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -233,18 +233,18 @@ export function ScannerScreen() {
           type="button"
           aria-label="Tutup pengimbas"
           onClick={() => navigate('home')}
-          className="w-11 h-11 rounded-full bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/45 flex items-center justify-center text-[#e6dff7] hover:bg-[#2b2839] active:scale-95 transition-all"
+          className="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 hover:bg-white active:scale-95 transition-all"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="px-4 py-2 rounded-full bg-[#211d2e]/85 backdrop-blur-md border border-[#00dbe9]/40 flex items-center gap-2">
+        <div className="px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-cyan-600/35 shadow-sm flex items-center gap-2">
           {scanning ? (
-            <Loader2 className="w-4 h-4 text-[#00dbe9] animate-spin" />
+            <Loader2 className="w-4 h-4 text-cyan-700 animate-spin" />
           ) : null}
           <p
             id="instruction-text"
-            className="text-xs sm:text-sm font-semibold text-[#e6dff7] tracking-wide"
+            className="text-xs sm:text-sm font-semibold text-slate-900 tracking-wide"
           >
             {scanning ? 'Mengimbas resit...' : 'Letak resit dalam bingkai'}
           </p>
@@ -255,10 +255,10 @@ export function ScannerScreen() {
           type="button"
           aria-label="Lampu kilat"
           onClick={() => setFlashOn((f) => !f)}
-          className={`w-11 h-11 rounded-full bg-[#211d2e]/80 backdrop-blur-md border flex items-center justify-center active:scale-95 transition-all ${
+          className={`w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border shadow-sm flex items-center justify-center active:scale-95 transition-all ${
             flashOn
-              ? 'text-[#00dbe9] border-[#00dbe9]/70'
-              : 'text-[#e2bdc7] border-[#5a3f48]/45 hover:text-[#00dbe9]'
+              ? 'text-cyan-700 border-cyan-600'
+              : 'text-slate-600 border-slate-200 hover:text-cyan-700'
           }`}
         >
           {flashOn ? (
@@ -271,17 +271,17 @@ export function ScannerScreen() {
 
       {/* Center Reticle Frame */}
       <section className="relative z-10 flex-1 flex items-center justify-center px-5 py-4">
-        <div className="relative w-full max-w-[320px] aspect-[3/4] rounded-xl border border-[#00dbe9]/40 bg-[#0f0c1c]/20 backdrop-blur-[2px] neon-cyan-glow flex items-center justify-center overflow-hidden">
-          <div className="absolute top-0 left-0 w-7 h-7 border-t-2 border-l-2 border-[#00dbe9] rounded-tl-xl" />
-          <div className="absolute top-0 right-0 w-7 h-7 border-t-2 border-r-2 border-[#00dbe9] rounded-tr-xl" />
-          <div className="absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-[#00dbe9] rounded-bl-xl" />
-          <div className="absolute bottom-0 right-0 w-7 h-7 border-b-2 border-r-2 border-[#00dbe9] rounded-br-xl" />
+        <div className="relative w-full max-w-[320px] aspect-[3/4] rounded-xl border-2 border-cyan-600/50 bg-white/30 backdrop-blur-[2px] shadow-lg flex items-center justify-center overflow-hidden">
+          <div className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-cyan-700 rounded-tl-xl" />
+          <div className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-cyan-700 rounded-tr-xl" />
+          <div className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-cyan-700 rounded-bl-xl" />
+          <div className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-cyan-700 rounded-br-xl" />
 
-          <div className="animate-scanline absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-[#00dbe9] to-transparent shadow-[0_0_10px_rgba(0,219,233,0.9)]" />
+          <div className="animate-scanline absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-cyan-600 to-transparent shadow-[0_0_10px_rgba(8,145,178,0.85)]" />
 
-          <div className="flex flex-col items-center gap-2 text-center px-4 opacity-80 pointer-events-none">
-            <ReceiptText className="w-8 h-8 text-[#00dbe9]" />
-            <span className="text-xs text-[#e2bdc7]">
+          <div className="flex flex-col items-center gap-2 text-center px-4 py-3 rounded-xl bg-white/85 backdrop-blur-sm border border-slate-200 shadow-xs pointer-events-none">
+            <ReceiptText className="w-7 h-7 text-cyan-700" />
+            <span className="text-xs font-medium text-slate-700">
               Pastikan jumlah &amp; tarikh jelas
             </span>
           </div>
@@ -302,7 +302,7 @@ export function ScannerScreen() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={scanning}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#211d2e]/85 border border-[#5a3f48]/50 text-xs font-semibold text-[#e6dff7] hover:border-[#00dbe9] hover:text-[#00dbe9] active:scale-95 transition-all disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/95 border border-slate-300 shadow-sm text-xs font-semibold text-slate-800 hover:border-cyan-600 hover:text-cyan-800 active:scale-95 transition-all disabled:opacity-50"
           >
             <Upload className="w-4 h-4" />
             <span>Muat Naik Gambar</span>
@@ -314,20 +314,20 @@ export function ScannerScreen() {
             aria-label="Tangkap"
             disabled={scanning}
             onClick={handleCapture}
-            className="group relative w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-[#ff4799] to-[#c55002] shadow-[0_0_28px_rgba(255,71,153,0.48)] active:scale-95 transition-all flex items-center justify-center disabled:opacity-60"
+            className="group relative w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-[#ff4799] to-[#c55002] shadow-[0_8px_24px_rgba(255,71,153,0.4)] active:scale-95 transition-all flex items-center justify-center disabled:opacity-60"
           >
-            <span className="w-full h-full rounded-full border-2 border-[#fffbff]/80 bg-gradient-to-tr from-[#ff4799] to-[#c55002] flex items-center justify-center">
+            <span className="w-full h-full rounded-full border-2 border-white/90 bg-gradient-to-tr from-[#ff4799] to-[#c55002] flex items-center justify-center">
               {scanning ? (
-                <Loader2 className="w-7 h-7 text-[#fffbff] animate-spin" />
+                <Loader2 className="w-7 h-7 text-white animate-spin" />
               ) : (
-                <Camera className="w-7 h-7 text-[#fffbff]" />
+                <Camera className="w-7 h-7 text-white" />
               )}
             </span>
           </button>
 
           <div className="w-[120px] hidden sm:block" aria-hidden="true" />
         </div>
-        <span className="text-sm font-semibold text-[#e6dff7] tracking-wide">
+        <span className="text-sm font-semibold text-slate-900 tracking-wide">
           Tangkap
         </span>
       </footer>

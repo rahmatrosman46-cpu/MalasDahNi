@@ -23,13 +23,13 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#141121] text-[#e6dff7] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-2xl bg-[#211d2e] border border-[#5a3f48] p-6 space-y-4 text-center">
-            <div className="w-12 h-12 rounded-xl bg-[#93000a]/40 text-[#ffb4ab] flex items-center justify-center mx-auto">
+        <div className="min-h-screen bg-[#f6f7fb] text-[#0f172a] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-2xl bg-white border border-slate-200 shadow-lg p-6 space-y-4 text-center">
+            <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h1 className="text-lg font-bold">Ralat Tidak Dijangka</h1>
-            <p className="text-sm text-[#e2bdc7] break-words">
+            <h1 className="text-lg font-bold text-slate-900">Ralat Tidak Dijangka</h1>
+            <p className="text-sm text-slate-600 break-words">
               {this.state.errorMessage || 'Sila muat semula halaman untuk meneruskan.'}
             </p>
             <button

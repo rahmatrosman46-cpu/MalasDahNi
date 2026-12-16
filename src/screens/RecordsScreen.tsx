@@ -82,9 +82,9 @@ export function RecordsScreen() {
 
       <main className="relative z-10 max-w-5xl mx-auto px-5 pt-5 space-y-6">
         {warrantyPickerMode && (
-          <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-[#00dbe9]/15 border border-[#00dbe9]/50 neon-cyan-glow">
-            <div className="flex items-center gap-2.5 text-sm font-medium text-[#e6dff7]">
-              <Check className="w-4 h-4 text-[#00dbe9] shrink-0" />
+          <div className="flex items-center justify-between gap-3 p-4 rounded-xl bg-cyan-50 border border-cyan-500/50 neon-cyan-glow">
+            <div className="flex items-center gap-2.5 text-sm font-medium text-slate-900">
+              <Check className="w-4 h-4 text-cyan-700 shrink-0" />
               <span>Pilih satu resit untuk dipautkan pada rekod waranti baharu.</span>
             </div>
             <button
@@ -93,7 +93,7 @@ export function RecordsScreen() {
                 setWarrantyPickerMode(false);
                 goBack('add-warranty');
               }}
-              className="p-1.5 rounded-lg text-[#e2bdc7] hover:text-[#e6dff7] hover:bg-[#2b2839]"
+              className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white"
               aria-label="Batal pilih resit"
             >
               <X className="w-4 h-4" />
@@ -104,14 +104,14 @@ export function RecordsScreen() {
         {/* Summary & Search */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="font-display text-2xl font-bold text-[#e6dff7]">
+            <h1 className="font-display text-2xl font-bold text-slate-900">
               Rekod Perbelanjaan
             </h1>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#e6dff7]">
-              <Calendar className="w-4 h-4 text-[#00dbe9]" />
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+              <Calendar className="w-4 h-4 text-cyan-700" />
               <span>Disember 2026</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#00dbe9] tabular-nums">
+              <span className="text-cyan-700 tabular-nums">
                 {formatCurrency(filteredTotal, profile.currency)}
               </span>
             </div>
@@ -119,21 +119,21 @@ export function RecordsScreen() {
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#e2bdc7] pointer-events-none" />
+            <Search className="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               id="searchInput"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari kedai atau kategori..."
-              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#211d2e]/80 backdrop-blur-xl border border-[#5a3f48]/40 text-sm text-[#e6dff7] placeholder:text-[#e2bdc7]/65 focus:outline-none focus:border-[#00dbe9] focus:ring-1 focus:ring-[#00dbe9] transition-all"
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-white border border-slate-200 shadow-xs text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Kosongkan carian"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#e2bdc7] hover:text-[#e6dff7] p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -154,8 +154,8 @@ export function RecordsScreen() {
                   onClick={() => setActiveCategory(cat)}
                   className={`category-pill shrink-0 px-4 py-2 rounded-lg text-xs font-semibold border transition-all duration-200 active:scale-95 whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#00dbe9]/15 text-[#00dbe9] border-[#00dbe9] neon-cyan-glow'
-                      : 'bg-[#211d2e]/75 text-[#e2bdc7] border-[#5a3f48]/35 hover:border-[#00dbe9]/50 hover:text-[#e6dff7]'
+                      ? 'bg-cyan-50 text-cyan-800 border-cyan-600 neon-cyan-glow'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-cyan-600/50 hover:text-slate-900'
                   }`}
                 >
                   {cat}
@@ -170,20 +170,20 @@ export function RecordsScreen() {
           {groupedByDate.length === 0 ? (
             <div
               id="emptyState"
-              className="bg-[#211d2e]/65 backdrop-blur-xl border border-[#5a3f48]/30 rounded-2xl p-10 text-center space-y-2.5"
+              className="bg-white border border-slate-200 shadow-sm rounded-2xl p-10 text-center space-y-2.5"
             >
-              <ReceiptText className="w-10 h-10 text-[#e2bdc7] mx-auto opacity-80" />
-              <p className="font-display text-lg font-semibold text-[#e6dff7]">
+              <ReceiptText className="w-10 h-10 text-slate-400 mx-auto" />
+              <p className="font-display text-lg font-semibold text-slate-900">
                 Tiada rekod dijumpai
               </p>
-              <p className="text-xs text-[#e2bdc7]">
+              <p className="text-xs text-slate-600">
                 Cuba kata kunci atau kategori lain.
               </p>
             </div>
           ) : (
             groupedByDate.map(([dateISO, items]) => (
               <div key={dateISO} className="date-group space-y-2.5">
-                <h2 className="text-xs font-semibold text-[#e2bdc7] px-1 tabular-nums">
+                <h2 className="text-xs font-semibold text-slate-600 px-1 tabular-nums">
                   {formatDateLongMS(dateISO)}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -193,7 +193,7 @@ export function RecordsScreen() {
                       onClick={() =>
                         handleCardClick(receipt.id, receipt.merchant)
                       }
-                      className="receipt-card bg-[#211d2e]/80 backdrop-blur-xl border border-[#5a3f48]/35 rounded-xl p-4 flex items-center justify-between gap-4 hover:border-[#00dbe9]/60 transition-all duration-200 cursor-pointer active:scale-[0.99]"
+                      className="receipt-card bg-white border border-slate-200 shadow-xs rounded-xl p-4 flex items-center justify-between gap-4 hover:border-cyan-600/60 hover:shadow-md transition-all duration-200 cursor-pointer active:scale-[0.99]"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         <div
@@ -207,15 +207,15 @@ export function RecordsScreen() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-display text-base font-semibold text-[#e6dff7] truncate">
+                          <p className="font-display text-base font-semibold text-slate-900 truncate">
                             {receipt.merchant}
                           </p>
-                          <p className="text-xs text-[#e2bdc7] tabular-nums">
+                          <p className="text-xs text-slate-600 tabular-nums">
                             {receipt.category} · {formatDateShortMS(receipt.dateISO)}
                           </p>
                         </div>
                       </div>
-                      <p className="font-display text-lg font-semibold text-[#e6dff7] shrink-0 tabular-nums">
+                      <p className="font-display text-lg font-semibold text-slate-900 shrink-0 tabular-nums">
                         {formatCurrency(receipt.amount, profile.currency)}
                       </p>
                     </div>

@@ -13,10 +13,10 @@ import { formatCurrency } from '../utils/format';
 type PeriodFilter = 'week' | 'month' | 'year' | 'custom';
 
 const CATEGORY_COLORS: Record<ReceiptCategory, { hex: string; dotClass: string }> = {
-  Makanan: { hex: '#ff4a8e', dotClass: 'bg-[#ff4a8e]' },
-  'Barang Dapur': { hex: '#8A2BE2', dotClass: 'bg-[#8A2BE2]' },
-  Pengangkutan: { hex: '#00dfc6', dotClass: 'bg-[#00dfc6]' },
-  'Lain-lain': { hex: '#ffb59d', dotClass: 'bg-[#ffb59d]' },
+  Makanan: { hex: '#ec4899', dotClass: 'bg-[#ec4899]' },
+  'Barang Dapur': { hex: '#7c3aed', dotClass: 'bg-[#7c3aed]' },
+  Pengangkutan: { hex: '#0891b2', dotClass: 'bg-[#0891b2]' },
+  'Lain-lain': { hex: '#ea580c', dotClass: 'bg-[#ea580c]' },
 };
 
 export function AnalyticsScreen() {
@@ -138,20 +138,20 @@ export function AnalyticsScreen() {
   };
 
   return (
-    <div className="min-h-screen pb-24 md:pb-12 bg-[#0f1321] text-[#dfe1f6] relative">
+    <div className="min-h-screen pb-24 md:pb-12 bg-[#f6f7fb] text-slate-900 relative">
       {/* TopAppBar */}
-      <header className="sticky top-0 z-40 w-full bg-[#1b1f2e]/85 backdrop-blur-md shadow-lg shadow-[#090e1c]/40 border-b border-[#5b3f46]/25">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md shadow-xs border-b border-slate-200">
         <div className="max-w-6xl mx-auto flex justify-between items-center w-full px-5 py-2.5">
           <button
             type="button"
             aria-label="Kembali"
             onClick={() => navigate('home')}
-            className="w-11 h-11 rounded-xl text-[#dfe1f6] hover:bg-[#252939] active:scale-95 transition-all flex items-center justify-center"
+            className="w-11 h-11 rounded-xl text-slate-800 hover:bg-slate-100 active:scale-95 transition-all flex items-center justify-center"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
 
-          <h1 className="font-display text-lg font-bold text-[#dfe1f6] tracking-tight">
+          <h1 className="font-display text-lg font-bold text-slate-900 tracking-tight">
             Analisis Perbelanjaan
           </h1>
 
@@ -160,21 +160,21 @@ export function AnalyticsScreen() {
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="text-xs font-semibold text-slate-300 hover:text-[#dfe1f6] transition-colors"
+                className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
               >
                 Utama
               </button>
               <button
                 type="button"
                 onClick={() => navigate('scanner')}
-                className="text-xs font-semibold text-slate-300 hover:text-[#dfe1f6] transition-colors"
+                className="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
               >
                 Imbas
               </button>
               <button
                 type="button"
                 onClick={() => navigate('records')}
-                className="text-xs font-semibold text-[#00dfc6]"
+                className="text-xs font-semibold text-cyan-700 hover:text-cyan-900"
               >
                 Rekod
               </button>
@@ -187,7 +187,7 @@ export function AnalyticsScreen() {
                 setPeriod('custom');
                 setShowCustomDatePicker((s) => !s);
               }}
-              className="w-11 h-11 rounded-xl text-[#00dfc6] hover:bg-[#252939] active:scale-95 transition-all flex items-center justify-center"
+              className="w-11 h-11 rounded-xl text-cyan-700 hover:bg-slate-100 active:scale-95 transition-all flex items-center justify-center"
             >
               <Calendar className="w-5 h-5" />
             </button>
@@ -221,8 +221,8 @@ export function AnalyticsScreen() {
                   }}
                   className={`period-chip shrink-0 px-4 py-2 rounded-lg text-xs font-semibold border transition-all whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#00dfc6]/15 text-[#00dfc6] border-[#00dfc6] shadow-[0_0_14px_rgba(0,223,198,0.28)]'
-                      : 'bg-[#171b2a]/85 border-[#5b3f46]/40 text-slate-300 hover:bg-[#252939]'
+                      ? 'bg-cyan-50 text-cyan-800 border-cyan-600 neon-cyan-glow'
+                      : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   {item.label}
@@ -232,23 +232,23 @@ export function AnalyticsScreen() {
           </div>
 
           {showCustomDatePicker && (
-            <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-xl bg-[#171b2a]/90 border border-[#00dfc6]/40">
+            <div className="flex flex-wrap items-center gap-3 p-3.5 rounded-xl bg-white border border-cyan-600/35 shadow-xs">
               <div className="flex items-center gap-2">
-                <label className="text-xs text-slate-300">Dari:</label>
+                <label className="text-xs text-slate-600">Dari:</label>
                 <input
                   type="date"
                   value={customStart}
                   onChange={(e) => setCustomStart(e.target.value)}
-                  className="rounded-lg bg-[#090e1c] border border-[#5b3f46] px-2.5 py-1.5 text-xs text-[#dfe1f6]"
+                  className="rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
                 />
               </div>
               <div className="flex items-center gap-2">
-                <label className="text-xs text-slate-300">Hingga:</label>
+                <label className="text-xs text-slate-600">Hingga:</label>
                 <input
                   type="date"
                   value={customEnd}
                   onChange={(e) => setCustomEnd(e.target.value)}
-                  className="rounded-lg bg-[#090e1c] border border-[#5b3f46] px-2.5 py-1.5 text-xs text-[#dfe1f6]"
+                  className="rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
                 />
               </div>
             </div>
@@ -256,23 +256,23 @@ export function AnalyticsScreen() {
         </section>
 
         {/* Main Summary Card */}
-        <section className="bg-[#171b2a]/85 backdrop-blur-xl rounded-2xl p-5 md:p-6 border border-[#5b3f46]/35 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-[#ff4a8e]/20 to-transparent rounded-bl-full pointer-events-none" />
+        <section className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-pink-500/10 to-transparent rounded-bl-full pointer-events-none" />
           <div className="relative z-10 flex flex-col gap-2.5">
-            <p className="text-sm text-slate-300">{periodTitleMap[period]}</p>
+            <p className="text-sm text-slate-600">{periodTitleMap[period]}</p>
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-[#dfe1f6] tracking-tight tabular-nums">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                 {formatCurrency(totalSpent, profile.currency)}
               </h2>
-              <span className="text-xs font-semibold text-[#00C48C]">
+              <span className="text-xs font-semibold text-emerald-700">
                 ↓ 12.4% berbanding bulan lepas
               </span>
             </div>
-            <div className="pt-1 flex items-center gap-2 text-slate-300">
-              <Activity className="w-4 h-4 text-[#00dfc6]" />
+            <div className="pt-1 flex items-center gap-2 text-slate-600">
+              <Activity className="w-4 h-4 text-cyan-700" />
               <p className="text-xs">
                 Purata:{' '}
-                <span className="text-[#dfe1f6] font-semibold tabular-nums">
+                <span className="text-slate-900 font-semibold tabular-nums">
                   {formatCurrency(dailyAvg, profile.currency)} / hari
                 </span>
               </p>
@@ -283,12 +283,12 @@ export function AnalyticsScreen() {
         {/* Charts Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Category Breakdown Donut */}
-          <section className="bg-[#171b2a]/85 backdrop-blur-xl rounded-2xl p-5 md:p-6 border border-[#5b3f46]/35 flex flex-col justify-between">
+          <section className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-semibold text-[#dfe1f6]">
+              <h3 className="font-display text-lg font-semibold text-slate-900">
                 Pecahan Mengikut Kategori
               </h3>
-              <span className="text-xs font-medium text-[#00dfc6]">
+              <span className="text-xs font-semibold text-cyan-700">
                 4 Kategori
               </span>
             </div>
@@ -297,7 +297,7 @@ export function AnalyticsScreen() {
               <div className="relative w-44 h-44 shrink-0 flex items-center justify-center">
                 <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                   <circle
-                    className="text-[#303444]"
+                    className="text-slate-200"
                     cx="60"
                     cy="60"
                     fill="none"
@@ -321,8 +321,8 @@ export function AnalyticsScreen() {
                   ))}
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-[11px] text-slate-300">Jumlah</span>
-                  <span className="font-display text-base font-bold text-[#dfe1f6] tabular-nums">
+                  <span className="text-[11px] text-slate-500">Jumlah</span>
+                  <span className="font-display text-base font-bold text-slate-900 tabular-nums">
                     {formatCurrency(totalSpent, profile.currency)}
                   </span>
                 </div>
@@ -332,7 +332,7 @@ export function AnalyticsScreen() {
                 {categoryBreakdown.map((item) => (
                   <div
                     key={item.category}
-                    className="flex items-center justify-between p-1.5 rounded-lg hover:bg-[#252939]/60 transition-colors"
+                    className="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-50 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
@@ -340,15 +340,15 @@ export function AnalyticsScreen() {
                           CATEGORY_COLORS[item.category].dotClass
                         }`}
                       />
-                      <span className="text-sm text-[#dfe1f6]">
+                      <span className="text-sm text-slate-800">
                         {item.category}
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs font-semibold text-[#dfe1f6] block tabular-nums">
+                      <span className="text-xs font-semibold text-slate-900 block tabular-nums">
                         {formatCurrency(item.amount, profile.currency)}
                       </span>
-                      <span className="text-[11px] text-slate-300 tabular-nums">
+                      <span className="text-[11px] text-slate-500 tabular-nums">
                         {item.pct}%
                       </span>
                     </div>
@@ -359,17 +359,17 @@ export function AnalyticsScreen() {
           </section>
 
           {/* Weekly Trend Bar Chart */}
-          <section className="bg-[#171b2a]/85 backdrop-blur-xl rounded-2xl p-5 md:p-6 border border-[#5b3f46]/35 flex flex-col justify-between">
+          <section className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-semibold text-[#dfe1f6]">
+              <h3 className="font-display text-lg font-semibold text-slate-900">
                 Trend Perbelanjaan Mingguan
               </h3>
-              <span className="text-xs font-semibold text-[#ff4a8e]">
+              <span className="text-xs font-semibold text-pink-600">
                 Dis 2026
               </span>
             </div>
 
-            <div className="h-52 flex items-end justify-between gap-4 pt-6 px-2 border-b border-[#5b3f46]/35 pb-2">
+            <div className="h-52 flex items-end justify-between gap-4 pt-6 px-2 border-b border-slate-200 pb-2">
               {weeklyTrend.map((week) => (
                 <div
                   key={week.label}
@@ -378,8 +378,8 @@ export function AnalyticsScreen() {
                   <span
                     className={`text-xs tabular-nums transition-colors ${
                       week.isPeak
-                        ? 'font-bold text-[#ff4a8e]'
-                        : 'text-slate-300 group-hover:text-[#dfe1f6]'
+                        ? 'font-bold text-pink-600'
+                        : 'text-slate-600 group-hover:text-slate-900'
                     }`}
                   >
                     RM {Math.round(week.total)}
@@ -388,13 +388,13 @@ export function AnalyticsScreen() {
                     style={{ height: `${week.heightPct}%` }}
                     className={`w-full max-w-[44px] rounded-t-lg transition-all duration-300 ${
                       week.isPeak
-                        ? 'bg-gradient-to-t from-[#8A2BE2] to-[#ff4a8e] shadow-[0_0_18px_rgba(255,74,142,0.35)]'
-                        : 'bg-[#303444] group-hover:bg-[#00dfc6]/45'
+                        ? 'bg-gradient-to-t from-[#7c3aed] to-[#ff4799] shadow-md'
+                        : 'bg-slate-200 group-hover:bg-cyan-500/45'
                     }`}
                   />
                   <span
                     className={`text-xs font-semibold mt-1 ${
-                      week.isPeak ? 'text-[#00dfc6] font-bold' : 'text-slate-300'
+                      week.isPeak ? 'text-cyan-700 font-bold' : 'text-slate-600'
                     }`}
                   >
                     {week.label}
@@ -406,12 +406,12 @@ export function AnalyticsScreen() {
         </div>
 
         {/* Top 3 Merchants */}
-        <section className="bg-[#171b2a]/85 backdrop-blur-xl rounded-2xl p-5 md:p-6 border border-[#5b3f46]/35">
+        <section className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-display text-lg font-semibold text-[#dfe1f6]">
+            <h3 className="font-display text-lg font-semibold text-slate-900">
               Perbelanjaan Tertinggi Mengikut Kedai
             </h3>
-            <span className="text-xs text-slate-300">3 Teratas</span>
+            <span className="text-xs text-slate-500">3 Teratas</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -422,30 +422,30 @@ export function AnalyticsScreen() {
                 onClick={() =>
                   navigate('receipt-detail', { receiptId: m.latestId })
                 }
-                className="text-left flex items-center justify-between p-4 rounded-xl bg-[#1b1f2e]/80 border border-[#5b3f46]/30 hover:border-[#00dfc6]/60 transition-all active:scale-[0.99]"
+                className="text-left flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-cyan-600/60 hover:bg-white hover:shadow-sm transition-all active:scale-[0.99]"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                       idx === 0
-                        ? 'bg-[#8A2BE2]/20 text-[#8A2BE2]'
+                        ? 'bg-violet-100 text-violet-700'
                         : idx === 1
-                        ? 'bg-[#ff4a8e]/20 text-[#ff4a8e]'
-                        : 'bg-[#00dfc6]/20 text-[#00dfc6]'
+                        ? 'bg-pink-100 text-pink-700'
+                        : 'bg-cyan-100 text-cyan-700'
                     }`}
                   >
                     <CategoryIcon category={m.category} merchant={m.merchant} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#dfe1f6] truncate">
+                    <p className="text-sm font-semibold text-slate-900 truncate">
                       {m.merchant}
                     </p>
-                    <p className="text-xs text-slate-300 tabular-nums">
+                    <p className="text-xs text-slate-600 tabular-nums">
                       {m.count} resit
                     </p>
                   </div>
                 </div>
-                <span className="font-display text-base font-bold text-[#dfe1f6] tabular-nums shrink-0 pl-2">
+                <span className="font-display text-base font-bold text-slate-900 tabular-nums shrink-0 pl-2">
                   {formatCurrency(m.total, profile.currency)}
                 </span>
               </button>

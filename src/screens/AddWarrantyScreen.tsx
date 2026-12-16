@@ -83,19 +83,19 @@ export function AddWarrantyScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f1321] text-[#dfe1f6] relative pb-12">
+    <div className="min-h-screen bg-[#f6f7fb] text-slate-900 relative pb-12">
       {/* TopAppBar */}
-      <header className="sticky top-0 z-40 w-full bg-[#1b1f2e]/85 backdrop-blur-md border-b border-[#5b3f46]/25">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
         <div className="max-w-xl mx-auto flex justify-between items-center px-5 py-2.5">
           <button
             type="button"
             aria-label="Kembali"
             onClick={() => navigate('warranties')}
-            className="w-11 h-11 rounded-full flex items-center justify-center text-[#dfe1f6] hover:bg-[#252939] active:scale-95 transition-all"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-slate-800 hover:bg-slate-100 active:scale-95 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-display text-lg font-bold text-[#dfe1f6] tracking-tight text-center">
+          <h1 className="font-display text-lg font-bold text-slate-900 tracking-tight text-center">
             Tambah Waranti Baharu
           </h1>
           <div className="w-11 h-11" />
@@ -104,12 +104,12 @@ export function AddWarrantyScreen() {
 
       <main className="relative z-10 max-w-xl mx-auto px-5 pt-6 space-y-6">
         {/* Pautan Resit (Pilihan) */}
-        <section className="bg-[#1b1f2e]/85 backdrop-blur-xl border border-[#5b3f46]/35 rounded-2xl p-4">
+        <section className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-base font-semibold text-[#dfe1f6]">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Pautan Resit
             </h2>
-            <span className="text-xs text-[#e3bdc5]">
+            <span className="text-xs text-slate-600">
               {linkedReceipt ? `Dipautkan: ${linkedReceipt.merchant}` : 'Pilihan'}
             </span>
           </div>
@@ -119,12 +119,12 @@ export function AddWarrantyScreen() {
               onClick={() =>
                 navigate('records', { pickReceiptForWarranty: true })
               }
-              className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-[#171b2a] border border-[#5b3f46]/40 hover:border-[#00dfc6]/60 hover:bg-[#252939] active:scale-95 transition-all text-center"
+              className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-cyan-600/60 hover:bg-white active:scale-95 transition-all text-center"
             >
-              <div className="w-10 h-10 rounded-full bg-[#252939] flex items-center justify-center text-[#00dfc6]">
+              <div className="w-10 h-10 rounded-full bg-cyan-50 flex items-center justify-center text-cyan-700">
                 <ReceiptText className="w-5 h-5" />
               </div>
-              <span className="text-xs font-semibold text-[#dfe1f6]">
+              <span className="text-xs font-semibold text-slate-900">
                 Pilih Resit Sedia Ada
               </span>
             </button>
@@ -134,12 +134,12 @@ export function AddWarrantyScreen() {
               onClick={() =>
                 navigate('scanner', { fromWarrantyFlow: true })
               }
-              className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-[#171b2a] border border-[#5b3f46]/40 hover:border-[#ff4a8e]/60 hover:bg-[#252939] active:scale-95 transition-all text-center"
+              className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-500/60 hover:bg-white active:scale-95 transition-all text-center"
             >
-              <div className="w-10 h-10 rounded-full bg-[#252939] flex items-center justify-center text-[#ff4a8e]">
+              <div className="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-pink-600">
                 <ScanLine className="w-5 h-5" />
               </div>
-              <span className="text-xs font-semibold text-[#dfe1f6]">
+              <span className="text-xs font-semibold text-slate-900">
                 Imbas Resit Baharu
               </span>
             </button>
@@ -147,15 +147,15 @@ export function AddWarrantyScreen() {
         </section>
 
         {/* Butiran Produk */}
-        <section className="bg-[#1b1f2e]/85 backdrop-blur-xl border border-[#5b3f46]/35 rounded-2xl p-4 space-y-4">
-          <h2 className="font-display text-base font-semibold text-[#dfe1f6]">
+        <section className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 space-y-4">
+          <h2 className="font-display text-base font-semibold text-slate-900">
             Butiran Produk
           </h2>
 
           <div className="space-y-1.5">
             <label
               htmlFor="product-name"
-              className="block text-xs font-semibold text-[#e3bdc5]"
+              className="block text-xs font-semibold text-slate-600"
             >
               Nama Produk
             </label>
@@ -165,32 +165,32 @@ export function AddWarrantyScreen() {
               value={productName}
               onChange={(e) => setProductName(e.target.value)}
               placeholder="Contoh: Apple AirPods Pro (Gen 2)"
-              className="w-full bg-[#090e1c]/90 border border-[#5b3f46]/45 rounded-xl px-4 py-2.5 text-sm text-[#dfe1f6] focus:outline-none focus:border-[#00dfc6]"
+              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-cyan-700"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="store-name"
-              className="block text-xs font-semibold text-[#e3bdc5]"
+              className="block text-xs font-semibold text-slate-600"
             >
               Nama Kedai
             </label>
             <div className="relative flex items-center">
-              <Store className="w-4 h-4 absolute left-3.5 text-[#e3bdc5] pointer-events-none" />
+              <Store className="w-4 h-4 absolute left-3.5 text-slate-500 pointer-events-none" />
               <input
                 id="store-name"
                 type="text"
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
                 placeholder="Contoh: Switch"
-                className="w-full bg-[#090e1c]/90 border border-[#5b3f46]/45 rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#dfe1f6] focus:outline-none focus:border-[#00dfc6]"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-cyan-700"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-[#e3bdc5]">
+            <span className="block text-xs font-semibold text-slate-600">
               Kategori
             </span>
             <div className="flex flex-wrap gap-2" id="category-chips">
@@ -203,8 +203,8 @@ export function AddWarrantyScreen() {
                     onClick={() => setCategory(cat)}
                     className={`chip-btn px-4 py-2 rounded-lg text-xs font-semibold border transition-all active:scale-95 ${
                       isActive
-                        ? 'border-[#00dfc6] bg-[#00dfc6]/15 text-[#00dfc6]'
-                        : 'border-[#5b3f46]/40 bg-[#090e1c]/80 text-[#e3bdc5] hover:text-[#dfe1f6]'
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-800'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {cat}
@@ -216,32 +216,32 @@ export function AddWarrantyScreen() {
         </section>
 
         {/* Tempoh Waranti */}
-        <section className="bg-[#1b1f2e]/85 backdrop-blur-xl border border-[#5b3f46]/35 rounded-2xl p-4 space-y-4">
-          <h2 className="font-display text-base font-semibold text-[#dfe1f6]">
+        <section className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 space-y-4">
+          <h2 className="font-display text-base font-semibold text-slate-900">
             Tempoh Waranti
           </h2>
 
           <div className="space-y-1.5">
             <label
               htmlFor="purchase-date"
-              className="block text-xs font-semibold text-[#e3bdc5]"
+              className="block text-xs font-semibold text-slate-600"
             >
               Tarikh Pembelian
             </label>
             <div className="relative flex items-center">
-              <Calendar className="w-4 h-4 absolute left-3.5 text-[#00dfc6] pointer-events-none" />
+              <Calendar className="w-4 h-4 absolute left-3.5 text-cyan-700 pointer-events-none" />
               <input
                 id="purchase-date"
                 type="date"
                 value={purchaseDateISO}
                 onChange={(e) => setPurchaseDateISO(e.target.value)}
-                className="w-full bg-[#090e1c]/90 border border-[#5b3f46]/45 rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#dfe1f6] tabular-nums focus:outline-none focus:border-[#00dfc6]"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs font-semibold text-[#e3bdc5]">
+            <span className="block text-xs font-semibold text-slate-600">
               Tempoh Waranti
             </span>
             <div className="grid grid-cols-4 gap-2" id="duration-chips">
@@ -254,8 +254,8 @@ export function AddWarrantyScreen() {
                     onClick={() => setDurationLabel(d.label)}
                     className={`duration-btn py-2 px-2 rounded-lg text-xs font-semibold border transition-all active:scale-95 text-center whitespace-nowrap ${
                       isActive
-                        ? 'border-[#00dfc6] bg-[#00dfc6]/15 text-[#00dfc6]'
-                        : 'border-[#5b3f46]/40 bg-[#090e1c]/80 text-[#e3bdc5] hover:text-[#dfe1f6]'
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-800'
+                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {d.label}
@@ -267,28 +267,28 @@ export function AddWarrantyScreen() {
 
           {durationLabel === 'Tersuai' && (
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#e3bdc5]">
+              <label className="block text-xs font-semibold text-slate-600">
                 Pilih Tarikh Tamat Waranti
               </label>
               <input
                 type="date"
                 value={customExpiryISO}
                 onChange={(e) => setCustomExpiryISO(e.target.value)}
-                className="w-full bg-[#090e1c]/90 border border-[#5b3f46]/45 rounded-xl px-4 py-2.5 text-sm text-[#dfe1f6] tabular-nums focus:outline-none focus:border-[#00dfc6]"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700"
               />
             </div>
           )}
 
-          <div className="flex items-center justify-between bg-[#090e1c]/90 border border-[#00dfc6]/40 rounded-xl px-4 py-3">
+          <div className="flex items-center justify-between bg-cyan-50/70 border border-cyan-600/35 rounded-xl px-4 py-3">
             <div className="flex items-center gap-2">
-              <CalendarCheck className="w-5 h-5 text-[#00dfc6]" />
-              <span className="text-xs text-[#e3bdc5]">
+              <CalendarCheck className="w-5 h-5 text-cyan-700" />
+              <span className="text-xs text-slate-700">
                 Tarikh Tamat Waranti
               </span>
             </div>
             <span
               id="expiry-date-display"
-              className="font-display text-base font-bold text-[#00dfc6] tabular-nums"
+              className="font-display text-base font-bold text-cyan-800 tabular-nums"
             >
               {formatDateLongMS(expiryDateISO)}
             </span>
@@ -296,12 +296,12 @@ export function AddWarrantyScreen() {
         </section>
 
         {/* Peringatan Automatik */}
-        <section className="bg-[#1b1f2e]/85 backdrop-blur-xl border border-[#5b3f46]/35 rounded-2xl p-4 flex items-center justify-between gap-4">
+        <section className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 flex items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-sm font-semibold text-[#dfe1f6]">
+            <h2 className="font-display text-sm font-semibold text-slate-900">
               Peringatan Automatik
             </h2>
-            <p className="text-xs text-[#e3bdc5]">
+            <p className="text-xs text-slate-600">
               Hantar notifikasi 30 hari sebelum waranti tamat
             </p>
           </div>
@@ -312,11 +312,11 @@ export function AddWarrantyScreen() {
             aria-checked={autoReminder}
             onClick={() => setAutoReminder((v) => !v)}
             className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-              autoReminder ? 'bg-[#00dfc6]' : 'bg-[#303444]'
+              autoReminder ? 'bg-cyan-600' : 'bg-slate-300'
             }`}
           >
             <span
-              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-[#0f1321] shadow transition ${
+              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition ${
                 autoReminder ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
@@ -329,7 +329,7 @@ export function AddWarrantyScreen() {
             type="button"
             disabled={saving}
             onClick={handleSave}
-            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4a8e] to-[#00a391] text-[#fffbff] text-sm font-semibold flex items-center justify-center gap-2 neon-pink-glow hover:opacity-95 active:scale-95 transition-all disabled:opacity-60"
+            className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#0891b2] text-white text-sm font-semibold flex items-center justify-center gap-2 neon-pink-glow hover:opacity-95 active:scale-95 transition-all disabled:opacity-60"
           >
             <Check className="w-5 h-5" />
             <span>{saving ? 'Menyimpan...' : 'Simpan Waranti'}</span>
@@ -339,7 +339,7 @@ export function AddWarrantyScreen() {
             <button
               type="button"
               onClick={() => navigate('warranties')}
-              className="text-sm font-semibold text-[#e3bdc5] hover:text-[#dfe1f6] py-2 px-4 transition-colors"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 py-2 px-4 transition-colors"
             >
               Batal
             </button>

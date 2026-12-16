@@ -51,13 +51,13 @@ export function CategoryIcon({
 export function getCategoryIconBoxStyle(category: ReceiptCategory): string {
   switch (category) {
     case 'Makanan':
-      return 'bg-[#ff4799]/15 border-[#ff4799]/35 text-[#ffb0c9]';
+      return 'bg-pink-50 border-pink-200 text-pink-600';
     case 'Pengangkutan':
-      return 'bg-[#00dbe9]/15 border-[#00dbe9]/35 text-[#00dbe9]';
+      return 'bg-cyan-50 border-cyan-200 text-cyan-700';
     case 'Barang Dapur':
-      return 'bg-[#c55002]/20 border-[#ffb694]/35 text-[#ffb694]';
+      return 'bg-orange-50 border-orange-200 text-orange-700';
     case 'Lain-lain':
-      return 'bg-[#363244]/80 border-[#a98891]/40 text-[#ffb0c9]';
+      return 'bg-violet-50 border-violet-200 text-violet-700';
   }
 }
 

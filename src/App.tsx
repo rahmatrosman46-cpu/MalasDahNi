@@ -50,12 +50,12 @@ function ScreenRouter() {
   };
 
   return (
-    <div className="min-h-screen bg-[#141121] text-[#e6dff7] relative selection:bg-[#ff4799]/30 selection:text-white">
-      {/* Ambient Vice City Twilight glows */}
+    <div className="min-h-screen bg-[#f6f7fb] text-[#0f172a] relative selection:bg-[#ff4799]/20 selection:text-[#0f172a]">
+      {/* Subtle Light Ambient Accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-[#ff4799]/10 blur-[120px]" />
-        <div className="absolute top-[42%] -left-32 w-80 h-80 rounded-full bg-[#00dbe9]/8 blur-[120px]" />
-        <div className="absolute -bottom-24 right-[20%] w-80 h-80 rounded-full bg-[#c55002]/8 blur-[120px]" />
+        <div className="absolute -top-28 -right-24 w-96 h-96 rounded-full bg-[#ff4799]/8 blur-[120px]" />
+        <div className="absolute top-[42%] -left-32 w-80 h-80 rounded-full bg-[#06b6d4]/8 blur-[120px]" />
+        <div className="absolute -bottom-24 right-[20%] w-80 h-80 rounded-full bg-[#f97316]/6 blur-[120px]" />
       </div>
 
       {/* Main Active Screen */}
@@ -68,8 +68,8 @@ function ScreenRouter() {
           aria-live="polite"
           className="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[60] pointer-events-none px-4 w-full max-w-sm flex justify-center"
         >
-          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#272335]/95 backdrop-blur-xl border border-[#00dbe9]/35 text-[#e6dff7] text-xs font-semibold shadow-[0_12px_32px_rgba(0,0,0,0.65)]">
-            <CheckCircle2 className="w-4 h-4 text-[#00dbe9] shrink-0" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/95 backdrop-blur-xl border border-cyan-600/30 text-slate-900 text-xs font-semibold shadow-lg">
+            <CheckCircle2 className="w-4 h-4 text-cyan-700 shrink-0" />
             <span>{toastMessage}</span>
           </div>
         </div>

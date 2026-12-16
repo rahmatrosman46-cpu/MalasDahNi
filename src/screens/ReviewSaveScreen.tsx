@@ -81,17 +81,17 @@ export function ReviewSaveScreen() {
   return (
     <div className="min-h-screen flex flex-col relative pb-10">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 w-full bg-[#211d2e]/85 backdrop-blur-md border-b border-[#5a3f48]/25">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-xs">
         <div className="flex items-center justify-between px-5 py-2.5 max-w-2xl mx-auto">
           <button
             type="button"
             aria-label="Kembali"
             onClick={() => navigate('scanner')}
-            className="flex items-center justify-center w-11 h-11 rounded-full text-[#e6dff7] hover:bg-[#2b2839] active:scale-95 transition-all"
+            className="flex items-center justify-center w-11 h-11 rounded-full text-slate-800 hover:bg-slate-100 active:scale-95 transition-all"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-display text-lg font-bold tracking-tight text-[#e6dff7]">
+          <h1 className="font-display text-lg font-bold tracking-tight text-slate-900">
             Semak Resit
           </h1>
           <div className="w-11 h-11" />
@@ -100,27 +100,26 @@ export function ReviewSaveScreen() {
 
       <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-5 pt-6 flex flex-col gap-6">
         {/* Top Area: Thumbnail Preview */}
-        <section className="flex items-center gap-4 bg-[#211d2e]/75 backdrop-blur-xl border border-[#5a3f48]/40 rounded-2xl p-4 shadow-lg">
-          <div className="relative w-20 h-24 shrink-0 rounded-xl overflow-hidden border border-[#00dbe9]/60 shadow-[0_0_12px_rgba(0,219,233,0.2)]">
+        <section className="flex items-center gap-4 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div className="relative w-20 h-24 shrink-0 rounded-xl overflow-hidden border border-cyan-600/50 shadow-xs bg-slate-100">
             <img
               src={scannedDraft.imageUrl}
               alt={`Pratonton resit ${merchant}`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0f0c1c]/60 via-transparent to-transparent" />
           </div>
           <div className="flex flex-col gap-1 min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00dbe9]">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700">
               <ScanSearch className="w-4 h-4" />
               {scannedDraft.aiScanned
                 ? 'Imbasan AI Berjaya'
                 : 'Mod Semakan Manual'}
             </span>
-            <p className="font-display text-base font-semibold text-[#e6dff7] truncate">
+            <p className="font-display text-base font-semibold text-slate-900 truncate">
               Resit {merchant || 'Baharu'}
             </p>
-            <p className="text-xs text-[#e2bdc7]">
+            <p className="text-xs text-slate-600">
               Semak butiran sebelum simpan ke rekod.
             </p>
           </div>
@@ -136,7 +135,7 @@ export function ReviewSaveScreen() {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="namaKedai"
-              className="text-xs font-semibold text-[#e2bdc7]"
+              className="text-xs font-semibold text-slate-700"
             >
               Nama Kedai
             </label>
@@ -147,9 +146,9 @@ export function ReviewSaveScreen() {
                 required
                 value={merchant}
                 onChange={(e) => setMerchant(e.target.value)}
-                className="w-full bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/50 rounded-xl px-4 py-3 pr-10 text-base text-[#e6dff7] placeholder-[#e2bdc7]/50 focus:outline-none focus:border-[#00dbe9] focus:ring-1 focus:ring-[#00dbe9] transition-all"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 pr-10 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
               />
-              <Store className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-[#e2bdc7]/60 pointer-events-none" />
+              <Store className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             </div>
           </div>
 
@@ -158,7 +157,7 @@ export function ReviewSaveScreen() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="jumlah"
-                className="text-xs font-semibold text-[#e2bdc7]"
+                className="text-xs font-semibold text-slate-700"
               >
                 Jumlah (RM)
               </label>
@@ -170,14 +169,14 @@ export function ReviewSaveScreen() {
                 required
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/50 rounded-xl px-4 py-3 font-display text-lg font-semibold text-[#e6dff7] tabular-nums focus:outline-none focus:border-[#00dbe9] focus:ring-1 focus:ring-[#00dbe9] transition-all"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 font-display text-lg font-semibold text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="tarikh"
-                className="text-xs font-semibold text-[#e2bdc7]"
+                className="text-xs font-semibold text-slate-700"
               >
                 Tarikh
               </label>
@@ -188,16 +187,16 @@ export function ReviewSaveScreen() {
                   required
                   value={dateISO}
                   onChange={(e) => setDateISO(e.target.value)}
-                  className="w-full bg-[#211d2e]/80 backdrop-blur-md border border-[#5a3f48]/50 rounded-xl px-4 py-3 text-sm text-[#e6dff7] tabular-nums focus:outline-none focus:border-[#00dbe9] focus:ring-1 focus:ring-[#00dbe9] transition-all"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700 focus:ring-1 focus:ring-cyan-700 transition-all"
                 />
-                <Calendar className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-[#e2bdc7]/60 pointer-events-none hidden sm:block" />
+                <Calendar className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none hidden sm:block" />
               </div>
             </div>
           </div>
 
           {/* Kategori */}
           <div className="flex flex-col gap-2 pt-1">
-            <span className="text-xs font-semibold text-[#e2bdc7]">
+            <span className="text-xs font-semibold text-slate-700">
               Kategori
             </span>
             <div className="flex flex-wrap gap-2" id="categoryChips">
@@ -210,8 +209,8 @@ export function ReviewSaveScreen() {
                     onClick={() => setCategory(cat)}
                     className={`category-chip px-4 py-2 rounded-lg text-xs font-semibold border transition-all active:scale-95 ${
                       isActive
-                        ? 'border-[#00dbe9] bg-[#00dbe9]/15 text-[#00dbe9] shadow-[0_0_12px_rgba(0,219,233,0.25)]'
-                        : 'border-[#5a3f48]/50 bg-[#211d2e]/75 text-[#e2bdc7] hover:bg-[#2b2839] hover:text-[#e6dff7]'
+                        ? 'border-cyan-600 bg-cyan-50 text-cyan-800 neon-cyan-glow'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
                     {cat}
@@ -226,7 +225,7 @@ export function ReviewSaveScreen() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="kaedahBayaran"
-                className="text-xs font-semibold text-[#e2bdc7]"
+                className="text-xs font-semibold text-slate-700"
               >
                 Kaedah Bayaran
               </label>
@@ -235,13 +234,13 @@ export function ReviewSaveScreen() {
                 type="text"
                 value={paymentMethod}
                 onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full bg-[#211d2e]/80 border border-[#5a3f48]/50 rounded-xl px-4 py-2.5 text-sm text-[#e6dff7] focus:outline-none focus:border-[#00dbe9]"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-cyan-700"
               />
             </div>
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="notaResit"
-                className="text-xs font-semibold text-[#e2bdc7]"
+                className="text-xs font-semibold text-slate-700"
               >
                 Nota
               </label>
@@ -251,21 +250,21 @@ export function ReviewSaveScreen() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Tambah nota ringkas..."
-                className="w-full bg-[#211d2e]/80 border border-[#5a3f48]/50 rounded-xl px-4 py-2.5 text-sm text-[#e6dff7] focus:outline-none focus:border-[#00dbe9]"
+                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-cyan-700"
               />
             </div>
           </div>
 
           {/* Itemized list */}
-          <div className="bg-[#211d2e]/65 border border-[#5a3f48]/35 rounded-xl p-4 space-y-2.5">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#e2bdc7]">
+              <span className="text-xs font-semibold text-slate-700">
                 Senarai Item ({items.length})
               </span>
               <button
                 type="button"
                 onClick={addEmptyItem}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#00dbe9] hover:text-[#7df4ff]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:text-cyan-900"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah Item
@@ -284,7 +283,7 @@ export function ReviewSaveScreen() {
                       )
                     )
                   }
-                  className="flex-1 rounded-lg bg-[#0f0c1c]/80 border border-[#5a3f48]/40 px-3 py-2 text-xs text-[#e6dff7] focus:outline-none focus:border-[#00dbe9]"
+                  className="flex-1 rounded-lg bg-slate-50 border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-cyan-700"
                 />
                 <input
                   type="number"
@@ -299,7 +298,7 @@ export function ReviewSaveScreen() {
                       )
                     )
                   }
-                  className="w-24 rounded-lg bg-[#0f0c1c]/80 border border-[#5a3f48]/40 px-3 py-2 text-xs text-[#e6dff7] tabular-nums focus:outline-none focus:border-[#00dbe9]"
+                  className="w-24 rounded-lg bg-slate-50 border border-slate-300 px-3 py-2 text-xs text-slate-900 tabular-nums focus:outline-none focus:border-cyan-700"
                 />
                 <button
                   type="button"
@@ -307,7 +306,7 @@ export function ReviewSaveScreen() {
                   onClick={() =>
                     setItems((prev) => prev.filter((_, i) => i !== idx))
                   }
-                  className="p-2 rounded-lg text-[#e2bdc7] hover:text-[#ffb4ab]"
+                  className="p-2 rounded-lg text-slate-400 hover:text-red-600"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -320,7 +319,7 @@ export function ReviewSaveScreen() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#c55002] text-[#fffbff] text-sm font-semibold shadow-[0_0_20px_rgba(255,71,153,0.35)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#ff4799] to-[#c55002] text-white text-sm font-semibold neon-pink-glow hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <CheckCircle2 className="w-5 h-5" />
               <span>{saving ? 'Menyimpan...' : 'Simpan Rekod'}</span>
@@ -332,7 +331,7 @@ export function ReviewSaveScreen() {
                 e.preventDefault();
                 navigate('scanner');
               }}
-              className="text-xs font-semibold text-[#e2bdc7] hover:text-[#00dbe9] transition-colors py-1"
+              className="text-xs font-semibold text-slate-600 hover:text-cyan-700 transition-colors py-1"
             >
               Imbas Semula
             </a>

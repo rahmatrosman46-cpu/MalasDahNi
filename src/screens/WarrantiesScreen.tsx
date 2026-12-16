@@ -1,18 +1,24 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Bell,
   BellRing,
+  Check,
   Clock,
+  Pencil,
   PlusCircle,
   ShieldCheck,
+  Trash2,
+  X,
 } from 'lucide-react';
 import { WarrantyIcon } from '../components/CategoryIcon';
 import { useApp } from '../context/AppContext';
 import {
   daysRemainingFromToday,
   formatDateLongMS,
+  getLocalTodayISO,
   getWarrantyStatus,
 } from '../utils/format';
 
@@ -25,9 +31,14 @@ export function WarrantiesScreen() {
     receipts,
     profile,
     updateProfileSettings,
+    updateWarranty,
+    deleteWarranty,
     showToast,
   } = useApp();
   const [filter, setFilter] = useState<WarrantyFilter>('semua');
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editExpiryISO, setEditExpiryISO] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const enrichedWarranties = useMemo(
     () =>
@@ -44,6 +55,9 @@ export function WarrantiesScreen() {
   ).length;
   const expiringSoonCount = enrichedWarranties.filter(
     (w) => w.status === 'akan-tamat'
+  ).length;
+  const expiredCount = enrichedWarranties.filter(
+    (w) => w.status === 'tamat-tempoh'
   ).length;
 
   const filtered = useMemo(() => {
@@ -112,6 +126,13 @@ export function WarrantiesScreen() {
               <p className="text-xs font-semibold text-cyan-700 mt-0.5">
                 Waranti Aktif
               </p>
+              {warranties.length > 0 && (
+                <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                  {expiredCount > 0
+                    ? `${warranties.length} direkod · ${expiredCount} tamat tempoh`
+                    : `${warranties.length} waranti direkod`}
+                </p>
+              )}
             </div>
           </div>
 
@@ -132,15 +153,24 @@ export function WarrantiesScreen() {
           </div>
         </section>
 
+        {warranties.length > 0 && activeCount === 0 && expiredCount > 0 && (
+          <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <p className="text-xs leading-relaxed">
+              Semua {expiredCount} waranti yang direkod mempunyai tarikh tamat sebelum hari ini (<strong>Tamat Tempoh</strong>). Tekan ikon pensel pada kad waranti untuk mengemas kini tarikh tamat jika waranti masih aktif.
+            </p>
+          </div>
+        )}
+
         {/* Filter Chips */}
         <section aria-label="Penapis Waranti">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             {(
               [
-                { id: 'semua', label: 'Semua' },
-                { id: 'aktif', label: 'Aktif' },
-                { id: 'akan-tamat', label: 'Akan Tamat' },
-                { id: 'tamat-tempoh', label: 'Tamat Tempoh' },
+                { id: 'semua', label: `Semua (${warranties.length})` },
+                { id: 'aktif', label: `Aktif (${activeCount - expiringSoonCount})` },
+                { id: 'akan-tamat', label: `Akan Tamat (${expiringSoonCount})` },
+                { id: 'tamat-tempoh', label: `Tamat Tempoh (${expiredCount})` },
               ] as { id: WarrantyFilter; label: string }[]
             ).map((item) => {
               const isActive = filter === item.id;
@@ -164,71 +194,186 @@ export function WarrantiesScreen() {
 
         {/* Warranty List */}
         <section className="space-y-3" id="warranty-list">
-          {filtered.map((w) => (
-            <article
-              key={w.id}
-              className={`warranty-card bg-white border shadow-xs rounded-2xl p-4 transition-all ${
-                w.status === 'tamat-tempoh'
-                  ? 'border-slate-200 opacity-80'
-                  : w.status === 'akan-tamat'
-                  ? 'border-orange-300 hover:border-orange-500'
-                  : 'border-slate-200 hover:border-cyan-600/60'
-              }`}
-            >
-              <div className="flex items-start gap-3.5">
-                <div
-                  className={`w-11 h-11 rounded-lg border flex items-center justify-center shrink-0 ${
-                    w.status === 'tamat-tempoh'
-                      ? 'bg-slate-100 border-slate-200 text-slate-500'
-                      : w.status === 'akan-tamat'
-                      ? 'bg-pink-50 border-pink-200 text-pink-600'
-                      : 'bg-cyan-50 border-cyan-200 text-cyan-700'
-                  }`}
-                >
-                  <WarrantyIcon
-                    productName={w.productName}
-                    category={w.category}
-                  />
-                </div>
+          {filtered.length === 0 ? (
+            <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-8 text-center space-y-2">
+              <ShieldCheck className="w-9 h-9 text-slate-400 mx-auto" />
+              <p className="font-display text-base font-semibold text-slate-900">
+                Tiada rekod waranti dalam kategori ini
+              </p>
+              <p className="text-xs text-slate-600">
+                Tekan Tambah Waranti Baharu untuk mula menjejak waranti produk anda.
+              </p>
+            </div>
+          ) : (
+            filtered.map((w) => (
+              <article
+                key={w.id}
+                className={`warranty-card bg-white border shadow-xs rounded-2xl p-4 transition-all ${
+                  w.status === 'tamat-tempoh'
+                    ? 'border-slate-200'
+                    : w.status === 'akan-tamat'
+                    ? 'border-orange-300 hover:border-orange-500'
+                    : 'border-slate-200 hover:border-cyan-600/60'
+                }`}
+              >
+                <div className="flex items-start gap-3.5">
+                  <div
+                    className={`w-11 h-11 rounded-lg border flex items-center justify-center shrink-0 ${
+                      w.status === 'tamat-tempoh'
+                        ? 'bg-slate-100 border-slate-200 text-slate-500'
+                        : w.status === 'akan-tamat'
+                        ? 'bg-pink-50 border-pink-200 text-pink-600'
+                        : 'bg-cyan-50 border-cyan-200 text-cyan-700'
+                    }`}
+                  >
+                    <WarrantyIcon
+                      productName={w.productName}
+                      category={w.category}
+                    />
+                  </div>
 
-                <div className="flex-1 min-w-0">
-                  <h2 className="font-display text-base font-semibold text-slate-900 truncate">
-                    {w.productName}
-                  </h2>
-                  <p className="text-xs text-slate-600 mt-1 tabular-nums">
-                    Kedai: {w.storeName} · Tamat:{' '}
-                    {formatDateLongMS(w.expiryDateISO)}
-                  </p>
-                  <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200">
-                    <span
-                      className={`text-xs font-semibold tabular-nums ${
-                        w.status === 'akan-tamat'
-                          ? 'text-orange-700'
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h2 className="font-display text-base font-semibold text-slate-900 truncate">
+                          {w.productName}
+                        </h2>
+                        <p className="text-xs text-slate-600 mt-1 tabular-nums">
+                          Kedai: {w.storeName} · Tamat:{' '}
+                          {formatDateLongMS(w.expiryDateISO)}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          aria-label={`Sunting tarikh tamat ${w.productName}`}
+                          onClick={() => {
+                            if (editingId === w.id) {
+                              setEditingId(null);
+                            } else {
+                              setEditingId(w.id);
+                              setEditExpiryISO(
+                                w.expiryDateISO || getLocalTodayISO()
+                              );
+                            }
+                          }}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-cyan-700 hover:bg-slate-100 transition-colors"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label={`Padam waranti ${w.productName}`}
+                          onClick={() =>
+                            setConfirmDeleteId(
+                              confirmDeleteId === w.id ? null : w.id
+                            )
+                          }
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {editingId === w.id && (
+                      <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-2">
+                        <label className="text-xs font-semibold text-slate-700">
+                          Tarikh Tamat:
+                        </label>
+                        <input
+                          type="date"
+                          value={editExpiryISO}
+                          onChange={(e) => setEditExpiryISO(e.target.value)}
+                          className="rounded-lg bg-white border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 tabular-nums"
+                        />
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (/^\d{4}-\d{2}-\d{2}$/.test(editExpiryISO)) {
+                              await updateWarranty(w.id, {
+                                expiryDateISO: editExpiryISO,
+                                durationLabel: 'Tersuai',
+                              });
+                              setEditingId(null);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cyan-700 text-white text-xs font-semibold hover:bg-cyan-800"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                          Simpan
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingId(null)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
+
+                    {confirmDeleteId === w.id && (
+                      <div className="mt-3 p-2.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-red-800">
+                          Padam waranti ini?
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700"
+                          >
+                            Batal
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await deleteWarranty(w.id);
+                              setConfirmDeleteId(null);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-semibold"
+                          >
+                            Padam
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-200">
+                      <span
+                        className={`text-xs font-semibold tabular-nums ${
+                          w.status === 'akan-tamat'
+                            ? 'text-orange-700'
+                            : w.status === 'aktif'
+                            ? 'text-cyan-700'
+                            : 'text-slate-500'
+                        }`}
+                      >
+                        {w.status === 'akan-tamat'
+                          ? w.daysLeft === 0
+                            ? 'Tamat hari ini'
+                            : `Tinggal ${w.daysLeft} hari`
                           : w.status === 'aktif'
-                          ? 'text-cyan-700'
-                          : 'text-slate-500'
-                      }`}
-                    >
-                      {w.status === 'akan-tamat'
-                        ? `Tinggal ${w.daysLeft} hari`
-                        : w.status === 'aktif'
-                        ? 'Aktif'
-                        : 'Tamat Tempoh'}
-                    </span>
+                          ? `Aktif · ${w.daysLeft} hari lagi`
+                          : `Tamat Tempoh (${Math.abs(w.daysLeft)} hari lalu)`}
+                      </span>
 
-                    <a
-                      href="#lihat-resit"
-                      onClick={(e) => handleOpenReceipt(e, w.linkedReceiptId)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:underline"
-                    >
-                      <span>Lihat Resit</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                      <a
+                        href="#lihat-resit"
+                        onClick={(e) => handleOpenReceipt(e, w.linkedReceiptId)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:underline"
+                      >
+                        <span>Lihat Resit</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))
+          )}
         </section>
 
         {/* Auto Reminder Toggle Card */}

@@ -92,6 +92,7 @@ interface AppContextValue {
   updateReceipt: (id: string, patch: Partial<ReceiptRecord>) => Promise<void>;
   deleteReceipt: (id: string) => Promise<void>;
   addWarranty: (draft: Omit<WarrantyRecord, 'id' | 'userId'>) => Promise<WarrantyRecord>;
+  updateWarranty: (id: string, patch: Partial<WarrantyRecord>) => Promise<void>;
   deleteWarranty: (id: string) => Promise<void>;
   updateProfileSettings: (patch: Partial<UserProfileSettings>) => Promise<void>;
   resetUserCloudData: () => Promise<void>;
@@ -634,6 +635,44 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [user, showToast]
   );
 
+  const updateWarranty = useCallback(
+    async (id: string, patch: Partial<WarrantyRecord>) => {
+      if (user) {
+        const path = `users/${user.uid}/warranties/${id}`;
+        try {
+          const payload: Record<string, unknown> = {
+            updatedAt: serverTimestamp(),
+          };
+          if (patch.productName !== undefined)
+            payload.productName = patch.productName.trim().slice(0, 120) || 'Produk Baharu';
+          if (patch.storeName !== undefined)
+            payload.storeName = patch.storeName.trim().slice(0, 100) || 'Kedai';
+          if (patch.category !== undefined) payload.category = patch.category;
+          if (patch.purchaseDateISO !== undefined)
+            payload.purchaseDateISO = patch.purchaseDateISO;
+          if (patch.durationLabel !== undefined)
+            payload.durationLabel = patch.durationLabel.slice(0, 30);
+          if (patch.expiryDateISO !== undefined)
+            payload.expiryDateISO = patch.expiryDateISO;
+          if (patch.linkedReceiptId !== undefined)
+            payload.linkedReceiptId = patch.linkedReceiptId.slice(0, 64);
+          if (patch.autoReminder !== undefined)
+            payload.autoReminder = Boolean(patch.autoReminder);
+
+          await updateDoc(doc(db, 'users', user.uid, 'warranties', id), payload);
+        } catch (error) {
+          handleFirestoreError(error, OperationType.UPDATE, path);
+        }
+      } else {
+        setWarranties((prev) =>
+          prev.map((w) => (w.id === id ? { ...w, ...patch } : w))
+        );
+      }
+      showToast('Rekod waranti dikemas kini!');
+    },
+    [user, showToast]
+  );
+
   const deleteWarranty = useCallback(
     async (id: string) => {
       if (user) {
@@ -796,6 +835,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     updateReceipt,
     deleteReceipt,
     addWarranty,
+    updateWarranty,
     deleteWarranty,
     updateProfileSettings,
     resetUserCloudData,

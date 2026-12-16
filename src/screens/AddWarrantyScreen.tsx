@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   Calendar,
   CalendarCheck,
@@ -12,6 +13,7 @@ import { useApp } from '../context/AppContext';
 import { WarrantyCategory } from '../types';
 import {
   addMonthsToISO,
+  daysRemainingFromToday,
   formatDateLongMS,
   getLocalTodayISO,
 } from '../utils/format';
@@ -66,6 +68,11 @@ export function AddWarrantyScreen() {
     if (!found || found.months === 0) return customExpiryISO;
     return addMonthsToISO(purchaseDateISO, found.months);
   }, [durationLabel, purchaseDateISO, customExpiryISO]);
+
+  const isExpiredPreview = useMemo(
+    () => daysRemainingFromToday(expiryDateISO) < 0,
+    [expiryDateISO]
+  );
 
   const handleSave = async () => {
     if (saving) return;
@@ -299,6 +306,30 @@ export function AddWarrantyScreen() {
               {formatDateLongMS(expiryDateISO)}
             </span>
           </div>
+
+          {isExpiredPreview && (
+            <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+              <div className="flex items-center gap-2 text-xs">
+                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                <span>
+                  Tarikh tamat ini sudah lepas (<strong>Tamat Tempoh</strong>).
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const today = getLocalTodayISO();
+                  setPurchaseDateISO(today);
+                  if (durationLabel === 'Tersuai') {
+                    setCustomExpiryISO(addMonthsToISO(today, 12));
+                  }
+                }}
+                className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              >
+                Guna Tarikh Hari Ini
+              </button>
+            </div>
+          )}
         </section>
 
         {/* Peringatan Automatik */}
